@@ -1,0 +1,11 @@
+{
+  "source_file": "compliance/evidence/excalidraw-compiled-index.html",
+  "source_sha256": "175070a3ad7cd28451506c52a13f970dc6e95731d562cc32deec3228982a399f",
+  "patched_file": "excalidraw/build/index.html",
+  "patched_sha256": "af9ebe19d26885dcb7441a57eb77ab810c449bad693ed1c306f8afb60b98b234",
+  "removed_bytes": 925,
+  "removed_marker": "scripts.simpleanalyticscdn.com",
+  "kept_cdn_asset_path": "https://excalidraw.nyc3.cdn.digitaloceanspaces.com/oss/",
+  "built": false,
+  "runtime_tested": false
+}

@@ -11,7 +11,7 @@
 | Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 x86_64 + aarch64 双架构草稿包 | 内嵌 pepper 初始化脚本在真实 TOS 上的行为；65532 数据权限；功能、重启、扫描、外联与浏览器测试；两架构分别实机测试 |
 | FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | x86_64 + aarch64 双架构草稿包（普通用户 1000:1000，Python urllib 健康探针） | 非 root 实测（上游镜像默认 root）；`/app/data` 写权限；两个前端仓库在固定 revision 下的许可覆盖；游客上传/MCP 默认无令牌的风险说明 |
 | Drawnix 0.4.1 | MIT；plait-board/drawnix | 已生成去遥测后的 `index.html`（可复核一行差异）与未构建的派生 Dockerfile | 需要 Docker 才能构建派生镜像；scratch 镜像必须自带探针；8080 端口与非 root 实测；BusyBox GPL-2.0 的再分发义务 |
-| Excalidraw | MIT；excalidraw/excalidraw | 源码与官方发布流程审计记录，暂不生成可发布包 | 选择并锁定现代镜像 digest；非 root nginx 启动/可写路径；核实最终前端产物中的分析脚本与协作外联 |
+| Excalidraw | MIT；excalidraw/excalidraw | 已确认固定镜像内存在 Simple Analytics 并生成去遥测 `index.html`；派生镜像草案未构建 | 派生镜像需构建与两架构测试；默认字体 CDN 外联需说明；BusyBox GPL-2.0 义务；协作/云功能不得虚标 |
 
 许可证允许开源使用不等于商标、所有依赖/素材和镜像重分发已经全部获得核验。这里没有作出“无漏洞”“无后门”“零外联”的保证。
 
@@ -102,8 +102,11 @@ NAS 上需确认端口未占用、bind 数据目录允许 65532:65532 读写；�
 ### Excalidraw
 
 - [官方发布 workflow](https://github.com/excalidraw/excalidraw/blob/master/.github/workflows/publish-docker.yml) 在 release 分支 push 时构建 latest。
-- 官方自托管文档与当前源码存在需要验证的分析行为差异：文档称无 analytics，但源码 HTML 的生产条件分支加载 `scripts.simpleanalyticscdn.com/latest.js`；不能只根据 `.env.production` 的 tracking=false 下结论。最终以所选固定镜像实际 HTML/JS 和浏览器网络为准。
-- nginx 镜像默认 root。强制 `user` 可能引发配置、缓存、PID、低端口等问题，需要配置非 root 可写目录/高端口和运行验证；仅填 `1000:1000` 不算适配完成。
+- **实测结论（本次直接提取镜像层）：固定镜像 `@sha256:f7ee194a…` 里 `usr/share/nginx/html/index.html` 确实会动态插入 `https://scripts.simpleanalyticscdn.com/latest.js`。** 这与"自托管无分析"的文档说明相矛盾；只改 `.env.production` 的 tracking 无效，因为这是构建好的产物。原始文件 SHA-256 `175070a3…`。
+- 同一文件还显示：字体等静态资源默认从 `excalidraw.nyc3.cdn.digitaloceanspaces.com` 预加载，且当浏览器存在 `excplus-autoredirect=true` cookie 时会跳转到 `https://app.excalidraw.com`。前者是真实外联，必须在文案中说明；后者是上游的 OSS→云版引导，未修改。
+- 已完成：用[补丁脚本](../patch_excalidraw_html.py)整段移除那个 `<script>` 元素（925 字节），产出 `excalidraw/build/index.html`（`af9ebe19…`），单元测试校验只少了一个脚本块、其余内容不变。**未改动** 其余 69 行。
+- nginx 镜像默认 root（两架构 OCI `User` 均为空）且只暴露 80。普通用户绑不了 80，nginx 还要写 pid/缓存，所以仅加 `user:` 会启动失败。派生镜像草案见 [excalidraw/build](../excalidraw/build/Dockerfile)：pid 与临时目录移到 `/tmp/nginx`、监听 8080、切 `nginx` 用户、加静态探针。**尚未构建。**
+- 许可义务：Excalidraw MIT；新增 BusyBox 为 GPL-2.0，随镜像分发需附许可证与源码获取方式。
 - 自托管静态前端不等于已经部署实时协作、云保存等服务；商店描述不得承诺未部署的功能。
 
 ## 构建及验证

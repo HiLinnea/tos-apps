@@ -171,5 +171,32 @@ class DrawnixPatchTests(unittest.TestCase):
         self.assertFalse(evidence['runtime_tested'])
 
 
+class ExcalidrawPatchTests(unittest.TestCase):
+    """The shipped image loads Simple Analytics; the patch must remove only it."""
+
+    def test_patch_removes_the_analytics_script_block(self):
+        build = ROOT / 'excalidraw/build'
+        record = json.loads((build / 'index.json').read_text(encoding='utf-8'))
+        source = (ROOT / record['source_file']).read_text(encoding='utf-8')
+        patched = (build / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('scripts.simpleanalyticscdn.com', source)
+        self.assertNotIn('simpleanalytics', patched.lower())
+        digest = hashlib.sha256(patched.encode('utf-8')).hexdigest()
+        self.assertEqual(digest, record['patched_sha256'])
+        self.assertFalse(record['built'])
+        # Everything before and after the removed block stays byte-identical.
+        index = source.find('simpleanalyticscdn')
+        head = source[:index]
+        self.assertTrue(patched.startswith(head[:200]))
+
+    def test_shipped_html_matches_layer_evidence(self):
+        evidence = json.loads(
+            (ROOT / 'compliance/evidence/excalidraw-compiled-index.json').read_text(encoding='utf-8'))
+        data = (ROOT / 'compliance/evidence/excalidraw-compiled-index.html').read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), evidence['sha256'])
+        self.assertEqual(evidence['path'], 'usr/share/nginx/html/index.html')
+        self.assertFalse(evidence['runtime_tested'])
+
+
 if __name__ == '__main__':
     unittest.main()

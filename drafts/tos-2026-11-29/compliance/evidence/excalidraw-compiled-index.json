@@ -1,0 +1,10 @@
+{
+  "image": "excalidraw/excalidraw:latest",
+  "index_digest": "sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:8a4eeabc2c25585b772281b723d6f3d6b65ccdcb4090bbc8a64e275772fe5ed2",
+  "path": "usr/share/nginx/html/index.html",
+  "sha256": "175070a3ad7cd28451506c52a13f970dc6e95731d562cc32deec3228982a399f",
+  "size": 6843,
+  "runtime_tested": false
+}
