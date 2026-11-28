@@ -1,0 +1,104 @@
+# TOS 适配合规记录：第一批四项
+
+**状态：开发草稿，未完成 TOS 实机验收；本批没有创建或确认任何上架版本。**
+
+检查日期：2026-11-29（Asia/Shanghai）。重复应用不作为排除理由。
+
+## 当前结论
+
+| 项目 | 许可 / 上游 | 当前产物 | 必须解决的事项 |
+| --- | --- | --- | --- |
+| Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 TOS 草稿包 | 本地随机 pepper 的安全注入及 TOS 安装流程；65532 数据权限；功能、重启、扫描、外联与浏览器测试 |
+| FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | 固定镜像及源码审计记录，暂不生成可发布包 | 非 root 实测；两个独立前端仓库在已定位 revision 下的许可；匿名上传/MCP 默认策略与网络访问控制 |
+| Drawnix 0.4.1 | MIT；plait-board/drawnix | 固定镜像及源码审计记录，暂不生成可发布包 | 声明/去除默认浏览器 Umami；scratch 镜像缺少健康探针；容器改用高端口并实测 |
+| Excalidraw | MIT；excalidraw/excalidraw | 源码与官方发布流程审计记录，暂不生成可发布包 | 选择并锁定现代镜像 digest；非 root nginx 启动/可写路径；核实最终前端产物中的分析脚本与协作外联 |
+
+许可证允许开源使用不等于商标、所有依赖/素材和镜像重分发已经全部获得核验。这里没有作出“无漏洞”“无后门”“零外联”的保证。
+
+## TOS 规范复核
+
+依据 [官方 Docker 规范](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/09_Docker_Development.md) 和 [审核标准](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/16_Review_Standards.md)：
+
+- Docker 包根目录只能有四项。不能直接追加 LICENSE/README 作为第五个包文件。
+- Docker Hub 来源、显式非 root UID:GID、持久化卷、健康检查；禁止 privileged，普通应用不能 host 网络。
+- 提交前还需要漏洞扫描和实际安装/启动/停止/卸载测试；API 解析通过不代表这些项目合格。
+- 本批采用固定 tag+digest。**本次读取的官方第 9 章没有禁止 `latest` 的条款，示例甚至使用 latest。** 不应把旧本地预检器的禁止 `latest` 策略说成已证实的平台自动门禁；更不能为了避开 latest，选择明显过时的 Excalidraw 镜像。纯 digest 同样不可变，但是否接受其版本标识仍需平台/人工审核确认。
+- 第 9 章运行流程描述了平台对挂载目录进行用户解析和 chown；这提供适配依据，但不替代 65532、bind mount、旧数据迁移的实机验证。
+
+Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说明也声明许可、非官方身份、源代码及启动限制。仍须验证安装/商店展示是否保留并有效提供这些声明；不能只因为字符串存在就声称合规审核通过。
+
+## 已固定的 Docker Hub 镜像
+
+- Homebox：`sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7`
+- FileCodeBox：`lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b`
+- Drawnix：`pubuzhixing/drawnix:v0.4.1@sha256:1faa5576e4bb70fc6d78a0f0d9b406dd4db9f966a96c53d62ed05b7b02f31c43`
+
+以上均由 Docker Hub 精确 tag API 读取，列出 linux/amd64、linux/arm64。草稿只声明 TOS x86_64，未声称 ARM TOS 可安装。OCI 配置检查仅说明镜像元数据与启动配置，不是实际运行证明。
+
+Excalidraw 官方当前 workflow 只推 latest，现代镜像需用 digest 固定；不把旧 `sha-*` tag 当作新版本，不编造版本号。
+
+## Homebox 草稿启动要点
+
+[规格](../apps/homebox.json) 使用 UID:GID 65532:65532、主机端口 17745、容器端口 7745、`./data:/data`、原生 wget HTTP 探针、drop ALL capabilities、no-new-privileges。capability 收紧也需要运行测试。
+
+该上游版本启动时要求 `HBOX_AUTH_API_KEY_PEPPER` 至少 32 字节。本草稿使用 Compose `${VAR:?error}` 必填表达式，**缺失时有意停止，而不是写入通用密钥**。这不是已经完成的 TOS 一键安装方案：TOS 如何在仅四文件包中让用户安全提供/持久保存变量尚未核实，未解决前不能提交。
+
+在独立测试目录手动运行时，可由操作者用密码学安全随机数生成器生成至少 32 字节随机值，写入私有 `.env`，权限限制为本人读取。不要提交该文件、不要把值放到截图/日志/命令行参数中；持久备份，变更会使已有 API keys 失效。不要把测试数据直接当作生产数据。
+
+需要在 NAS 上确认端口未占用、bind 数据目录允许 65532:65532 读写；不建议 `chmod 777`，更不能通过 root/privileged 绕过。
+
+显式 `HBOX_OPTIONS_ALLOW_ANALYTICS=false`、`HBOX_OTEL_ENABLED=false`。上游分析为 opt-in，但更新检查、条码、通知、SMTP、OIDC、外部存储等仍需抓包/浏览器 Network 观察；不能用“关闭分析”代替“所有流量都已审计”。
+
+旧 hay-kot 项目已归档，迁移需先备份，再按当前项目文档验证兼容性；这里没有承诺任意旧库可直接升级。
+
+## 其他项目具体整改
+
+### FileCodeBox
+
+- [v2.9.0 Dockerfile](https://github.com/vastsa/FileCodeBox/blob/v2.9.0/Dockerfile) 默认 root，但没有运行期必须 root 的 chown 初始化；可研究强制普通用户，但尚未运行验证。
+- `/app/data` 包括数据库、WAL、启动锁和文件，必须整体可写。容器端口 12345。
+- `/health` 在尚未完成初始化时可能返回 428；首次向导探针应使用 Python urllib，GET `/` 并带 `Accept: text/html`。镜像自带 Python，不能盲用 wget/curl。
+- 该 tag 构建时默认从两个独立前端仓库的 `main` 取内容，主仓库 tag 不足以重建准确镜像。本次已用镜像 OCI label 定位 Fronted2023 revision `81ec1cb2b525d805064dafcdedc544ba1286e29b`、Fronted/2024 revision `3a7c57288190db5832d85c8cf43207f888056429`，主项目 revision `42b2c29ccb56686847d075aebb3ce1893733f7b0`。仍须验证这些 revision 的源码可取得和许可覆盖；根 LICENSE 未发现不能据此断言侵权，也不能当作已确认允许重分发。
+- LGPL v3 需要一并考虑其引用的 GPL v3 文本、适用的对应源码和修改说明；本批不提供自制镜像。
+- 上游文档说明 MCP 默认无需 token、游客上传默认开启。初始化未加固前不要公网开放；TOS 桌面授权不应被误当作容器直连端口的应用认证。
+
+### Drawnix
+
+- [固定源码 HTML](https://github.com/plait-board/drawnix/blob/v0.4.1/apps/web/index.html) 无条件加载 `https://cloud.umami.is/script.js`。外联由浏览器产生，禁止容器出网不能阻止它；未发现可证实的禁用环境变量。
+- 官方 README 推荐 `pubuzhixing/drawnix`，个人命名空间不自动等于无关第三方。
+- 官方镜像基于 scratch 的静态 HTTP 服务，仅有 `/busybox-httpd`，不是完整 BusyBox；没有 shell/wget/curl。不能生成必然失败的 `CMD-SHELL wget`，也不能用“进程存在”冒充 HTTP 健康。
+- 后续可构建可审计的派生镜像：只修改最终编译产物中的准确遥测节点，加入可信静态 HTTP 探针，服务改到 8080，保留 MIT/依赖许可与补丁。**不能拿包含 `/src/main.tsx` 的源码 HTML 直接覆盖编译产物**。
+- 暂无 Docker 构建环境和已授权的 Docker Hub 推送身份，不假装新镜像已可拉取。
+
+### Excalidraw
+
+- [官方发布 workflow](https://github.com/excalidraw/excalidraw/blob/master/.github/workflows/publish-docker.yml) 在 release 分支 push 时构建 latest。
+- 官方自托管文档与当前源码存在需要验证的分析行为差异：文档称无 analytics，但源码 HTML 的生产条件分支加载 `scripts.simpleanalyticscdn.com/latest.js`；不能只根据 `.env.production` 的 tracking=false 下结论。最终以所选固定镜像实际 HTML/JS 和浏览器网络为准。
+- nginx 镜像默认 root。强制 `user` 可能引发配置、缓存、PID、低端口等问题，需要配置非 root 可写目录/高端口和运行验证；仅填 `1000:1000` 不算适配完成。
+- 自托管静态前端不等于已经部署实时协作、云保存等服务；商店描述不得承诺未部署的功能。
+
+## 构建及验证
+
+从打包目录执行：
+
+```sh
+python -m unittest -v test_build_app
+python build_app.py apps/homebox.json
+python preflight.py pkg/homebox --tar pkg/homebox.tar.gz
+```
+
+证据已随开发资料保存；[采集脚本](../fetch_compliance_evidence.py) 使用公开 URL，无需令牌；缓存文件 SHA-256 与来源见 [清单](evidence/sources.json)。该脚本默认保留已有缓存，避免移动分支刷新后静默改变已审计资料。[镜像审计脚本](../inspect_public_images.py) 仅申请匿名 pull 授权，验证 OCI index/manifest/config 的 SHA-256，不运行容器，不读取开发者凭据。
+
+构建脚本用于生成 TOS 部署配置，不声称可从主项目 tag 完全复现 upstream 多仓库/未锁定基础镜像的二进制。源码链接不代替适用许可证的完整 Corresponding Source 义务；后续如果实际再分发镜像，需要额外核查对应源码、构建依赖和全部第三方声明。
+
+本次本地实测：生成器 8 项单元测试通过；Homebox 归档预检通过；连续两次构建字节一致（15,285 字节，SHA-256 `9f2d59236a3f4115b638a0232a459920f5bc75c7c8722408654cc6120b4aeb89`）。三项目的 amd64 OCI index/manifest/config 已从 Docker Hub Registry 直接读取并验证 SHA-256。Homebox 镜像声明 User=nonroot、版本 label=0.27.1-rootless、source revision=`1fd28822634a3d5935c002d569559ef46530d4a0`；这仍不证明二进制版本或业务功能已实测。
+
+当前只有本地配置/归档预检与生成器单元测试通过。缺少 Docker、Trivy、TOS 真机和浏览器运行证据。提交门禁仍为：
+
+1. 解决每项启动与许可待办，保留完整源码/构建及依赖资料并公开实际链接；
+2. 固定镜像拉取及版本核对，普通用户启动、健康、停止、重启、升级/备份/卸载测试；
+3. 挂载权限与敏感路径检查、漏洞扫描、容器及浏览器外联观察；
+4. 核实认证、TOS 用户权限和公网风险说明；
+5. 再创建平台校验任务，确认校验通过后才考虑确认审核版本。
+
+本批未调用开发者平台创建应用、创建版本、确认或撤回任何已有版本。

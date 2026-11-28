@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "mediaType": "application/vnd.oci.image.manifest.v1+json",
+  "config": {
+    "mediaType": "application/vnd.oci.image.config.v1+json",
+    "digest": "sha256:fb4b8ed1d8622f100973af6374cd530f3fbc040c4c6a0232d686bd315af413ed",
+    "size": 5486
+  },
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:7b229517ed222597277036d94892173207d01a731ab3a88eeb1de2e963a2c788",
+      "size": 3853109
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ad2a373f7abd9ad9c4308383ab121539500e8c18b65cefa933b3b3af75e0886b",
+      "size": 12006415
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:727ab5ae046a5567683c28079eb21cb807ebf6a5aa960961c240432f31ec18ca",
+      "size": 948
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:9ac64d4cc3cddfe2c3d87124cf94e0fc1bafbcde82b18f83df4f5b7b8db9afd0",
+      "size": 93
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:ca8b6a2003bd1ca53e2bc5cc6bae9ebc39d7bec12a751ffe37d9d03e079c139e",
+      "size": 39687434
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:9a43da1fb1f5445ca1243cda6587a791ccfae58cae21d91b101350be3b35b7b4",
+      "size": 99
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+      "size": 32
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1",
+      "size": 32
+    }
+  ],
+  "annotations": {
+    "org.opencontainers.image.created": "2026-10-23T18:28:03.525Z",
+    "org.opencontainers.image.description": "A continuation of HomeBox the inventory and organization system built for the Home User",
+    "org.opencontainers.image.licenses": "AGPL-3.0",
+    "org.opencontainers.image.revision": "1fd28822634a3d5935c002d569559ef46530d4a0",
+    "org.opencontainers.image.source": "https://github.com/sysadminsmedia/homebox",
+    "org.opencontainers.image.title": "homebox",
+    "org.opencontainers.image.url": "https://github.com/sysadminsmedia/homebox",
+    "org.opencontainers.image.version": "0.27.1-rootless"
+  }
+}

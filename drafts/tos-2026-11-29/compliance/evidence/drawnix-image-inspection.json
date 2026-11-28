@@ -1,0 +1,24 @@
+{
+  "repository": "pubuzhixing/drawnix",
+  "tag": "v0.4.1",
+  "index_digest": "sha256:1faa5576e4bb70fc6d78a0f0d9b406dd4db9f966a96c53d62ed05b7b02f31c43",
+  "platform": "linux/amd64",
+  "manifest_digest": "sha256:41c798bbdf52554f496245ec73b84cdcb2f2815fd9611e33f4e63caa3244442b",
+  "config_digest": "sha256:8256f93e42f3ace5f555507c7aea75dd7c68a865df0df15f93fe2d563d662d31",
+  "created": "2026-04-21T01:57:54.967968916Z",
+  "User": "static",
+  "WorkingDir": "/home/static",
+  "Entrypoint": null,
+  "Cmd": [
+    "/busybox-httpd",
+    "-f",
+    "-v",
+    "-p",
+    "80",
+    "-c",
+    "httpd.conf"
+  ],
+  "Healthcheck": null,
+  "Labels": null,
+  "runtime_tested": false
+}

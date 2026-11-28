@@ -1,0 +1,45 @@
+{
+  "repository": "sysadminsmedia/homebox",
+  "tag": "0.27.1-rootless",
+  "index_digest": "sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
+  "platform": "linux/amd64",
+  "manifest_digest": "sha256:0d90e0ea77f582e774e0345892e2daac285c58b612dc380670a86f0648482978",
+  "config_digest": "sha256:fb4b8ed1d8622f100973af6374cd530f3fbc040c4c6a0232d686bd315af413ed",
+  "created": "2026-10-23T18:30:57.456391773Z",
+  "User": "nonroot",
+  "WorkingDir": "/app",
+  "Entrypoint": [
+    "/app/api"
+  ],
+  "Cmd": [
+    "/data/config.yml"
+  ],
+  "Healthcheck": {
+    "Test": [
+      "CMD",
+      "wget",
+      "--no-verbose",
+      "--tries=1",
+      "-O",
+      "-",
+      "http://localhost:7745/api/v1/status"
+    ],
+    "Interval": 30000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 5000000000,
+    "Retries": 3
+  },
+  "Labels": {
+    "Name": "homebox",
+    "Version": "0.0.1",
+    "org.opencontainers.image.created": "2026-10-23T18:28:03.525Z",
+    "org.opencontainers.image.description": "A continuation of HomeBox the inventory and organization system built for the Home User",
+    "org.opencontainers.image.licenses": "AGPL-3.0",
+    "org.opencontainers.image.revision": "1fd28822634a3d5935c002d569559ef46530d4a0",
+    "org.opencontainers.image.source": "https://github.com/sysadminsmedia/homebox",
+    "org.opencontainers.image.title": "homebox",
+    "org.opencontainers.image.url": "https://github.com/sysadminsmedia/homebox",
+    "org.opencontainers.image.version": "0.27.1-rootless"
+  },
+  "runtime_tested": false
+}
