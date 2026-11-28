@@ -1,0 +1,10 @@
+{
+  "source_file": "compliance/evidence/drawnix-compiled-index.html",
+  "source_sha256": "af14d4f2a291e7fe570d323145c2acbe5cc40274e257cf938371a0959c8e724f",
+  "patched_file": "drawnix/build/index.html",
+  "patched_sha256": "73c4a0322dc880e86b540c0d447aa28d0c508e2ab00eaef7499e8a123796d49f",
+  "removed_lines": 1,
+  "removed_marker": "https://cloud.umami.is/script.js",
+  "built": false,
+  "runtime_tested": false
+}

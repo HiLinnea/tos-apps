@@ -9,8 +9,8 @@
 | 项目 | 许可 / 上游 | 当前产物 | 必须解决的事项 |
 | --- | --- | --- | --- |
 | Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 x86_64 + aarch64 双架构草稿包 | 内嵌 pepper 初始化脚本在真实 TOS 上的行为；65532 数据权限；功能、重启、扫描、外联与浏览器测试；两架构分别实机测试 |
-| FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | 固定镜像及源码审计记录，暂不生成可发布包 | 非 root 实测；两个独立前端仓库在已定位 revision 下的许可；匿名上传/MCP 默认策略与网络访问控制 |
-| Drawnix 0.4.1 | MIT；plait-board/drawnix | 固定镜像及源码审计记录，暂不生成可发布包 | 声明/去除默认浏览器 Umami；scratch 镜像缺少健康探针；容器改用高端口并实测 |
+| FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | x86_64 + aarch64 双架构草稿包（普通用户 1000:1000，Python urllib 健康探针） | 非 root 实测（上游镜像默认 root）；`/app/data` 写权限；两个前端仓库在固定 revision 下的许可覆盖；游客上传/MCP 默认无令牌的风险说明 |
+| Drawnix 0.4.1 | MIT；plait-board/drawnix | 已生成去遥测后的 `index.html`（可复核一行差异）与未构建的派生 Dockerfile | 需要 Docker 才能构建派生镜像；scratch 镜像必须自带探针；8080 端口与非 root 实测；BusyBox GPL-2.0 的再分发义务 |
 | Excalidraw | MIT；excalidraw/excalidraw | 源码与官方发布流程审计记录，暂不生成可发布包 | 选择并锁定现代镜像 digest；非 root nginx 启动/可写路径；核实最终前端产物中的分析脚本与协作外联 |
 
 许可证允许开源使用不等于商标、所有依赖/素材和镜像重分发已经全部获得核验。这里没有作出“无漏洞”“无后门”“零外联”的保证。
@@ -34,7 +34,7 @@ Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说
 - `pkg/<appid>-x86_64.tar.gz` 与 `pkg/<appid>-aarch64.tar.gz`；两份除 `config.ini` 的 `platform` 字段外，其余三个文件字节完全一致（`verify_dual_arch.py` 校验）。
 - 同一应用的两个架构必须分别走一次“创建版本 → 校验 → 确认”，不能用一个包冒充双架构。
 
-已声明双架构并已生成两份包：Homebox、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
+已声明双架构并已生成两份包：Homebox、FileCodeBox、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权；FileCodeBox 的普通用户运行方式尚未实测）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
 
 **已确定的提交策略：先只提交 x86_64。** aarch64 包保留为待测产物；在该架构实机通过前不提交、也不在商店描述里声称已支持 ARM。双架构要分别提交两个版本记录。
 
@@ -61,11 +61,18 @@ Excalidraw 官方当前 workflow 只推 latest，现代镜像需用 digest 固�
 
 [规格](../apps/homebox.json) 使用 UID:GID 65532:65532、主机端口 17745、容器端口 7745、`./data:/data`、原生 wget HTTP 探针、drop ALL capabilities、no-new-privileges。capability 收紧也需要运行测试。
 
-该上游版本启动时要求 `HBOX_AUTH_API_KEY_PEPPER` 至少 32 字节。本草稿使用 Compose `${VAR:?error}` 必填表达式，**缺失时有意停止，而不是写入通用密钥**。这不是已经完成的 TOS 一键安装方案：TOS 如何在仅四文件包中让用户安全提供/持久保存变量尚未核实，未解决前不能提交。
+该上游版本启动时要求 `HBOX_AUTH_API_KEY_PEPPER` 至少 32 字节。TOS 规范明确“compose 是静态配置，没有动态参数匹配”，公开文档里也没有安装时输入 secret 的字段，所以**没有**采用 `${VAR:?}` 让用户自行注入。改用 compose 内嵌的初始化脚本（[scripts/homebox-entrypoint.sh](../scripts/homebox-entrypoint.sh)）：
 
-在独立测试目录手动运行时，可由操作者用密码学安全随机数生成器生成至少 32 字节随机值，写入私有 `.env`，权限限制为本人读取。不要提交该文件、不要把值放到截图/日志/命令行参数中；持久备份，变更会使已有 API keys 失效。不要把测试数据直接当作生产数据。
+- 仅当外部完全没有提供 pepper 时，才以 65532 身份用 `/dev/urandom` 生成 48 字节，base64 成 64 字符；
+- `mktemp` + `ln` 原子发布到 `/data/.tos-api-key-pepper`，0600，绝不覆盖已存在的文件；
+- 已存在则校验长度与字符集，异常**直接失败**而不是重新生成；
+- 全程不打印密钥，不放进命令行参数，最后 `exec /app/api "$@"` 保留信号传递。
 
-需要在 NAS 上确认端口未占用、bind 数据目录允许 65532:65532 读写；不建议 `chmod 777`，更不能通过 root/privileged 绕过。
+注意：这是设计，不是已完成的验证。本机连 POSIX shell 都无法启动（Windows 沙箱禁止 MSYS2 建管道），7 项动态 shell 测试全部跳过，只有 4 项静态断言执行过。首次启动、并发初始化、坏文件、重装保留数据都必须在 NAS 上实测。
+
+`CMD ["/data/config.yml"]` 保留上游默认参数，但**不要据此认为它读取 YAML**：该版本 `conf` 解析器只吃环境变量与命令行，这个位置参数实际被忽略。
+
+NAS 上需确认端口未占用、bind 数据目录允许 65532:65532 读写；不建议 `chmod 777`，更不能通过 root/privileged 绕过。管理员可读到该 pepper 文件，不能宣传为“管理员不可见”。
 
 显式 `HBOX_OPTIONS_ALLOW_ANALYTICS=false`、`HBOX_OTEL_ENABLED=false`。上游分析为 opt-in，但更新检查、条码、通知、SMTP、OIDC、外部存储等仍需抓包/浏览器 Network 观察；不能用“关闭分析”代替“所有流量都已审计”。
 
@@ -75,9 +82,9 @@ Excalidraw 官方当前 workflow 只推 latest，现代镜像需用 digest 固�
 
 ### FileCodeBox
 
-- [v2.9.0 Dockerfile](https://github.com/vastsa/FileCodeBox/blob/v2.9.0/Dockerfile) 默认 root，但没有运行期必须 root 的 chown 初始化；可研究强制普通用户，但尚未运行验证。
-- `/app/data` 包括数据库、WAL、启动锁和文件，必须整体可写。容器端口 12345。
-- `/health` 在尚未完成初始化时可能返回 428；首次向导探针应使用 Python urllib，GET `/` 并带 `Accept: text/html`。镜像自带 Python，不能盲用 wget/curl。
+- [v2.9.0 Dockerfile](https://github.com/vastsa/FileCodeBox/blob/v2.9.0/Dockerfile) 默认 root，但没有运行期必须 root 的 chown 初始化，因此草稿显式 `user: "1000:1000"`。**该镜像默认以 root 运行，改成普通用户属未实测配置**：若 `/app/data` 不可写会直接启动失败，必须在 NAS 上验证后才知道。
+- `/app/data` 包括数据库、WAL、启动锁和文件，必须整体可写。容器端口 12345，草稿映射 16260。
+- `/health` 在尚未完成初始化时可能返回 428；健康探针改用镜像自带的 Python：GET `/` 带上 `Accept: text/html`，要求 200。这样首次向导阶段也算健康，且不依赖 wget/curl。
 - 该 tag 构建时默认从两个独立前端仓库的 `main` 取内容，主仓库 tag 不足以重建准确镜像。本次已用镜像 OCI label 定位 Fronted2023 revision `81ec1cb2b525d805064dafcdedc544ba1286e29b`、Fronted/2024 revision `3a7c57288190db5832d85c8cf43207f888056429`，主项目 revision `42b2c29ccb56686847d075aebb3ce1893733f7b0`。仍须验证这些 revision 的源码可取得和许可覆盖；根 LICENSE 未发现不能据此断言侵权，也不能当作已确认允许重分发。
 - LGPL v3 需要一并考虑其引用的 GPL v3 文本、适用的对应源码和修改说明；本批不提供自制镜像。
 - 上游文档说明 MCP 默认无需 token、游客上传默认开启。初始化未加固前不要公网开放；TOS 桌面授权不应被误当作容器直连端口的应用认证。
@@ -87,8 +94,10 @@ Excalidraw 官方当前 workflow 只推 latest，现代镜像需用 digest 固�
 - [固定源码 HTML](https://github.com/plait-board/drawnix/blob/v0.4.1/apps/web/index.html) 无条件加载 `https://cloud.umami.is/script.js`。外联由浏览器产生，禁止容器出网不能阻止它；未发现可证实的禁用环境变量。
 - 官方 README 推荐 `pubuzhixing/drawnix`，个人命名空间不自动等于无关第三方。
 - 官方镜像基于 scratch 的静态 HTTP 服务，仅有 `/busybox-httpd`，不是完整 BusyBox；没有 shell/wget/curl。不能生成必然失败的 `CMD-SHELL wget`，也不能用“进程存在”冒充 HTTP 健康。
-- 后续可构建可审计的派生镜像：只修改最终编译产物中的准确遥测节点，加入可信静态 HTTP 探针，服务改到 8080，保留 MIT/依赖许可与补丁。**不能拿包含 `/src/main.tsx` 的源码 HTML 直接覆盖编译产物**。
-- 暂无 Docker 构建环境和已授权的 Docker Hub 推送身份，不假装新镜像已可拉取。
+- 已完成：从已验证的镜像层提取真实 `home/static/index.html`（SHA-256 `af14d4f2…`），[补丁脚本](../patch_drawnix_html.py)只删除那 1 行 Umami 脚本，产出 `drawnix/build/index.html`（`73c4a032…`），并有单元测试保证差异只有这一行、且不含任何 umami 字符串。**不是**用源码 HTML 覆盖编译产物。
+- 派生镜像草案见 [drawnix/build/Dockerfile](../drawnix/build/Dockerfile)：加入静态 busybox 作为 HTTP 探针、覆盖 index.html、改 8080 端口、恢复 `static` 用户。它**尚未构建**，本机无 Docker。
+- 注意新增义务：BusyBox 是 GPL-2.0，一旦自制并分发镜像，就要提供其许可证文本与对应源码获取方式；只引用上游镜像时不存在这项义务。
+- 在镜像可构建、可验证之前不创建 `apps/drawnix.json`：要么指向带遥测的镜像，要么指向不存在的镜像，两者都不应提交。
 
 ### Excalidraw
 

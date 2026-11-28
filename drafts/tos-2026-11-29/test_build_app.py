@@ -1,5 +1,6 @@
 """Unit tests; these do not replace Docker/TOS runtime acceptance."""
 import configparser
+import hashlib
 import json
 from pathlib import Path
 import unittest
@@ -141,6 +142,33 @@ class DeclaredArchitectureTests(unittest.TestCase):
         napcat = self.evidence['napcat']
         self.assertIn('error', napcat)
         self.assertFalse(napcat['platforms'].get('arm64', {}).get('available'))
+
+
+class DrawnixPatchTests(unittest.TestCase):
+    """The telemetry patch must be minimal, reproducible and recorded."""
+
+    def test_patch_removes_only_the_analytics_line(self):
+        build = ROOT / 'drawnix/build'
+        record = json.loads((build / 'index.json').read_text(encoding='utf-8'))
+        source = (ROOT / record['source_file']).read_text(encoding='utf-8')
+        patched = (build / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('cloud.umami.is', source)
+        self.assertNotIn('umami', patched.lower())
+        source_lines = source.splitlines()
+        patched_lines = patched.splitlines()
+        self.assertEqual(len(source_lines) - len(patched_lines), record['removed_lines'])
+        removed = [line for line in source_lines if line not in patched_lines]
+        self.assertTrue(all('cloud.umami.is' in line for line in removed))
+        digest = hashlib.sha256(patched.encode('utf-8')).hexdigest()
+        self.assertEqual(digest, record['patched_sha256'])
+        self.assertFalse(record['built'])
+
+    def test_source_html_matches_layer_evidence(self):
+        evidence = json.loads(
+            (ROOT / 'compliance/evidence/drawnix-compiled-index.json').read_text(encoding='utf-8'))
+        data = (ROOT / 'compliance/evidence/drawnix-compiled-index.html').read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), evidence['sha256'])
+        self.assertFalse(evidence['runtime_tested'])
 
 
 if __name__ == '__main__':
