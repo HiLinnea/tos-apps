@@ -36,11 +36,15 @@ Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说
 
 已声明双架构并已生成两份包：Homebox、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
 
+**已确定的提交策略：先只提交 x86_64。** aarch64 包保留为待测产物；在该架构实机通过前不提交、也不在商店描述里声称已支持 ARM。双架构要分别提交两个版本记录。
+
+实机验收按 [RUNTIME-TEST-CHECKLIST.md](RUNTIME-TEST-CHECKLIST.md) 逐架构执行，结果需回填原始证据（命令输出、日志、`stat`/`docker inspect` 片段），不接受“看起来正常”。
+
 **仍未满足的门禁：** 没有任何 aarch64 硬件或模拟运行证据。镜像存在 arm64 描述符只证明可拉取对应二进制，不证明该二进制在这版 TOS、这个内核、这套挂载权限下能启动。真实审核要求“x86_64 / aarch64 双架构分别测试通过”，所以两个包都必须在对应设备上跑通才能提交，缺一架构就只能按单架构提交。
 
 已发现的问题（本轮实测）：
 
-- **NapCat 镜像已不可拉取。** `mlikiowa/napcat-docker:v4.18.42` 现在 Docker Hub 返回 404，`mlikiowa` 命名空间公开仓库数为 0；上游 `NapNeko/NapCatQQ` README 仅剩 “Ending”，官方文档自述定位为 x64 平台。已上架的 NapCat 版本因此处于“新装会失败”的状态。未擅自改写或重新提交，需决定改用一个可核实、可持续维护的镜像或撤回该版本；在此之前它不应被算作双架构候选。
+- **NapCat 镜像已不可拉取。** `mlikiowa/napcat-docker:v4.18.42` 现在 Docker Hub 返回 404，`mlikiowa` 命名空间公开仓库数为 0；上游 `NapNeko/NapCatQQ` README 仅剩 “Ending”，官方文档自述定位为 x64 平台。已上架的 NapCat 版本因此处于“新装会失败”的状态。本地私有备份 `HiLinnea/NapCatQQ-backup` 经确认只是**源码快照**（无 release 资产、根目录无 Dockerfile），不能用它直接产出可拉取镜像。已决定：暂不提交、暂不改写；需要用户确认本地是否另有 `docker save` 镜像归档，或改用可核实的社区镜像，否则应撤回该版本。
 - Koishi 的固定 digest `sha256:5f8b1ea8…` 同时是 `latest` 与 `v1.16.0` 的索引摘要（2026-02-28 构建），amd64/arm64 均存在；但包内声明的应用版本是 4.18.11，该镜像内部的 Koishi 版本仍未经运行核对。
 
 ## 已固定的 Docker Hub 镜像
