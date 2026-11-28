@@ -1,0 +1,131 @@
+{
+  "napcat": {
+    "repository": "mlikiowa/napcat-docker",
+    "ref": "v4.18.42",
+    "runtime_tested": false,
+    "platforms": {},
+    "tag": "v4.18.42",
+    "error": "tag lookup HTTP 404"
+  },
+  "astrbot": {
+    "repository": "soulter/astrbot",
+    "ref": "v4.29.4",
+    "runtime_tested": false,
+    "platforms": {
+      "amd64": {
+        "available": true,
+        "manifest_digest": "sha256:7512abc25cc931a397ddc49b2e322aa8152dc99d800f864f6fe956147c6727b0",
+        "User": null,
+        "Entrypoint": null,
+        "Cmd": [
+          "python",
+          "main.py"
+        ]
+      },
+      "arm64": {
+        "available": true,
+        "manifest_digest": "sha256:497908490fe26b1893d936c1631c0acaebf2ab4e88ae04304fb2b10882f507d2",
+        "User": null,
+        "Entrypoint": null,
+        "Cmd": [
+          "python",
+          "main.py"
+        ]
+      }
+    },
+    "tag": "v4.29.4",
+    "index_digest": "sha256:72f341f0ffcf6621ef820277642c5d63955f7beeac3683433ce09cac96379c78",
+    "tag_last_pushed": "2026-10-31T12:11:26.400229Z",
+    "tag_status": "active"
+  },
+  "qinglong": {
+    "repository": "whyour/qinglong",
+    "ref": "2.24.0-debian",
+    "runtime_tested": false,
+    "platforms": {
+      "amd64": {
+        "available": true,
+        "manifest_digest": "sha256:4fac50f4d3a727b3934ba12e63c75bdc61cbaff1a7250ce30503e3662edb8d1d",
+        "User": "root",
+        "Entrypoint": [
+          "./docker/docker-entrypoint.sh"
+        ],
+        "Cmd": null
+      },
+      "arm64": {
+        "available": true,
+        "manifest_digest": "sha256:bc780a1af733bb0a25cb69030a4497444f0f36f03ed46e493bff8b2d06dcfd8f",
+        "User": "root",
+        "Entrypoint": [
+          "./docker/docker-entrypoint.sh"
+        ],
+        "Cmd": null
+      }
+    },
+    "tag": "2.24.0-debian",
+    "index_digest": "sha256:f0f1fde2cf6dd60f5798c35e41b4b679b1ffaa48b1cf62460c54bb25ef45f41a",
+    "tag_last_pushed": "2026-10-28T19:07:29.496151Z",
+    "tag_status": "active"
+  },
+  "jellyfin": {
+    "repository": "jellyfin/jellyfin",
+    "ref": "12.4",
+    "runtime_tested": false,
+    "platforms": {
+      "amd64": {
+        "available": true,
+        "manifest_digest": "sha256:7da5184caa38c553f219f6772476540081f392a68049e2b68c923f6daf877f8e",
+        "User": null,
+        "Entrypoint": [
+          "/jellyfin/jellyfin"
+        ],
+        "Cmd": null
+      },
+      "arm64": {
+        "available": true,
+        "manifest_digest": "sha256:c9f6c6d162f8eedc7344a7c66fb4a2f1fe5c871322794ba477a38ca04add9405",
+        "User": null,
+        "Entrypoint": [
+          "/jellyfin/jellyfin"
+        ],
+        "Cmd": null
+      }
+    },
+    "tag": "12.4",
+    "index_digest": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+    "tag_last_pushed": "2026-10-26T21:26:49.480625Z",
+    "tag_status": "active"
+  },
+  "koishi": {
+    "repository": "koishijs/koishi",
+    "ref": "sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
+    "runtime_tested": false,
+    "platforms": {
+      "amd64": {
+        "available": true,
+        "manifest_digest": "sha256:228f6d3fff5cd32f66c92e6e2e7be0da6c37965696c5f24bb325767b27327a17",
+        "User": null,
+        "Entrypoint": [
+          "/entrypoint.sh"
+        ],
+        "Cmd": [
+          "yarn",
+          "start"
+        ]
+      },
+      "arm64": {
+        "available": true,
+        "manifest_digest": "sha256:6a2e6a6b48120aa134a21d6d8a8702fa79fdb308b2eb81db33d96e3c4d6bc8df",
+        "User": null,
+        "Entrypoint": [
+          "/entrypoint.sh"
+        ],
+        "Cmd": [
+          "yarn",
+          "start"
+        ]
+      }
+    },
+    "index_digest": "sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612"
+  }
+}

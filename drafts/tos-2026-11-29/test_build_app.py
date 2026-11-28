@@ -30,11 +30,23 @@ class GeneratorTests(unittest.TestCase):
         self.assertIn(comments, text)
         self.assertIn(self.spec['source_url'], text)
 
-    def test_secret_is_required_not_hardcoded(self):
+    def test_secret_is_generated_at_runtime_not_hardcoded(self):
         text = build_app.build_compose(self.spec)
-        self.assertIn('HBOX_AUTH_API_KEY_PEPPER=${HBOX_AUTH_API_KEY_PEPPER:?', text)
+        self.assertNotIn('HBOX_AUTH_API_KEY_PEPPER=${HBOX_AUTH_API_KEY_PEPPER:?', text)
         self.assertIn('HBOX_OPTIONS_ALLOW_ANALYTICS=false', text)
         self.assertIn('HBOX_OTEL_ENABLED=false', text)
+        line = next(s for s in text.splitlines() if s.strip().startswith('entrypoint:'))
+        entrypoint = json.loads(line.strip()[len('entrypoint:'):])
+        self.assertEqual(entrypoint[0:2], ['/bin/sh', '-ec'])
+        original = (ROOT / self.spec['entrypoint_script_file']).read_text(encoding='utf-8')
+        self.assertEqual(entrypoint[2].replace('$$', '$'), original)
+        self.assertIn('dd if=/dev/urandom bs=48 count=1', entrypoint[2])
+        self.assertIn('exec /app/api "$$@"', entrypoint[2])
+
+    def test_entrypoint_script_cannot_escape_packaging_directory(self):
+        self.spec['entrypoint_script_file'] = '../outside-secret'
+        with self.assertRaisesRegex(ValueError, 'must stay inside'):
+            build_app.build_compose(self.spec)
 
     def test_lang_escapes_quotes_and_newlines(self):
         self.spec['important'] = {'en-us': 'License "quoted"\nsecond line'}
@@ -56,9 +68,28 @@ class GeneratorTests(unittest.TestCase):
         inspection = json.loads((ROOT / 'compliance/evidence/homebox-image-inspection.json').read_text(encoding='utf-8'))
         self.assertEqual(self.spec['image'].split('@')[1], meta['digest'])
         self.assertEqual(meta['digest'], inspection['index_digest'])
-        self.assertEqual(inspection['User'], 'nonroot')
-        self.assertEqual(inspection['Labels']['org.opencontainers.image.version'], '0.27.1-rootless')
+        self.assertEqual(set(inspection['platforms']), {'amd64', 'arm64'})
+        for arch in ('amd64', 'arm64'):
+            detail = inspection['platforms'][arch]
+            self.assertTrue(detail['available'], arch)
+            self.assertEqual(detail['User'], 'nonroot', arch)
+            self.assertEqual(detail['Labels']['org.opencontainers.image.version'], '0.27.1-rootless', arch)
         self.assertFalse(inspection['runtime_tested'])
+
+    def test_each_architecture_builds_a_matching_config(self):
+        for arch in self.spec['platforms']:
+            self.assertIn(arch, ('x86_64', 'aarch64'))
+            prepared = dict(self.spec, platform=arch)
+            cfg = json.loads(build_app.build_config(prepared))
+            self.assertEqual(cfg['platform'], arch)
+            self.assertEqual(cfg['application_type'], 'docker')
+            self.assertIn('DockerEngine', cfg['depend'])
+            self.assertTrue(cfg['open_path'])
+            self.assertNotIn('type', cfg)
+
+    def test_undeclared_platform_is_refused(self):
+        with self.assertRaisesRegex(ValueError, 'not declared'):
+            build_app.build_one(str(ROOT / 'apps/homebox.json'), 'riscv64')
 
     def test_license_cannot_escape_packaging_directory(self):
         self.spec['license_files'] = ['../outside-secret']
@@ -69,6 +100,48 @@ class GeneratorTests(unittest.TestCase):
         self.spec['healthcheck_test'] = ['NONE']
         with self.assertRaisesRegex(ValueError, 'explicit CMD'):
             build_app.build_compose(self.spec)
+
+
+class DeclaredArchitectureTests(unittest.TestCase):
+    """A declared architecture must be backed by verified image evidence."""
+
+    def setUp(self):
+        self.evidence = json.loads(
+            (ROOT / 'compliance/evidence/published-images-dual-arch.json').read_text(encoding='utf-8'))
+        self.inspections = {
+            name: json.loads((ROOT / f'compliance/evidence/{name}-image-inspection.json').read_text(encoding='utf-8'))
+            for name in ('homebox', 'filecodebox', 'drawnix')}
+
+    def test_declared_platforms_have_matching_image_metadata(self):
+        for spec_path in sorted((ROOT / 'apps').glob('*.json')):
+            spec = json.loads(spec_path.read_text(encoding='utf-8'))
+            platforms = spec.get('platforms')
+            if not platforms or len(platforms) < 2:
+                continue
+            appid = spec['id']
+            if appid in self.inspections:
+                evidence = self.inspections[appid]['platforms']
+            else:
+                evidence = self.evidence[appid]['platforms']
+            for platform in platforms:
+                arch = {'x86_64': 'amd64', 'aarch64': 'arm64'}[platform]
+                self.assertTrue(evidence[arch]['available'], f'{appid} {arch} not in registry')
+
+    def test_no_architecture_is_declared_without_evidence(self):
+        for spec_path in sorted((ROOT / 'apps').glob('*.json')):
+            spec = json.loads(spec_path.read_text(encoding='utf-8'))
+            if not spec.get('platforms'):
+                continue
+            self.assertLessEqual(set(spec['platforms']), {'x86_64', 'aarch64'}, spec['id'])
+            self.assertEqual(spec.get('platform', 'x86_64'), 'x86_64', spec['id'])
+
+    def test_napcat_remains_single_architecture(self):
+        spec = json.loads((ROOT / 'apps/napcat.json').read_text(encoding='utf-8'))
+        self.assertNotIn('platforms', spec)
+        napcat = self.evidence['napcat']
+        self.assertIn('error', napcat)
+        self.assertFalse(napcat['platforms'].get('arm64', {}).get('available'))
+
 
 if __name__ == '__main__':
     unittest.main()

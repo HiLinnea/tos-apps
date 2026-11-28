@@ -7,6 +7,7 @@
 
 spec 字段见 apps/_template.json。
 """
+import argparse
 import glob
 import gzip
 import re
@@ -23,6 +24,7 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 LANG_ORDER = preflight.LANG_ORDER
+SUPPORTED_PLATFORMS = ("x86_64", "aarch64")
 
 
 def w(path, text):
@@ -102,6 +104,14 @@ def build_svg(spec):
 """
 
 
+def packaging_text(relative):
+    path = os.path.realpath(os.path.join(HERE, relative))
+    if os.path.commonpath([os.path.realpath(HERE), path]) != os.path.realpath(HERE):
+        raise ValueError("Referenced text files must stay inside the packaging directory")
+    with open(path, encoding="utf-8") as fh:
+        return fh.read()
+
+
 def build_compose(spec):
     appid = spec["id"]
     web_container_port = spec["web_container_port"]
@@ -116,18 +126,21 @@ def build_compose(spec):
             "Upstream license text follows; dependency notices remain in the upstream image/source.",
         ])
         for relative in spec.get("license_files", []):
-            path = os.path.realpath(os.path.join(HERE, relative))
-            if os.path.commonpath([HERE, path]) != HERE:
-                raise ValueError("license_files must stay inside the packaging directory")
-            with open(path, encoding="utf-8") as fh:
-                notices.extend(fh.read().splitlines())
+            notices.extend(packaging_text(relative).splitlines())
     out = ["# " + line for line in notices]
     out += ['version: "3.8"', "", "services:", f"  {appid}:",
            f"    image: {spec['image']}",
            f"    container_name: {appid}",
            "    restart: unless-stopped",
            f'    user: "{spec.get("container_user", "1000:1000")}"']
-    for key in ("command", "cap_drop", "security_opt"):
+    if spec.get("entrypoint_script_file"):
+        if spec.get("entrypoint"):
+            raise ValueError("Use either entrypoint or entrypoint_script_file")
+        script = packaging_text(spec['entrypoint_script_file'])
+        # Compose $$ becomes a literal $ for the container shell, not host env.
+        entrypoint = ["/bin/sh", "-ec", script.replace("$", "$$"), f"tos-{appid}"]
+        out.append("    entrypoint: " + json.dumps(entrypoint))
+    for key in ("entrypoint", "command", "cap_drop", "security_opt"):
         if spec.get(key):
             out.append(f"    {key}: {json.dumps(spec[key])}")
     out.append("    ports:")
@@ -164,14 +177,24 @@ def build_compose(spec):
     return "\n".join(out) + "\n"
 
 
-def build_one(spec_path):
+def build_one(spec_path, platform=None):
     with open(spec_path, "r", encoding="utf-8") as fh:
         spec = json.load(fh)
     appid = spec["id"]
     if not re.fullmatch(r"[a-z][a-z0-9-]{0,49}", appid):
         raise ValueError("Invalid application id; refusing filesystem changes")
+    platforms = spec.get("platforms") or [spec.get("platform", "x86_64")]
+    if platform is None and len(platforms) == 1:
+        platform = platforms[0]
+    if platform is not None:
+        if platform not in platforms:
+            raise ValueError(f"{platform} is not declared in this spec's platforms")
+        spec["platform"] = platform
+    elif len(platforms) > 1:
+        raise ValueError("Multiple platforms require an explicit platform argument")
+    suffix = f"-{platform}" if len(platforms) > 1 else ""
     root = os.path.realpath(os.path.join(HERE, "pkg"))
-    d = os.path.join(root, appid)
+    d = os.path.join(root, appid + suffix)
     if os.path.realpath(d) != d:
         raise ValueError("Refusing a redirected output directory")
     os.makedirs(d, exist_ok=True)
@@ -188,7 +211,7 @@ def build_one(spec_path):
     w(os.path.join(d, f"{appid}.svg"), build_svg(spec))
     w(os.path.join(d, "docker-compose.yml"), build_compose(spec))
 
-    tar_path = os.path.join(root, f"{appid}.tar.gz")
+    tar_path = os.path.join(root, f"{appid}{suffix}.tar.gz")
     if os.path.islink(tar_path):
         raise ValueError("Refusing a redirected archive path")
     with open(tar_path, "wb") as archive, gzip.GzipFile(filename="", mode="wb", fileobj=archive, mtime=0) as gz:
@@ -218,13 +241,28 @@ def build_one(spec_path):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--all"]
-    if "--all" in sys.argv[1:]:
-        args = sorted(glob.glob(os.path.join(HERE, "apps", "*.json")))
-    if not args:
+    parser = argparse.ArgumentParser(description="Build TOS 7 Docker packages from specs")
+    parser.add_argument("specs", nargs="*", help="spec json files")
+    parser.add_argument("--all", action="store_true", help="build every apps/*.json")
+    parser.add_argument("--platform", choices=SUPPORTED_PLATFORMS, help="build one declared architecture")
+    options = parser.parse_args()
+    specs = list(options.specs)
+    if options.all:
+        specs = sorted(glob.glob(os.path.join(HERE, "apps", "*.json")))
+    if not specs:
         print(__doc__)
         return 1
-    results = {a: build_one(a) for a in args}
+    results = {}
+    for spec_path in specs:
+        with open(spec_path, "r", encoding="utf-8") as fh:
+            spec = json.load(fh)
+        declared = spec.get("platforms") or [spec.get("platform", "x86_64")]
+        targets = [options.platform] if options.platform else declared
+        for target in targets:
+            if target not in declared:
+                raise SystemExit(f"{spec_path} does not declare platform {target}")
+            label = f"{spec_path} [{target}]"
+            results[label] = build_one(spec_path, target)
     bad = [k for k, v in results.items() if not v]
     print(f"\n汇总: {len(results) - len(bad)} 通过 / {len(bad)} 失败")
     for b in bad:

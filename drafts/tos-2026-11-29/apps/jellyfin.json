@@ -1,0 +1,45 @@
+{
+  "id": "jellyfin",
+  "name": "Jellyfin",
+  "publisher": "Linnea",
+  "version": "12.4",
+  "image": "jellyfin/jellyfin:12.4",
+  "web_port": 18096,
+  "web_container_port": 8096,
+  "ports": [
+    "18096:8096"
+  ],
+  "volumes": [
+    "./config:/config",
+    "./cache:/cache",
+    "./media:/media"
+  ],
+  "env": [
+    "TZ=${TZ:-Asia/Shanghai}"
+  ],
+  "category": [
+    "Audio_Video_Entertainment"
+  ],
+  "help": "https://jellyfin.org/docs/general/installation/container/",
+  "descript": {
+    "zh-cn": "开源媒体服务器。整理并串流电影、剧集、音乐与照片，支持多用户、字幕与转码，可配合手机、电视客户端观看。",
+    "zh-hk": "開源媒體伺服器。整理並串流電影、劇集、音樂與相片，支援多用戶、字幕與轉碼。",
+    "en-us": "Open-source media server. Organises and streams movies, shows, music and photos, with multi-user support, subtitles and transcoding."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布，基于 Jellyfin 12.4。",
+    "en-us": "1. Initial release, based on Jellyfin 12.4."
+  },
+  "important": {
+    "zh-cn": "需先安装并启用 DockerEngine。首次打开 18096 端口进入初始化向导。媒体文件请放入应用数据目录下的 media 文件夹（/Volume1/DockerAppData/jellyfin/media）。本包未映射硬件转码设备，默认使用软件转码。",
+    "en-us": "Requires DockerEngine. Open port 18096 for the setup wizard. Place media files in the app data folder media/ (/Volume1/DockerAppData/jellyfin/media). Hardware transcoding devices are not mapped; software transcoding is used."
+  },
+  "accent": "#7C3AED",
+  "glyph": "J",
+  "start_period": "240s",
+  "font_size": 180,
+  "platforms": [
+    "x86_64",
+    "aarch64"
+  ]
+}

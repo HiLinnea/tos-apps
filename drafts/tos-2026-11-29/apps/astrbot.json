@@ -1,0 +1,44 @@
+{
+  "id": "astrbot",
+  "name": "AstrBot",
+  "publisher": "Linnea",
+  "version": "4.29.4",
+  "image": "soulter/astrbot:v4.29.4",
+  "web_port": 16185,
+  "web_container_port": 6185,
+  "ports": [
+    "16185:6185",
+    "16199:6199"
+  ],
+  "volumes": [
+    "./data:/AstrBot/data"
+  ],
+  "env": [
+    "TZ=${TZ:-Asia/Shanghai}"
+  ],
+  "category": [
+    "Artificial_Intelligence",
+    "Development_Tools"
+  ],
+  "help": "https://docs.astrbot.app/deploy/astrbot/docker.html",
+  "descript": {
+    "zh-cn": "多平台聊天机器人框架，支持 QQ、微信、Telegram、飞书等平台接入大模型，内置 WebUI 管理面板与插件市场。",
+    "zh-hk": "多平台聊天機械人框架，支援 QQ、微信、Telegram、飛書等平台接入大模型，內建 WebUI 管理面板與外掛市場。",
+    "en-us": "Multi-platform chatbot framework. Connects QQ, WeChat, Telegram and Lark to LLMs, with a built-in WebUI dashboard and plugin marketplace."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布，基于 AstrBot v4.29.4（含 NAS 环境插件安装修复）。",
+    "en-us": "1. Initial release, based on AstrBot v4.29.4."
+  },
+  "important": {
+    "zh-cn": "需先安装并启用 DockerEngine。WebUI 在 16185 端口，初始密码见容器启动日志。OneBot v11 反向 WS 端口为 16199。",
+    "en-us": "Requires DockerEngine. WebUI is on port 16185; the initial password is printed in the container log. OneBot v11 WebSocket port is 16199."
+  },
+  "accent": "#6366F1",
+  "glyph": "A",
+  "start_period": "180s",
+  "platforms": [
+    "x86_64",
+    "aarch64"
+  ]
+}

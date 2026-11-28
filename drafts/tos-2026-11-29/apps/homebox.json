@@ -6,16 +6,19 @@
   "beta": true,
   "image": "sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
   "container_user": "65532:65532",
+  "platforms": ["x86_64", "aarch64"],
+  "platform": "x86_64",
   "web_port": 17745,
   "web_container_port": 7745,
   "ports": ["17745:7745"],
   "volumes": ["./data:/data"],
   "env": [
     "HBOX_MODE=production",
-    "HBOX_AUTH_API_KEY_PEPPER=${HBOX_AUTH_API_KEY_PEPPER:?Set a persistent random value of at least 32 bytes before starting Homebox}",
     "HBOX_OPTIONS_ALLOW_ANALYTICS=false",
     "HBOX_OTEL_ENABLED=false"
   ],
+  "entrypoint_script_file": "scripts/homebox-entrypoint.sh",
+  "command": ["/data/config.yml"],
   "cap_drop": ["ALL"],
   "security_opt": ["no-new-privileges:true"],
   "healthcheck_test": ["CMD", "wget", "--no-verbose", "--tries=1", "-O", "/dev/null", "http://127.0.0.1:7745/api/v1/status"],
@@ -38,7 +41,7 @@
     "en-us": "Draft using the official Homebox 0.27.1 rootless image, pinned by digest. Analytics and OTEL explicitly disabled. Not submitted."
   },
   "important": {
-    "zh-cn": "许可证 AGPL-3.0；上游源码 https://github.com/sysadminsmedia/homebox/tree/v0.27.1 。原项目 hay-kot，现由 sysadminsmedia 维护。完整许可随 compose 注释附带。启动前必须在本地提供至少 32 字节的随机 HBOX_AUTH_API_KEY_PEPPER 并持久保管，不得用通用默认值；变更会使既有 API 密钥失效。数据目录须允许 UID:GID 65532:65532 写入。TOS 安装界面是否支持该必填变量尚待验证，因此本包不能视为可一键上架。仅在可信局域网测试；外网使用需 HTTPS 与访问控制。分析关闭不代表零外联，更新检查和用户配置的外部服务仍需观察。",
-    "en-us": "AGPL-3.0; upstream source https://github.com/sysadminsmedia/homebox/tree/v0.27.1 . Originally by hay-kot; maintained by sysadminsmedia. Full license is embedded as compose comments. Before starting, supply and retain a locally generated random HBOX_AUTH_API_KEY_PEPPER of at least 32 bytes; no shared default. Changing it invalidates existing API keys. Data must be writable by UID:GID 65532:65532. Required-variable support in the TOS installer is unverified; this is not a one-click-ready submission. Test on a trusted LAN; public exposure requires HTTPS and access control. Disabled analytics does not establish zero outbound traffic."
+    "zh-cn": "许可证 AGPL-3.0；上游源码 https://github.com/sysadminsmedia/homebox/tree/v0.27.1 。原项目 hay-kot，现由 sysadminsmedia 维护。完整许可随 compose 注释附带。首次启动将以普通用户生成 48 随机字节的 pepper，保存为 /data/.tos-api-key-pepper（0600）；以后复用，损坏即停止，不自动覆盖。必须连同数据库备份；丢失或变更会使既有 API 密钥失效。NAS 管理员仍可读取该文件。数据目录须允许 UID:GID 65532:65532 写入。内嵌初始化脚本和挂载权限尚需 TOS 实测，本包不是已验收的一键上架版本。仅在可信局域网测试；外网使用需 HTTPS 与访问控制。分析关闭不代表零外联，更新检查和用户配置的外部服务仍需观察。",
+    "en-us": "AGPL-3.0; upstream source https://github.com/sysadminsmedia/homebox/tree/v0.27.1 . Originally by hay-kot; maintained by sysadminsmedia. Full license is embedded as compose comments. At first start the nonroot wrapper generates 48 random bytes and persists the pepper to /data/.tos-api-key-pepper (0600). Later starts reuse it; corruption fails closed instead of replacing it. Back it up with the database; losing or changing it invalidates API keys. NAS administrators can still read this file. Data must be writable by UID:GID 65532:65532. The embedded script and mount permissions still require TOS acceptance; this is not a verified one-click-ready submission. Test on a trusted LAN; public exposure requires HTTPS and access control. Disabled analytics does not establish zero outbound traffic."
   }
 }

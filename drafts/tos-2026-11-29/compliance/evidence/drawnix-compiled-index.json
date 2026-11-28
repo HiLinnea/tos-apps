@@ -1,0 +1,9 @@
+{
+  "image": "pubuzhixing/drawnix",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:3d08a19c0679014f8861f58108e4e71386ddd829888083fead8a85cb85eb1d26",
+  "archive_entry": "home/static/index.html",
+  "sha256": "af14d4f2a291e7fe570d323145c2acbe5cc40274e257cf938371a0959c8e724f",
+  "size": 7422,
+  "runtime_tested": false
+}

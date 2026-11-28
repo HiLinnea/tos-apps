@@ -2,32 +2,65 @@
   "repository": "lanol/filecodebox",
   "tag": "2.9.0",
   "index_digest": "sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
-  "platform": "linux/amd64",
-  "manifest_digest": "sha256:990038c48318548f5cc5a8505076d1fe8d2f6268780b44be89e1b6a50cce48ae",
-  "config_digest": "sha256:96945dbb18e36f1639eb7d0f0f39eab90b0572f582f4f90b06c9e15b28096a58",
-  "created": "2026-11-16T07:48:31.054811547Z",
-  "User": null,
-  "WorkingDir": "/app",
-  "Entrypoint": null,
-  "Cmd": [
-    "sh",
-    "-c",
-    "access_log_arg=--no-access-log; if [ \"${APP_ENV:-development}\" != \"production\" ] || [ \"${ACCESS_LOG:-false}\" = \"true\" ]; then access_log_arg=--access-log; fi; exec uvicorn main:app --host \"$HOST\" --port \"$PORT\" --workers \"$WORKERS\" --log-level \"$LOG_LEVEL\" \"$access_log_arg\" --timeout-keep-alive \"${TIMEOUT_KEEP_ALIVE:-5}\" --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-}\""
-  ],
-  "Healthcheck": null,
-  "Labels": {
-    "author": "Lan",
-    "email": "xzu@live.com",
-    "org.opencontainers.image.created": "2026-11-16T07:45:52.930Z",
-    "org.opencontainers.image.description": "\u6587\u4ef6\u5feb\u9012\u67dc-\u533f\u540d\u53e3\u4ee4\u5206\u4eab\u6587\u672c\uff0c\u6587\u4ef6\uff0c\u50cf\u62ff\u5feb\u9012\u4e00\u6837\u53d6\u6587\u4ef6\uff08FileCodeBox - File Express Cabinet - Anonymous Passcode Sharing Text, Files, Like Taking Express Delivery for Files\uff09",
-    "org.opencontainers.image.filecodebox.frontend-2023-revision": "81ec1cb2b525d805064dafcdedc544ba1286e29b",
-    "org.opencontainers.image.filecodebox.frontend-2024-revision": "3a7c57288190db5832d85c8cf43207f888056429",
-    "org.opencontainers.image.licenses": "LGPL-3.0",
-    "org.opencontainers.image.revision": "42b2c29ccb56686847d075aebb3ce1893733f7b0",
-    "org.opencontainers.image.source": "https://github.com/vastsa/FileCodeBox",
-    "org.opencontainers.image.title": "FileCodeBox",
-    "org.opencontainers.image.url": "https://github.com/vastsa/FileCodeBox",
-    "org.opencontainers.image.version": "2.9.0"
+  "platforms": {
+    "amd64": {
+      "available": true,
+      "manifest_digest": "sha256:990038c48318548f5cc5a8505076d1fe8d2f6268780b44be89e1b6a50cce48ae",
+      "config_digest": "sha256:96945dbb18e36f1639eb7d0f0f39eab90b0572f582f4f90b06c9e15b28096a58",
+      "created": "2026-11-16T07:48:31.054811547Z",
+      "User": null,
+      "WorkingDir": "/app",
+      "Entrypoint": null,
+      "Cmd": [
+        "sh",
+        "-c",
+        "access_log_arg=--no-access-log; if [ \"${APP_ENV:-development}\" != \"production\" ] || [ \"${ACCESS_LOG:-false}\" = \"true\" ]; then access_log_arg=--access-log; fi; exec uvicorn main:app --host \"$HOST\" --port \"$PORT\" --workers \"$WORKERS\" --log-level \"$LOG_LEVEL\" \"$access_log_arg\" --timeout-keep-alive \"${TIMEOUT_KEEP_ALIVE:-5}\" --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-}\""
+      ],
+      "Healthcheck": null,
+      "Labels": {
+        "author": "Lan",
+        "email": "xzu@live.com",
+        "org.opencontainers.image.created": "2026-11-16T07:45:52.930Z",
+        "org.opencontainers.image.description": "\u6587\u4ef6\u5feb\u9012\u67dc-\u533f\u540d\u53e3\u4ee4\u5206\u4eab\u6587\u672c\uff0c\u6587\u4ef6\uff0c\u50cf\u62ff\u5feb\u9012\u4e00\u6837\u53d6\u6587\u4ef6\uff08FileCodeBox - File Express Cabinet - Anonymous Passcode Sharing Text, Files, Like Taking Express Delivery for Files\uff09",
+        "org.opencontainers.image.filecodebox.frontend-2023-revision": "81ec1cb2b525d805064dafcdedc544ba1286e29b",
+        "org.opencontainers.image.filecodebox.frontend-2024-revision": "3a7c57288190db5832d85c8cf43207f888056429",
+        "org.opencontainers.image.licenses": "LGPL-3.0",
+        "org.opencontainers.image.revision": "42b2c29ccb56686847d075aebb3ce1893733f7b0",
+        "org.opencontainers.image.source": "https://github.com/vastsa/FileCodeBox",
+        "org.opencontainers.image.title": "FileCodeBox",
+        "org.opencontainers.image.url": "https://github.com/vastsa/FileCodeBox",
+        "org.opencontainers.image.version": "2.9.0"
+      }
+    },
+    "arm64": {
+      "available": true,
+      "manifest_digest": "sha256:16437b84f1c85784b25c10a3be72683ee8d4b85e84d61d0dd26563b9f48f7aba",
+      "config_digest": "sha256:c4374ae96c7bbf404f378c3ba05b66469460437bd8aa50241e3e01452b29d31c",
+      "created": "2026-11-16T07:49:40.206599271Z",
+      "User": null,
+      "WorkingDir": "/app",
+      "Entrypoint": null,
+      "Cmd": [
+        "sh",
+        "-c",
+        "access_log_arg=--no-access-log; if [ \"${APP_ENV:-development}\" != \"production\" ] || [ \"${ACCESS_LOG:-false}\" = \"true\" ]; then access_log_arg=--access-log; fi; exec uvicorn main:app --host \"$HOST\" --port \"$PORT\" --workers \"$WORKERS\" --log-level \"$LOG_LEVEL\" \"$access_log_arg\" --timeout-keep-alive \"${TIMEOUT_KEEP_ALIVE:-5}\" --proxy-headers --forwarded-allow-ips \"${FORWARDED_ALLOW_IPS:-}\""
+      ],
+      "Healthcheck": null,
+      "Labels": {
+        "author": "Lan",
+        "email": "xzu@live.com",
+        "org.opencontainers.image.created": "2026-11-16T07:45:52.930Z",
+        "org.opencontainers.image.description": "\u6587\u4ef6\u5feb\u9012\u67dc-\u533f\u540d\u53e3\u4ee4\u5206\u4eab\u6587\u672c\uff0c\u6587\u4ef6\uff0c\u50cf\u62ff\u5feb\u9012\u4e00\u6837\u53d6\u6587\u4ef6\uff08FileCodeBox - File Express Cabinet - Anonymous Passcode Sharing Text, Files, Like Taking Express Delivery for Files\uff09",
+        "org.opencontainers.image.filecodebox.frontend-2023-revision": "81ec1cb2b525d805064dafcdedc544ba1286e29b",
+        "org.opencontainers.image.filecodebox.frontend-2024-revision": "3a7c57288190db5832d85c8cf43207f888056429",
+        "org.opencontainers.image.licenses": "LGPL-3.0",
+        "org.opencontainers.image.revision": "42b2c29ccb56686847d075aebb3ce1893733f7b0",
+        "org.opencontainers.image.source": "https://github.com/vastsa/FileCodeBox",
+        "org.opencontainers.image.title": "FileCodeBox",
+        "org.opencontainers.image.url": "https://github.com/vastsa/FileCodeBox",
+        "org.opencontainers.image.version": "2.9.0"
+      }
+    }
   },
   "runtime_tested": false
 }

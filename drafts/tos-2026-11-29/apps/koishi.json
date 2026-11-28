@@ -1,0 +1,43 @@
+{
+  "id": "koishi",
+  "name": "Koishi",
+  "publisher": "Linnea",
+  "version": "4.18.11",
+  "image": "koishijs/koishi@sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
+  "web_port": 15140,
+  "web_container_port": 5140,
+  "ports": [
+    "15140:5140"
+  ],
+  "volumes": [
+    "./data:/koishi"
+  ],
+  "env": [
+    "TZ=${TZ:-Asia/Shanghai}"
+  ],
+  "category": [
+    "Development_Tools",
+    "Utilities"
+  ],
+  "help": "https://koishi.chat/zh-CN/guide/",
+  "descript": {
+    "zh-cn": "跨平台聊天机器人框架。通过 Web 控制台安装插件与适配器，接入 QQ、Discord、Telegram 等平台，内置插件市场与可视化配置。",
+    "zh-hk": "跨平台聊天機械人框架。透過 Web 控制台安裝外掛與適配器，接入 QQ、Discord、Telegram 等平台。",
+    "en-us": "Cross-platform chatbot framework. Install plugins and adapters from the web console and connect QQ, Discord, Telegram and more, with a built-in plugin market."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布，基于 Koishi 4.18.11。",
+    "en-us": "1. Initial release, based on Koishi 4.18.11."
+  },
+  "important": {
+    "zh-cn": "需先安装并启用 DockerEngine。首次启动需初始化依赖，请等待 1-3 分钟后访问 15140 端口进入控制台。与 QQ 对接请先安装 adapter-onebot 插件，再连接 NapCat 的 OneBot 反向 WebSocket。",
+    "en-us": "Requires DockerEngine. The first start installs dependencies; wait 1-3 minutes then open port 15140. To connect QQ, install the adapter-onebot plugin and point it at NapCat's OneBot reverse WebSocket."
+  },
+  "accent": "#14B8A6",
+  "glyph": "K",
+  "start_period": "240s",
+  "platforms": [
+    "x86_64",
+    "aarch64"
+  ]
+}

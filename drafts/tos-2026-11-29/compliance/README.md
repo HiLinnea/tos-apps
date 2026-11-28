@@ -8,7 +8,7 @@
 
 | 项目 | 许可 / 上游 | 当前产物 | 必须解决的事项 |
 | --- | --- | --- | --- |
-| Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 TOS 草稿包 | 本地随机 pepper 的安全注入及 TOS 安装流程；65532 数据权限；功能、重启、扫描、外联与浏览器测试 |
+| Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 x86_64 + aarch64 双架构草稿包 | 内嵌 pepper 初始化脚本在真实 TOS 上的行为；65532 数据权限；功能、重启、扫描、外联与浏览器测试；两架构分别实机测试 |
 | FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | 固定镜像及源码审计记录，暂不生成可发布包 | 非 root 实测；两个独立前端仓库在已定位 revision 下的许可；匿名上传/MCP 默认策略与网络访问控制 |
 | Drawnix 0.4.1 | MIT；plait-board/drawnix | 固定镜像及源码审计记录，暂不生成可发布包 | 声明/去除默认浏览器 Umami；scratch 镜像缺少健康探针；容器改用高端口并实测 |
 | Excalidraw | MIT；excalidraw/excalidraw | 源码与官方发布流程审计记录，暂不生成可发布包 | 选择并锁定现代镜像 digest；非 root nginx 启动/可写路径；核实最终前端产物中的分析脚本与协作外联 |
@@ -26,6 +26,22 @@
 - 第 9 章运行流程描述了平台对挂载目录进行用户解析和 chown；这提供适配依据，但不替代 65532、bind mount、旧数据迁移的实机验证。
 
 Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说明也声明许可、非官方身份、源代码及启动限制。仍须验证安装/商店展示是否保留并有效提供这些声明；不能只因为字符串存在就声称合规审核通过。
+
+## 双架构（x86_64 / aarch64）
+
+官方第 9 章明确 `platform` 只接受 `x86_64` 或 `aarch64` 单值，不支持 `all`；多架构必须**分别构建、分别提交**，包名带架构后缀。因此本目录为每个声明的架构各生成一份四文件包：
+
+- `pkg/<appid>-x86_64.tar.gz` 与 `pkg/<appid>-aarch64.tar.gz`；两份除 `config.ini` 的 `platform` 字段外，其余三个文件字节完全一致（`verify_dual_arch.py` 校验）。
+- 同一应用的两个架构必须分别走一次“创建版本 → 校验 → 确认”，不能用一个包冒充双架构。
+
+已声明双架构并已生成两份包：Homebox、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
+
+**仍未满足的门禁：** 没有任何 aarch64 硬件或模拟运行证据。镜像存在 arm64 描述符只证明可拉取对应二进制，不证明该二进制在这版 TOS、这个内核、这套挂载权限下能启动。真实审核要求“x86_64 / aarch64 双架构分别测试通过”，所以两个包都必须在对应设备上跑通才能提交，缺一架构就只能按单架构提交。
+
+已发现的问题（本轮实测）：
+
+- **NapCat 镜像已不可拉取。** `mlikiowa/napcat-docker:v4.18.42` 现在 Docker Hub 返回 404，`mlikiowa` 命名空间公开仓库数为 0；上游 `NapNeko/NapCatQQ` README 仅剩 “Ending”，官方文档自述定位为 x64 平台。已上架的 NapCat 版本因此处于“新装会失败”的状态。未擅自改写或重新提交，需决定改用一个可核实、可持续维护的镜像或撤回该版本；在此之前它不应被算作双架构候选。
+- Koishi 的固定 digest `sha256:5f8b1ea8…` 同时是 `latest` 与 `v1.16.0` 的索引摘要（2026-02-28 构建），amd64/arm64 均存在；但包内声明的应用版本是 4.18.11，该镜像内部的 Koishi 版本仍未经运行核对。
 
 ## 已固定的 Docker Hub 镜像
 
@@ -83,22 +99,26 @@ Excalidraw 官方当前 workflow 只推 latest，现代镜像需用 digest 固�
 
 ```sh
 python -m unittest -v test_build_app
-python build_app.py apps/homebox.json
-python preflight.py pkg/homebox --tar pkg/homebox.tar.gz
+python -m unittest -v test_homebox_init   # 需要可启动的 POSIX shell
+python build_app.py apps/homebox.json      # 每个声明架构各出一份包
+python build_app.py apps/homebox.json --platform aarch64
+python verify_dual_arch.py
+python preflight.py pkg/homebox-x86_64 --tar pkg/homebox-x86_64.tar.gz
 ```
 
 证据已随开发资料保存；[采集脚本](../fetch_compliance_evidence.py) 使用公开 URL，无需令牌；缓存文件 SHA-256 与来源见 [清单](evidence/sources.json)。该脚本默认保留已有缓存，避免移动分支刷新后静默改变已审计资料。[镜像审计脚本](../inspect_public_images.py) 仅申请匿名 pull 授权，验证 OCI index/manifest/config 的 SHA-256，不运行容器，不读取开发者凭据。
 
 构建脚本用于生成 TOS 部署配置，不声称可从主项目 tag 完全复现 upstream 多仓库/未锁定基础镜像的二进制。源码链接不代替适用许可证的完整 Corresponding Source 义务；后续如果实际再分发镜像，需要额外核查对应源码、构建依赖和全部第三方声明。
 
-本次本地实测：生成器 8 项单元测试通过；Homebox 归档预检通过；连续两次构建字节一致（15,285 字节，SHA-256 `9f2d59236a3f4115b638a0232a459920f5bc75c7c8722408654cc6120b4aeb89`）。三项目的 amd64 OCI index/manifest/config 已从 Docker Hub Registry 直接读取并验证 SHA-256。Homebox 镜像声明 User=nonroot、版本 label=0.27.1-rootless、source revision=`1fd28822634a3d5935c002d569559ef46530d4a0`；这仍不证明二进制版本或业务功能已实测。
+本次本地实测：生成器 14 项单元测试通过；Entrypoint 脚本 4 项静态断言通过，7 项动态 shell 测试因本机无法启动 POSIX shell（Windows 沙箱禁止 MSYS2 建立信号管道）而跳过，**这些动态行为尚未执行过**；Homebox 归档预检通过；构建可复现（连续两次字节一致）。`verify_dual_arch.py` 检查了 10 份双架构归档：`config.ini` 的 `platform` 与包名一致，两个架构间除 `config.ini` 外其余文件字节一致。五个镜像仓库的 amd64 与 arm64 OCI index/manifest/config 已从 Registry 直接读取并验证 SHA-256。Homebox 两架构均声明 User=nonroot、版本 label=0.27.1-rootless、source revision=`1fd28822634a3d5935c002d569559ef46530d4a0`；这仍不证明二进制版本或业务功能已实测。
 
-当前只有本地配置/归档预检与生成器单元测试通过。缺少 Docker、Trivy、TOS 真机和浏览器运行证据。提交门禁仍为：
+当前只有本地配置/归档预检、镜像元数据校验与生成器单元测试通过。缺少 Docker、Trivy、TOS 真机（尤其 aarch64 设备）和浏览器运行证据。提交门禁仍为：
 
 1. 解决每项启动与许可待办，保留完整源码/构建及依赖资料并公开实际链接；
 2. 固定镜像拉取及版本核对，普通用户启动、健康、停止、重启、升级/备份/卸载测试；
-3. 挂载权限与敏感路径检查、漏洞扫描、容器及浏览器外联观察；
-4. 核实认证、TOS 用户权限和公网风险说明；
-5. 再创建平台校验任务，确认校验通过后才考虑确认审核版本。
+3. **每个申报架构分别**在对应硬件上完成安装/启动/停止/卸载与功能测试（仅有 arm64 镜像摘要不算测试）；
+4. 挂载权限与敏感路径检查、漏洞扫描、容器及浏览器外联观察；
+5. 核实认证、TOS 用户权限和公网风险说明；
+6. 再创建平台校验任务，确认校验通过后才考虑确认审核版本；双架构要分别提交两个版本记录。
 
 本批未调用开发者平台创建应用、创建版本、确认或撤回任何已有版本。
