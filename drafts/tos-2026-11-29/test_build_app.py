@@ -111,7 +111,7 @@ class DeclaredArchitectureTests(unittest.TestCase):
             (ROOT / 'compliance/evidence/published-images-dual-arch.json').read_text(encoding='utf-8'))
         self.inspections = {
             name: json.loads((ROOT / f'compliance/evidence/{name}-image-inspection.json').read_text(encoding='utf-8'))
-            for name in ('homebox', 'filecodebox', 'drawnix')}
+            for name in ('homebox', 'filecodebox', 'drawnix', 'lobechat')}
 
     def test_declared_platforms_have_matching_image_metadata(self):
         for spec_path in sorted((ROOT / 'apps').glob('*.json')):
@@ -196,6 +196,35 @@ class ExcalidrawPatchTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), evidence['sha256'])
         self.assertEqual(evidence['path'], 'usr/share/nginx/html/index.html')
         self.assertFalse(evidence['runtime_tested'])
+
+
+class LobeChatSpecTests(unittest.TestCase):
+    def test_uses_the_image_uid_from_its_own_passwd(self):
+        spec = json.loads((ROOT / 'apps/lobechat.json').read_text(encoding='utf-8'))
+        passwd = (ROOT / 'compliance/evidence/lobechat-etc-passwd').read_text(encoding='utf-8')
+        line = next(l for l in passwd.splitlines() if l.startswith('nextjs:'))
+        fields = line.split(':')
+        self.assertEqual(spec['container_user'], f'{fields[2]}:{fields[3]}')
+        inspection = json.loads(
+            (ROOT / 'compliance/evidence/lobechat-image-inspection.json').read_text(encoding='utf-8'))
+        self.assertEqual(inspection['index_digest'], spec['image'].split('@')[1])
+        for arch in ('amd64', 'arm64'):
+            self.assertTrue(inspection['platforms'][arch]['available'])
+            self.assertEqual(inspection['platforms'][arch]['User'], 'nextjs')
+        self.assertFalse(inspection['runtime_tested'])
+
+    def test_healthcheck_uses_the_bundled_node_runtime(self):
+        spec = json.loads((ROOT / 'apps/lobechat.json').read_text(encoding='utf-8'))
+        probe = spec['healthcheck_test']
+        self.assertEqual(probe[:2], ['CMD', '/bin/node'])
+        self.assertIn('127.0.0.1:3210', probe[-1])
+
+    def test_license_text_is_embedded(self):
+        spec = json.loads((ROOT / 'apps/lobechat.json').read_text(encoding='utf-8'))
+        text = build_app.build_compose(spec)
+        license_text = (ROOT / spec['license_files'][0]).read_text(encoding='utf-8')
+        self.assertIn('\n'.join('# ' + line for line in license_text.splitlines()), text)
+        self.assertIn('does not modify or redistribute', text)
 
 
 if __name__ == '__main__':

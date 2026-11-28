@@ -117,5 +117,14 @@ def find_in_image(name, repo, tag, index_digest, target_path):
 
 
 if __name__ == '__main__':
-    for name, (repo, tag, digest, path) in TARGETS.items():
-        find_in_image(name, repo, tag, digest, path)
+    import argparse
+    parser = argparse.ArgumentParser(description='Extract one file from a pinned public image')
+    parser.add_argument('--name', required=True)
+    parser.add_argument('--repo', required=True)
+    parser.add_argument('--tag', required=True)
+    parser.add_argument('--digest', required=True, help='image index digest')
+    parser.add_argument('--path', required=True, help='file path inside the image')
+    parser.add_argument('--max-mb', type=int, default=80, help='largest layer to download')
+    options = parser.parse_args()
+    MAX_LAYER = options.max_mb * 1024 * 1024
+    find_in_image(options.name, options.repo, options.tag, options.digest, options.path)

@@ -1,0 +1,56 @@
+{
+  "repository": "lobehub/lobe-chat",
+  "tag": "1.143.3",
+  "index_digest": "sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
+  "platforms": {
+    "amd64": {
+      "available": true,
+      "manifest_digest": "sha256:8d70e212d1acc4b94397a3b42bae84c8b35fd2bdb3a49b4f340b5f9584395afd",
+      "created": "2026-01-25T03:24:34.132717315Z",
+      "User": "nextjs",
+      "WorkingDir": "/",
+      "Entrypoint": [
+        "/bin/node"
+      ],
+      "Cmd": [
+        "/app/startServer.js"
+      ],
+      "Healthcheck": null,
+      "Labels": {
+        "org.opencontainers.image.created": "2026-01-25T03:16:01.065Z",
+        "org.opencontainers.image.description": "\ud83e\udd2f LobeHub - an open-source, modern design AI Agent Workspace. Supports multiple AI providers, Knowledge Base (file upload / RAG ), one click install MCP Marketplace and Artifacts / Thinking. One-click FREE deployment of your private AI Agent application.",
+        "org.opencontainers.image.licenses": "NOASSERTION",
+        "org.opencontainers.image.revision": "d718de7e1af2dd7281c4eaca70f627e4b9deddb1",
+        "org.opencontainers.image.source": "https://github.com/lobehub/lobe-chat",
+        "org.opencontainers.image.title": "lobe-chat",
+        "org.opencontainers.image.url": "https://github.com/lobehub/lobe-chat",
+        "org.opencontainers.image.version": "1.143.3"
+      }
+    },
+    "arm64": {
+      "available": true,
+      "manifest_digest": "sha256:52f6861d1d8fb374ffd8597919748591d0836034b1ec25a00f9fea92412b496d",
+      "created": "2026-01-25T03:25:20.600527079Z",
+      "User": "nextjs",
+      "WorkingDir": "/",
+      "Entrypoint": [
+        "/bin/node"
+      ],
+      "Cmd": [
+        "/app/startServer.js"
+      ],
+      "Healthcheck": null,
+      "Labels": {
+        "org.opencontainers.image.created": "2026-01-25T03:15:55.301Z",
+        "org.opencontainers.image.description": "\ud83e\udd2f LobeHub - an open-source, modern design AI Agent Workspace. Supports multiple AI providers, Knowledge Base (file upload / RAG ), one click install MCP Marketplace and Artifacts / Thinking. One-click FREE deployment of your private AI Agent application.",
+        "org.opencontainers.image.licenses": "NOASSERTION",
+        "org.opencontainers.image.revision": "d718de7e1af2dd7281c4eaca70f627e4b9deddb1",
+        "org.opencontainers.image.source": "https://github.com/lobehub/lobe-chat",
+        "org.opencontainers.image.title": "lobe-chat",
+        "org.opencontainers.image.url": "https://github.com/lobehub/lobe-chat",
+        "org.opencontainers.image.version": "1.143.3"
+      }
+    }
+  },
+  "runtime_tested": false
+}

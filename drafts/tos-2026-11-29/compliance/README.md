@@ -12,6 +12,9 @@
 | FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | x86_64 + aarch64 双架构草稿包（普通用户 1000:1000，Python urllib 健康探针） | 非 root 实测（上游镜像默认 root）；`/app/data` 写权限；两个前端仓库在固定 revision 下的许可覆盖；游客上传/MCP 默认无令牌的风险说明 |
 | Drawnix 0.4.1 | MIT；plait-board/drawnix | 已生成去遥测后的 `index.html`（可复核一行差异）与未构建的派生 Dockerfile | 需要 Docker 才能构建派生镜像；scratch 镜像必须自带探针；8080 端口与非 root 实测；BusyBox GPL-2.0 的再分发义务 |
 | Excalidraw | MIT；excalidraw/excalidraw | 已确认固定镜像内存在 Simple Analytics 并生成去遥测 `index.html`；派生镜像草案未构建 | 派生镜像需构建与两架构测试；默认字体 CDN 外联需说明；BusyBox GPL-2.0 义务；协作/云功能不得虚标 |
+| LobeChat 1.143.3 | LobeHub Community License；lobehub/lobe-chat | x86_64 + aarch64 双架构草稿包（镜像本身即非 root 1001） | 默认无访问密码需在文案提示；外接 Postgres 属可选；实机与两架构测试 |
+
+其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 
 许可证允许开源使用不等于商标、所有依赖/素材和镜像重分发已经全部获得核验。这里没有作出“无漏洞”“无后门”“零外联”的保证。
 
@@ -34,7 +37,7 @@ Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说
 - `pkg/<appid>-x86_64.tar.gz` 与 `pkg/<appid>-aarch64.tar.gz`；两份除 `config.ini` 的 `platform` 字段外，其余三个文件字节完全一致（`verify_dual_arch.py` 校验）。
 - 同一应用的两个架构必须分别走一次“创建版本 → 校验 → 确认”，不能用一个包冒充双架构。
 
-已声明双架构并已生成两份包：Homebox、FileCodeBox、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权；FileCodeBox 的普通用户运行方式尚未实测）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
+已声明双架构并已生成两份包：Homebox、FileCodeBox、LobeChat、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权；FileCodeBox 的普通用户运行方式尚未实测）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
 
 **已确定的提交策略：先只提交 x86_64。** aarch64 包保留为待测产物；在该架构实机通过前不提交、也不在商店描述里声称已支持 ARM。双架构要分别提交两个版本记录。
 
@@ -110,6 +113,8 @@ NAS 上需确认端口未占用、bind 数据目录允许 65532:65532 读写；�
 - 自托管静态前端不等于已经部署实时协作、云保存等服务；商店描述不得承诺未部署的功能。
 
 ## 构建及验证
+
+评审清单由 [gen_manifest.py](../gen_manifest.py) 从规格、归档与证据自动生成到 [manifest.json](manifest.json)：每个应用记录镜像、架构、归档 SHA-256、许可文件是否存在，以及注册表里该镜像的架构可用性。无法解析的镜像会被标成 `blocked_reason`，不会因为归档存在就算“可用”。
 
 从打包目录执行：
 

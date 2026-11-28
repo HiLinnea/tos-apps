@@ -1,0 +1,39 @@
+{
+  "id": "lobechat",
+  "name": "LobeChat",
+  "publisher": "Linnea",
+  "version": "1.143.3",
+  "beta": true,
+  "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
+  "container_user": "1001:1001",
+  "platforms": ["x86_64", "aarch64"],
+  "platform": "x86_64",
+  "web_port": 16310,
+  "web_container_port": 3210,
+  "ports": ["16310:3210"],
+  "volumes": [],
+  "env": [],
+  "healthcheck_test": ["CMD", "/bin/node", "-e", "fetch('http://127.0.0.1:3210/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"],
+  "start_period": "120s",
+  "category": ["Artificial_Intelligence"],
+  "help": "https://lobehub.com/docs/self-hosting/start",
+  "source_url": "https://github.com/lobehub/lobe-chat/tree/v1.143.3",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "LobeHub Community License",
+  "license_files": ["compliance/evidence/lobechat-LICENSE"],
+  "attribution": "LobeChat is by LobeHub and contributors, distributed under the LobeHub Community License (Apache-2.0 with additional conditions). This package only references the upstream image by digest and does not modify or redistribute it.",
+  "accent": "#8B5CF6",
+  "glyph": "L",
+  "descript": {
+    "zh-cn": "开源 AI 对话应用，支持多家模型服务商与插件。草稿：尚未完成 TOS 实机验收，也未提交审核。",
+    "en-us": "Open-source AI chat application with multiple model providers and plugins. Draft: TOS runtime acceptance and submission are still pending."
+  },
+  "release_note": {
+    "zh-cn": "基于 LobeChat 1.143.3 固定镜像的草稿；镜像本身以非 root 用户 1001 运行；未提交。",
+    "en-us": "Draft using the pinned LobeChat 1.143.3 image, which already runs as non-root user 1001. Not submitted."
+  },
+  "important": {
+    "zh-cn": "许可证为 LobeHub Community License（Apache-2.0 附加条款）：直接使用官方镜像可以，但若基于它修改并分发衍生作品，需要向 LobeHub 取得商业授权；本包只按摘要引用上游镜像，未做修改。默认没有访问密码，局域网内任何人打开端口即可使用你的模型额度；建议在配置中自行设置访问密码，或在可信网络内使用。模型服务商 API Key 需自行填写，本包不内置任何密钥。未配置数据库时会话存于浏览器侧；多用户/知识库需外接 Postgres 与相关密钥。默认未见内置遥测，但运行期会访问你配置的模型服务商。",
+    "en-us": "Licensed under the LobeHub Community License (Apache-2.0 plus additional conditions): using the official image is fine, but distributing a modified derivative requires commercial permission from LobeHub; this package only references the upstream image by digest and changes nothing. There is no access password by default, so anyone who can reach the port can spend your model quota; set an access code or keep it on a trusted network. Supply your own provider API keys; none are bundled. Without a database, chats live in the browser; multi-user and knowledge-base features need an external Postgres and related secrets. No built-in telemetry was found, but the app will contact whichever model provider you configure."
+  }
+}

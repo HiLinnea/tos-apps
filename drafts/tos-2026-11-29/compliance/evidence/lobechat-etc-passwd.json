@@ -1,0 +1,10 @@
+{
+  "image": "lobehub/lobe-chat:1.143.3",
+  "index_digest": "sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:582e8db0a717b21ae5d9a208d60d4e8a985a20609c67738426a0fa9be0184eb8",
+  "path": "etc/passwd",
+  "sha256": "a006d534560a8bdb984bca46c9e1449d608ee4e026f9a1d305a1b7b12845bc53",
+  "size": 389,
+  "runtime_tested": false
+}

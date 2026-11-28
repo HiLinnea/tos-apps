@@ -1,0 +1,322 @@
+{
+  "generated_by": "gen_manifest.py",
+  "warning": "Drafts only: no TOS runtime acceptance, no version submitted.",
+  "applications": [
+    {
+      "id": "astrbot",
+      "version": "4.29.4",
+      "image": "soulter/astrbot:v4.29.4",
+      "container_user": "1000:1000",
+      "web_port": 16185,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "astrbot-x86_64.tar.gz",
+          "sha256": "86c4488f2a722f9cc0289f05310db5a61d29773ad822051ab955be1779b3da89",
+          "bytes": 1973
+        },
+        "aarch64": {
+          "file": "astrbot-aarch64.tar.gz",
+          "sha256": "809b63bb914ca512819f2a07fd860848125078a870be0cfb67ceb228399b53a2",
+          "bytes": 1971
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    },
+    {
+      "id": "filecodebox",
+      "version": "2.9.0",
+      "image": "lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
+      "container_user": "1000:1000",
+      "web_port": 16260,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "filecodebox-x86_64.tar.gz",
+          "sha256": "6faa531ae4dd15bc01f953aa61c4978938fdc4a548d25f495fbcc5228757e085",
+          "bytes": 5849
+        },
+        "aarch64": {
+          "file": "filecodebox-aarch64.tar.gz",
+          "sha256": "26ee8a19796a578b003b61adfa84492b28dacfe15958345554a5bd03978ff4d3",
+          "bytes": 5847
+        }
+      },
+      "license_spdx": "LGPL-3.0",
+      "upstream_source": "https://github.com/vastsa/FileCodeBox/tree/v2.9.0",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/filecodebox-LICENSE",
+          "present": true,
+          "sha256": "ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    },
+    {
+      "id": "homebox",
+      "version": "0.27.1",
+      "image": "sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
+      "container_user": "65532:65532",
+      "web_port": 17745,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "homebox-x86_64.tar.gz",
+          "sha256": "5c774f40271299e1db97ae988d17cf7a4c75d1a2dac6744bb60b13b1b9c8547e",
+          "bytes": 16301
+        },
+        "aarch64": {
+          "file": "homebox-aarch64.tar.gz",
+          "sha256": "8d640c1c8af3428ece2f53698cb75e7571049a83dc813a26c47c8461f1db0006",
+          "bytes": 16299
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/sysadminsmedia/homebox/tree/v0.27.1",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/homebox-LICENSE",
+          "present": true,
+          "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    },
+    {
+      "id": "jellyfin",
+      "version": "12.4",
+      "image": "jellyfin/jellyfin:12.4",
+      "container_user": "1000:1000",
+      "web_port": 18096,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "jellyfin-x86_64.tar.gz",
+          "sha256": "88fa4af3079fd4ea670aab489bfe78ba149dba40ee9b9de1045dd6838bccf33a",
+          "bytes": 2073
+        },
+        "aarch64": {
+          "file": "jellyfin-aarch64.tar.gz",
+          "sha256": "bd3f5b8484be03e9eac53db72cf425684884613cdecb36b87d8815236da74686",
+          "bytes": 2072
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    },
+    {
+      "id": "koishi",
+      "version": "4.18.11",
+      "image": "koishijs/koishi@sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
+      "container_user": "1000:1000",
+      "web_port": 15140,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "koishi-x86_64.tar.gz",
+          "sha256": "4cb30a22819bdea59df37fd454570dcc0e48b93bfa1e9e317f991ec4cd3ec919",
+          "bytes": 2035
+        },
+        "aarch64": {
+          "file": "koishi-aarch64.tar.gz",
+          "sha256": "ebbf01ec1f3af3867e90bd363d0fda09dec3214f1cd84900d70e57f6b5de4cac",
+          "bytes": 2034
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    },
+    {
+      "id": "lobechat",
+      "version": "1.143.3",
+      "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
+      "container_user": "1001:1001",
+      "web_port": 16310,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "lobechat-x86_64.tar.gz",
+          "sha256": "8f7f8054e3f9ea27ec0c9c8f1d1c3a78b80bae0981cf07a6b22a5a17c2e51108",
+          "bytes": 3562
+        },
+        "aarch64": {
+          "file": "lobechat-aarch64.tar.gz",
+          "sha256": "d2ac4ab213bb394b38e15e18d4ed451105ea8223e99d680d5d019576ea18d79c",
+          "bytes": 3561
+        }
+      },
+      "license_spdx": "LobeHub Community License",
+      "upstream_source": "https://github.com/lobehub/lobe-chat/tree/v1.143.3",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/lobechat-LICENSE",
+          "present": true,
+          "sha256": "790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "napcat",
+      "version": "4.18.42",
+      "image": "mlikiowa/napcat-docker:v4.18.42",
+      "container_user": "1000:1000",
+      "web_port": 16099,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "napcat.tar.gz",
+          "sha256": "67c37c667eb04cbd4a30c4b60e4718fdd69f8860a77aada677c8335c8b098712",
+          "bytes": 2039
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": false,
+        "arm64": false
+      },
+      "blocked_reason": "pinned image reference is not resolvable in the registry"
+    },
+    {
+      "id": "qinglong",
+      "version": "2.24.0",
+      "image": "whyour/qinglong:2.24.0-debian",
+      "container_user": "1000:1000",
+      "web_port": 15700,
+      "platforms": [
+        "x86_64",
+        "aarch64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "qinglong-x86_64.tar.gz",
+          "sha256": "74dff38fdc989f99016b5a6d8e68152505b203cf6d9d960bedf2d904bf86d52d",
+          "bytes": 2087
+        },
+        "aarch64": {
+          "file": "qinglong-aarch64.tar.gz",
+          "sha256": "679efab6026606c17f87209bc834c72139d741390a79eecf8525632952c6cc07",
+          "bytes": 2087
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": {
+        "amd64": true,
+        "arm64": true
+      }
+    }
+  ],
+  "registry_architecture_evidence": {
+    "homebox": {
+      "amd64": true,
+      "arm64": true
+    },
+    "filecodebox": {
+      "amd64": true,
+      "arm64": true
+    },
+    "drawnix": {
+      "amd64": true,
+      "arm64": true
+    },
+    "napcat": {
+      "amd64": false,
+      "arm64": false
+    },
+    "astrbot": {
+      "amd64": true,
+      "arm64": true
+    },
+    "qinglong": {
+      "amd64": true,
+      "arm64": true
+    },
+    "jellyfin": {
+      "amd64": true,
+      "arm64": true
+    },
+    "koishi": {
+      "amd64": true,
+      "arm64": true
+    }
+  }
+}
