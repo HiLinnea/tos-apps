@@ -642,6 +642,37 @@
       "image_architectures_available": null
     },
     {
+      "id": "linnea-trilium",
+      "version": "0.107.0",
+      "image": "triliumnext/trilium:v0.107.0@sha256:739ba0f0488f506549f7c21dc9e792decd99382cc759f01d5ec1abba32e87da8",
+      "container_user": "1000:1000",
+      "web_port": 16980,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/TriliumNext/Trilium",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/trilium-LICENSE",
+          "present": true,
+          "sha256": "76a97c878c9c7a8321bb395c2b44d3fe2f8d81314d219b20138ed0e2dddd5182"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "linnea-uptime-kuma",
       "version": "2.5.12",
       "image": "louislam/uptime-kuma:2.5.12-rootless@sha256:e37da4d06fc3ac2c9f2a8a73304cca5d8efd2c539dad16e17b211646a15556c0",
@@ -908,6 +939,37 @@
         "amd64": true,
         "arm64": true
       }
+    },
+    {
+      "id": "trilium-arm",
+      "version": "0.107.0",
+      "image": "triliumnext/trilium:v0.107.0@sha256:739ba0f0488f506549f7c21dc9e792decd99382cc759f01d5ec1abba32e87da8",
+      "container_user": "1000:1000",
+      "web_port": 16980,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/TriliumNext/Trilium",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/trilium-LICENSE",
+          "present": true,
+          "sha256": "76a97c878c9c7a8321bb395c2b44d3fe2f8d81314d219b20138ed0e2dddd5182"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     },
     {
       "id": "uptime-kuma-arm",

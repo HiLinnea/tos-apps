@@ -37,7 +37,17 @@
 | linnea-linkding | x86_64 | 1.47.0 | `828da7f7-9600-4574-a049-7e7619befc21` | `23fb81da-1812-4a92-9007-9dc5ff327c2f` | `linnea-linkding.tar.gz` |
 | linkding-arm | aarch64 | 1.47.0 | `a29e4cce-e8af-49b7-a411-7815a146d499` | `3df59642-219b-4844-9995-fc6c8971e693` | `linkding-arm.tar.gz` |
 
-合计 **27 个版本在审**：x86_64 12 个、aarch64 15 个。
+| linnea-trilium | x86_64 | 0.107.0 | `f11bfa60-8cd3-47e0-905a-5f6f6235cfa1` | `1b2639a4-9e58-49d8-874f-6dc5835b84cc` | `linnea-trilium.tar.gz` |
+| trilium-arm | aarch64 | 0.107.0 | `ad8fde24-88de-45c4-90e5-16597316e30b` | `20279562-5c63-4cbe-b0d2-1fa4e943e774` | `trilium-arm.tar.gz` |
+
+合计 **29 个版本在审（本轮工作产出）**：x86_64 13 个、aarch64 16 个。另有 4 个早前提交、仍在审的历史版本（astrbot / qinglong / koishi 的 x86_64 与 napcat），平台侧合计 **33 个 status=0**。
+
+### TriliumNext 的改造点
+
+- `triliumnext/trilium:v0.107.0@sha256:739ba0f0…87da8`，`User` 未设置（root），端口 8080，数据 `/home/node/trilium-data`。
+- 镜像入口正常会以 root chown 数据目录；本包直接以 `1000:1000` 运行、跳过 chown，**数据目录权限是本包最需要实机确认的点**，文案已明示。
+- 健康检查用镜像自带 `node` 发 HTTP 请求（无 wget/curl）。
+- 许可 AGPL-3.0，全文随 compose 注释附带。
 
 ### Linkding 的改造点
 
