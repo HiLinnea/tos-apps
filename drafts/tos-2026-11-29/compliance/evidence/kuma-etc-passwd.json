@@ -1,0 +1,10 @@
+{
+  "image": "louislam/uptime-kuma",
+  "index_digest": "sha256:e37da4d06fc3ac2c9f2a8a73304cca5d8efd2c539dad16e17b211646a15556c0",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:ce5cd2f9c1b62b1c00b5cceea6ed4531471c70606227e726a50e3460cdc5d949",
+  "path": "etc/passwd",
+  "sha256": "0b6229f2a32c2464006d92af10a3ca29051d786553e623766c86eca5e7417c77",
+  "size": 1060,
+  "runtime_tested": false
+}

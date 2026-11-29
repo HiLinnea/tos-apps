@@ -21,8 +21,10 @@
 | gitea-arm | aarch64 | 28.4.0 | `2f333f9a-8846-45ca-a428-978d62b0af10` | `7c4d2f09-62a6-47e9-a644-0034c6263ace` | `gitea-arm.tar.gz` |
 | filebrowser | x86_64 | 2.63.23 | `780c1d81-bbdd-4a4e-9193-c91d4c7651f6` | `b8d67617-731d-4421-9901-9a30bdb6fdc2` | `filebrowser.tar.gz` |
 | filebrowser-arm | aarch64 | 2.63.23 | `6b4897d3-0cb9-4316-9f4d-d79b9b160919` | `30cedd1e-6e8c-420c-915b-c6082a90c2b1` | `filebrowser-arm.tar.gz` |
+| linnea-uptime-kuma | x86_64 | 2.5.12 | `be17d295-548a-41dc-8ac1-a00887afa39f` | `b15626ae-69d2-46a3-8ac3-a4c0ec3ab776` | `linnea-uptime-kuma.tar.gz` |
+| uptime-kuma-arm | aarch64 | 2.5.12 | `46b21934-b8be-4d4c-9823-0749cd0ae77b` | `d48490d2-e973-4edb-9592-3ea592ed25d3` | `uptime-kuma-arm.tar.gz` |
 
-合计 **15 个版本在审**：x86_64 6 个、aarch64 9 个。
+合计 **17 个版本在审**：x86_64 7 个、aarch64 10 个。
 
 ## 新应用：Navidrome、Gitea、File Browser
 
@@ -30,13 +32,14 @@
 - **Navidrome** `navidrome/navidrome:0.60.3@sha256:a5dce8f3…1a0048`：纯二进制入口，无启动期 chown，用 `1000:1000` + 可写 `/data`；健康检查 `wget /ping`。
 - **Gitea** `gitea/gitea:28.4.0-rootless@sha256:15ab7fad…bb073a`：官方 rootless 变体本身 `User=1000:1000`，端口 3000（SSH 2222 未映射）；卷 `/etc/gitea` + `/var/lib/gitea`；健康检查 `/api/healthz`。
 - **File Browser** `filebrowser/filebrowser:v2.63.23@sha256:a469ea07…59d89b9a`：镜像 `User=user`，`/etc/passwd` 实测 `user:x:1000:1000`；容器端口 80（非 root 在 Docker 默认可绑定）；卷 `/config`、`/database`、`/srv`；健康检查 `/health`。
-- 三者都没有在 NAS 上跑过，与前面一致。
+- **Uptime Kuma** `louislam/uptime-kuma:2.5.12-rootless@sha256:e37da4d0…15556c0`：官方 rootless 变体，镜像内 `/etc/passwd` 实测 `node:x:1000:1000`，端口 3001，数据在 `/app/data`；健康检查用镜像自带的 `node` 发 HTTP 请求（该镜像未确认有 wget）。
+- 四者都没有在 NAS 上跑过，与前面一致。
 
 ## 还能做什么（已核查，供选择）
 
 | 应用 | 镜像结论 | 阻塞点 |
 | --- | --- | --- |
-| Uptime Kuma | `louislam/uptime-kuma:2.5.12-rootless`，`User=node`，3001 | 需确认 node 的数值 UID（镜像 618MB，本机取 `/etc/passwd` 时磁盘写满，未取到） |
+| Uptime Kuma | **已完成**：`louislam/uptime-kuma:2.5.12-rootless`，镜像内 `/etc/passwd` 实测 `node:x:1000:1000`，端口 3001 | — |
 | Memos | `neosmemo/memos:26.11.3`，入口以 root 启动后自降权到 10001 | 需要 `MEMOS_UID/GID` 与数据目录配合，未实测 |
 | Miniflux | `miniflux/miniflux:2.3.5`，`User=65534`，8080 | 必须外接 PostgreSQL，属多服务 |
 | Vaultwarden | `1.37.5`，root、默认 80 | 需 `ROCKET_PORT=8080` + 预 chown `/data` |

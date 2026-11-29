@@ -16,6 +16,7 @@
 | Navidrome 0.60.3 | GPL-3.0；navidrome/navidrome | 已提交审核：`linnea-navidrome` + `navidrome-arm` | 镜像默认 root，需实测非 root 与 `/data` 写权限；媒体库目录需自行放文件 |
 | Gitea 28.4.0 | MIT；go-gitea/gitea | 已提交审核：`linnea-gitea` + `gitea-arm`（官方 rootless 镜像，1000:1000） | SSH 未映射；`etc/` 与 `data/` 需 1000 可写；ROOT_URL 需按实际地址修改 |
 | File Browser 2.63.23 | Apache-2.0；filebrowser/filebrowser | 已提交审核：`filebrowser` + `filebrowser-arm`（镜像 User=user/1000） | 容器内 80 端口依赖 Docker 允许非 root 绑定；可读写挂载目录，需限制访问 |
+| Uptime Kuma 2.5.12 | MIT；louislam/uptime-kuma | 已提交审核：`linnea-uptime-kuma` + `uptime-kuma-arm`（官方 rootless 镜像，node=1000） | 数据在 `/app/data` 需 1000 可写；仅监控自有主机 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 
@@ -119,7 +120,7 @@ NAS 上需确认端口未占用、bind 数据目录允许 65532:65532 读写；�
 
 ## 构建及验证
 
-评审清单由 [gen_manifest.py](../gen_manifest.py) 从规格、归档与证据自动生成到 [manifest.json](manifest.json)：每个应用记录镜像、架构、归档 SHA-256、许可文件是否存在，以及注册表里该镜像的架构可用性。无法解析的镜像会被标成 `blocked_reason`，不会因为归档存在就算“可用”。
+`pkg/` 下的归档是构建产物，可随时用 `python build_app.py apps/<spec>.json` 重新生成；已上传到 Release 的本地副本会被删除以省空间，因此 `manifest.json` 里对应条目显示 `file: null` 属正常。评审清单由 [gen_manifest.py](../gen_manifest.py) 从规格、归档与证据自动生成到 [manifest.json](manifest.json)：每个应用记录镜像、架构、归档 SHA-256、许可文件是否存在，以及注册表里该镜像的架构可用性。无法解析的镜像会被标成 `blocked_reason`，不会因为归档存在就算“可用”。
 
 从打包目录执行：
 

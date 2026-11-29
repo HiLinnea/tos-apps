@@ -1,0 +1,55 @@
+{
+  "id": "linnea-uptime-kuma",
+  "name": "Uptime Kuma",
+  "publisher": "Linnea",
+  "version": "2.5.12",
+  "beta": true,
+  "image": "louislam/uptime-kuma:2.5.12-rootless@sha256:e37da4d06fc3ac2c9f2a8a73304cca5d8efd2c539dad16e17b211646a15556c0",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16301,
+  "web_container_port": 3001,
+  "ports": [
+    "16301:3001"
+  ],
+  "volumes": [
+    "./data:/app/data"
+  ],
+  "env": [],
+  "healthcheck_test": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:3001/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities",
+    "Development_Tools"
+  ],
+  "help": "https://uptime.kuma.pet/docs/",
+  "source_url": "https://github.com/louislam/uptime-kuma/tree/2.5.12",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/kuma-LICENSE"
+  ],
+  "attribution": "Uptime Kuma is by Louis Lam and contributors, licensed MIT. This package uses the official -rootless image variant and adds deployment configuration only.",
+  "accent": "#0EA5A4",
+  "glyph": "U",
+  "descript": {
+    "zh-cn": "网站与端口监控面板，支持 HTTP、TCP、Ping、DNS 等检查，并提供状态页与多种通知方式。",
+    "en-us": "Website and port monitoring dashboard with HTTP, TCP, ping and DNS checks plus status pages and notifications."
+  },
+  "release_note": {
+    "zh-cn": "基于 Uptime Kuma 2.5.12 官方 rootless 镜像；镜像本身以 1000:1000 运行；未使用默认 root 版。",
+    "en-us": "Official Uptime Kuma 2.5.12 rootless image, which already runs as 1000:1000 rather than root."
+  },
+  "important": {
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。首次打开 16301 端口创建管理员账号，系统会立即要求设置用户名密码。数据全部在应用数据目录的 data 文件夹（/Volume1/DockerAppData/uptime-kuma/data），必须允许 UID:GID 1000:1000 写入，否则启动失败。监控目标只应在你拥有或获授权的主机上配置；不要用它扫描他人网络。需要外网告警时容器会主动访问你配置的通知服务。",
+    "en-us": "MIT licence; the full text ships as compose comments. Create the admin account on port 16301 and set a password immediately. All state lives in the data folder under the application data directory (/Volume1/DockerAppData/uptime-kuma/data) and must be writable by UID:GID 1000:1000, otherwise startup fails. Only monitor hosts you own or are authorised to test, not other people's networks. The container will contact whichever notification services you configure."
+  }
+}

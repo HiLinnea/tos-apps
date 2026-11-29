@@ -13,9 +13,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "astrbot-arm.tar.gz",
-          "sha256": "10933557191b725dba4f05ad4ef13fe6d455afb9436bcb9a831fe9f2bf2c723c",
-          "bytes": 2029
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -38,9 +38,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "astrbot.tar.gz",
-          "sha256": "861c6237ab00400054a92a25318a62f8b87259f782fdc25871707ad175ca778c",
-          "bytes": 1994
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -66,9 +66,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "filebrowser-arm.tar.gz",
-          "sha256": "cfa33b18d210344111037866a5d6b3bd701a224809893d00edfe6c0d83e7c5eb",
-          "bytes": 6606
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "Apache-2.0",
@@ -97,9 +97,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "filebrowser.tar.gz",
-          "sha256": "0e57872eda6151a285c7051be58e8e10b242cf4db8bf0dbdc8914e60c47189f1",
-          "bytes": 6675
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "Apache-2.0",
@@ -128,9 +128,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "filecodebox-arm.tar.gz",
-          "sha256": "c763eced3bf4bcb4f6637ee1dbe029a02922477c79800edaf5ef04fc0bfbd006",
-          "bytes": 5806
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "LGPL-3.0",
@@ -159,9 +159,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "filecodebox.tar.gz",
-          "sha256": "f032b360b74e8b0d7443082d0f5d61a426be1a4d5c741502ba0ad6c2f982e9d7",
-          "bytes": 5796
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "LGPL-3.0",
@@ -193,9 +193,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "gitea-arm.tar.gz",
-          "sha256": "f17f47091c1d7d316ab7b0731aafe96a4b3e57ac0cf360cd2cd72b810e43e7c9",
-          "bytes": 3278
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "MIT",
@@ -224,9 +224,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "homebox-arm.tar.gz",
-          "sha256": "535fee401f18aeb9cdf6fd0eeac02754df07b640af3a3a140a9bfb0c0b5d5267",
-          "bytes": 16329
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "AGPL-3.0",
@@ -289,9 +289,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "koishi-arm.tar.gz",
-          "sha256": "f5d16efc45e9a2e692bec25ebb3ab17acca65174aa21cd2e75753989dbd84bef",
-          "bytes": 2134
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -314,9 +314,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "koishi.tar.gz",
-          "sha256": "6ed4380bd1a0afc2ba29d535edda3a54c9510569a806389c654246f90d7c714d",
-          "bytes": 2054
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -342,9 +342,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "linnea-gitea.tar.gz",
-          "sha256": "85e4e8d767a9bf367d4b96128a4a743e3acea4fae1051f31e11de45d3ce6fc8d",
-          "bytes": 3311
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "MIT",
@@ -373,9 +373,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "linnea-homebox.tar.gz",
-          "sha256": "0f7e6b5d53aae2d20b02712461e7e46ab58c1bef617e6664ead624583b907c30",
-          "bytes": 16292
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "AGPL-3.0",
@@ -404,9 +404,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "linnea-navidrome.tar.gz",
-          "sha256": "4c3cf5f37cd27ab3cd1c97de3ab566552bd33d4a9cbf59c5d1a2869d792f4ca8",
-          "bytes": 14067
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "GPL-3.0",
@@ -425,6 +425,37 @@
       "image_architectures_available": null
     },
     {
+      "id": "linnea-uptime-kuma",
+      "version": "2.5.12",
+      "image": "louislam/uptime-kuma:2.5.12-rootless@sha256:e37da4d06fc3ac2c9f2a8a73304cca5d8efd2c539dad16e17b211646a15556c0",
+      "container_user": "1000:1000",
+      "web_port": 16301,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/louislam/uptime-kuma/tree/2.5.12",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/kuma-LICENSE",
+          "present": true,
+          "sha256": "a0e4fe6bed45a817794411c8ddf2deffbe010ac3a2b2f47e5b8d2fe2f9486883"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "lobechat-arm",
       "version": "1.143.3",
       "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
@@ -435,9 +466,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "lobechat-arm.tar.gz",
-          "sha256": "8bf6a2701ced0607c2352787811e2c8dd25dcaabb152106128fcee7e22b4cafd",
-          "bytes": 3535
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "LobeHub Community License",
@@ -466,9 +497,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "lobechat.tar.gz",
-          "sha256": "51387c2e1e9d790069eb6837e485c043d3260ba1532c4d5bfafc4d33791dc766",
-          "bytes": 3489
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "LobeHub Community License",
@@ -526,9 +557,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "navidrome-arm.tar.gz",
-          "sha256": "f8b9df1350b0f42d7793a55baaa1f864f92d320b234312b281e70837abc54db1",
-          "bytes": 14067
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "GPL-3.0",
@@ -557,9 +588,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "qinglong-arm.tar.gz",
-          "sha256": "ada24779b0ffe1bf87e69bf6ec94ea8d0eb90ef83b5f2cf65b0a13153f56d7db",
-          "bytes": 2192
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -582,9 +613,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "qinglong.tar.gz",
-          "sha256": "ed89d9a4deaa26376830525bd841331d79229bb7e4ecaf7af14f1e1c21c0c637",
-          "bytes": 2109
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": null,
@@ -598,6 +629,37 @@
         "amd64": true,
         "arm64": true
       }
+    },
+    {
+      "id": "uptime-kuma-arm",
+      "version": "2.5.12",
+      "image": "louislam/uptime-kuma:2.5.12-rootless@sha256:e37da4d06fc3ac2c9f2a8a73304cca5d8efd2c539dad16e17b211646a15556c0",
+      "container_user": "1000:1000",
+      "web_port": 16301,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/louislam/uptime-kuma/tree/2.5.12",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/kuma-LICENSE",
+          "present": true,
+          "sha256": "a0e4fe6bed45a817794411c8ddf2deffbe010ac3a2b2f47e5b8d2fe2f9486883"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     }
   ],
   "registry_architecture_evidence": {
