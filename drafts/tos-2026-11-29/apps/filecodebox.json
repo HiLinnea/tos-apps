@@ -6,12 +6,18 @@
   "beta": true,
   "image": "lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
   "container_user": "1000:1000",
-  "platforms": ["x86_64", "aarch64"],
+  "platforms": [
+    "x86_64"
+  ],
   "platform": "x86_64",
   "web_port": 16260,
   "web_container_port": 12345,
-  "ports": ["16260:12345"],
-  "volumes": ["./data:/app/data"],
+  "ports": [
+    "16260:12345"
+  ],
+  "volumes": [
+    "./data:/app/data"
+  ],
   "env": [
     "PORT=12345",
     "HOST=0.0.0.0",
@@ -24,12 +30,16 @@
     "python3 -c \"import sys,urllib.request; req=urllib.request.Request('http://127.0.0.1:12345/', headers={'Accept':'text/html'}); sys.exit(0 if urllib.request.urlopen(req, timeout=5).status == 200 else 1)\""
   ],
   "start_period": "90s",
-  "category": ["Utilities"],
+  "category": [
+    "Utilities"
+  ],
   "help": "https://fcb.xiaoxiang.space/",
   "source_url": "https://github.com/vastsa/FileCodeBox/tree/v2.9.0",
   "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
   "license": "LGPL-3.0",
-  "license_files": ["compliance/evidence/filecodebox-LICENSE"],
+  "license_files": [
+    "compliance/evidence/filecodebox-LICENSE"
+  ],
   "attribution": "FileCodeBox is by vastsa (Lan) and contributors. This package references the upstream image and only adds deployment configuration; no upstream file is modified or redistributed here.",
   "accent": "#F59E0B",
   "glyph": "F",
@@ -38,8 +48,8 @@
     "en-us": "Share text and files anonymously with a pickup code, like collecting a parcel. Draft: TOS runtime acceptance and submission are still pending."
   },
   "release_note": {
-    "zh-cn": "基于 FileCodeBox 2.9.0 固定镜像的草稿；尝试以普通用户运行；未提交。",
-    "en-us": "Draft using the pinned FileCodeBox 2.9.0 image, attempting non-root execution. Not submitted."
+    "zh-cn": "基于 FileCodeBox 2.9.0 固定镜像；以普通用户 1000 运行（未实机验证）。",
+    "en-us": "Pinned FileCodeBox 2.9.0 image; runs as non-root user 1000 (not validated on hardware)."
   },
   "important": {
     "zh-cn": "许可证 LGPL-3.0（上游另有以 GPLv3 条款为基础的义务，重分发镜像前须一并满足）。上游 https://github.com/vastsa/FileCodeBox/tree/v2.9.0 。默认开启游客上传，且 MCP 接口默认不需要令牌；首次初始化完成并设置访问控制前，切勿直接映射到公网。数据目录 /app/data 必须对 UID:GID 1000:1000 可写（数据库、WAL、启动锁和文件都在其中）；本包以普通用户运行属未实测配置，若启动失败请回退并记录日志。前端由上游独立仓库构建，其固定源码未找到单独许可声明，产品级 LGPL 声明是否覆盖全部前端与素材尚待上游确认。",

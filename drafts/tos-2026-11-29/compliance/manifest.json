@@ -37,25 +37,50 @@
       }
     },
     {
+      "id": "filecodebox-arm",
+      "version": "2.9.0",
+      "image": "lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
+      "container_user": "1000:1000",
+      "web_port": 16260,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "filecodebox-arm.tar.gz",
+          "sha256": "c763eced3bf4bcb4f6637ee1dbe029a02922477c79800edaf5ef04fc0bfbd006",
+          "bytes": 5806
+        }
+      },
+      "license_spdx": "LGPL-3.0",
+      "upstream_source": "https://github.com/vastsa/FileCodeBox/tree/v2.9.0",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/filecodebox-LICENSE",
+          "present": true,
+          "sha256": "ea8af5e789cb2d4e9b10bce3874982ade163b749b6bfbdb32e2df21c4d106de1"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "filecodebox",
       "version": "2.9.0",
       "image": "lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
       "container_user": "1000:1000",
       "web_port": 16260,
       "platforms": [
-        "x86_64",
-        "aarch64"
+        "x86_64"
       ],
       "archives": {
         "x86_64": {
-          "file": "filecodebox-x86_64.tar.gz",
-          "sha256": "6faa531ae4dd15bc01f953aa61c4978938fdc4a548d25f495fbcc5228757e085",
-          "bytes": 5849
-        },
-        "aarch64": {
-          "file": "filecodebox-aarch64.tar.gz",
-          "sha256": "26ee8a19796a578b003b61adfa84492b28dacfe15958345554a5bd03978ff4d3",
-          "bytes": 5847
+          "file": "filecodebox.tar.gz",
+          "sha256": "f032b360b74e8b0d7443082d0f5d61a426be1a4d5c741502ba0ad6c2f982e9d7",
+          "bytes": 5796
         }
       },
       "license_spdx": "LGPL-3.0",
@@ -77,25 +102,19 @@
       }
     },
     {
-      "id": "homebox",
+      "id": "homebox-arm",
       "version": "0.27.1",
       "image": "sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
       "container_user": "65532:65532",
       "web_port": 17745,
       "platforms": [
-        "x86_64",
         "aarch64"
       ],
       "archives": {
-        "x86_64": {
-          "file": "homebox-x86_64.tar.gz",
-          "sha256": "5c774f40271299e1db97ae988d17cf7a4c75d1a2dac6744bb60b13b1b9c8547e",
-          "bytes": 16301
-        },
         "aarch64": {
-          "file": "homebox-aarch64.tar.gz",
-          "sha256": "8d640c1c8af3428ece2f53698cb75e7571049a83dc813a26c47c8461f1db0006",
-          "bytes": 16299
+          "file": "homebox-arm.tar.gz",
+          "sha256": "535fee401f18aeb9cdf6fd0eeac02754df07b640af3a3a140a9bfb0c0b5d5267",
+          "bytes": 16329
         }
       },
       "license_spdx": "AGPL-3.0",
@@ -111,10 +130,7 @@
       "beta": true,
       "runtime_tested": false,
       "submitted": false,
-      "image_architectures_available": {
-        "amd64": true,
-        "arm64": true
-      }
+      "image_architectures_available": null
     },
     {
       "id": "jellyfin",
@@ -185,25 +201,81 @@
       }
     },
     {
+      "id": "linnea-homebox",
+      "version": "0.27.1",
+      "image": "sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
+      "container_user": "65532:65532",
+      "web_port": 17745,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "linnea-homebox.tar.gz",
+          "sha256": "0f7e6b5d53aae2d20b02712461e7e46ab58c1bef617e6664ead624583b907c30",
+          "bytes": 16292
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/sysadminsmedia/homebox/tree/v0.27.1",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/homebox-LICENSE",
+          "present": true,
+          "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "lobechat-arm",
+      "version": "1.143.3",
+      "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
+      "container_user": "1001:1001",
+      "web_port": 16310,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "lobechat-arm.tar.gz",
+          "sha256": "8bf6a2701ced0607c2352787811e2c8dd25dcaabb152106128fcee7e22b4cafd",
+          "bytes": 3535
+        }
+      },
+      "license_spdx": "LobeHub Community License",
+      "upstream_source": "https://github.com/lobehub/lobe-chat/tree/v1.143.3",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/lobechat-LICENSE",
+          "present": true,
+          "sha256": "790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "lobechat",
       "version": "1.143.3",
       "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
       "container_user": "1001:1001",
       "web_port": 16310,
       "platforms": [
-        "x86_64",
-        "aarch64"
+        "x86_64"
       ],
       "archives": {
         "x86_64": {
-          "file": "lobechat-x86_64.tar.gz",
-          "sha256": "8f7f8054e3f9ea27ec0c9c8f1d1c3a78b80bae0981cf07a6b22a5a17c2e51108",
-          "bytes": 3562
-        },
-        "aarch64": {
-          "file": "lobechat-aarch64.tar.gz",
-          "sha256": "d2ac4ab213bb394b38e15e18d4ed451105ea8223e99d680d5d019576ea18d79c",
-          "bytes": 3561
+          "file": "lobechat.tar.gz",
+          "sha256": "51387c2e1e9d790069eb6837e485c043d3260ba1532c4d5bfafc4d33791dc766",
+          "bytes": 3489
         }
       },
       "license_spdx": "LobeHub Community License",

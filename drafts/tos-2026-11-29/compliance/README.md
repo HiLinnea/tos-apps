@@ -1,6 +1,6 @@
 # TOS 适配合规记录：第一批四项
 
-**状态：开发草稿，未完成 TOS 实机验收；本批没有创建或确认任何上架版本。**
+**状态：6 个版本已确认进入审核（3 个 x86_64 + 3 个 aarch64），但都未完成 TOS 实机验收。** 提交明细见 [SUBMISSIONS.md](SUBMISSIONS.md)。
 
 检查日期：2026-11-29（Asia/Shanghai）。重复应用不作为排除理由。
 
@@ -8,11 +8,11 @@
 
 | 项目 | 许可 / 上游 | 当前产物 | 必须解决的事项 |
 | --- | --- | --- | --- |
-| Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 官方 rootless 镜像的 x86_64 + aarch64 双架构草稿包 | 内嵌 pepper 初始化脚本在真实 TOS 上的行为；65532 数据权限；功能、重启、扫描、外联与浏览器测试；两架构分别实机测试 |
-| FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | x86_64 + aarch64 双架构草稿包（普通用户 1000:1000，Python urllib 健康探针） | 非 root 实测（上游镜像默认 root）；`/app/data` 写权限；两个前端仓库在固定 revision 下的许可覆盖；游客上传/MCP 默认无令牌的风险说明 |
-| Drawnix 0.4.1 | MIT；plait-board/drawnix | 已生成去遥测后的 `index.html`（可复核一行差异）与未构建的派生 Dockerfile | 需要 Docker 才能构建派生镜像；scratch 镜像必须自带探针；8080 端口与非 root 实测；BusyBox GPL-2.0 的再分发义务 |
+| Homebox 0.27.1 | AGPL v3；sysadminsmedia/homebox，源自 hay-kot | 已提交审核：`linnea-homebox`(x86_64) + `homebox-arm`(aarch64) | 内嵌 pepper 初始化脚本在真实 TOS 上的行为；65532 数据权限；两架构实机测试 |
+| FileCodeBox 2.9.0 | LGPL v3；vastsa/FileCodeBox | 已提交审核：`filecodebox` + `filecodebox-arm` | 非 root（1000:1000）出厂为 root，必须实测；前端许可覆盖；游客上传/MCP 默认无令牌 |
+| Drawnix 0.4.1 | MIT；plait-board/drawnix | 未提交：去遥测 HTML 已就绪，派生镜像未构建 | 需要 Docker 构建镜像；探针；8080 端口；BusyBox GPL-2.0 义务 |
 | Excalidraw | MIT；excalidraw/excalidraw | 已确认固定镜像内存在 Simple Analytics 并生成去遥测 `index.html`；派生镜像草案未构建 | 派生镜像需构建与两架构测试；默认字体 CDN 外联需说明；BusyBox GPL-2.0 义务；协作/云功能不得虚标 |
-| LobeChat 1.143.3 | LobeHub Community License；lobehub/lobe-chat | x86_64 + aarch64 双架构草稿包（镜像本身即非 root 1001） | 默认无访问密码需在文案提示；外接 Postgres 属可选；实机与两架构测试 |
+| LobeChat 1.143.3 | LobeHub Community License；lobehub/lobe-chat | 已提交审核：`lobechat` + `lobechat-arm` | 默认无访问密码；两架构实机测试 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 
@@ -40,6 +40,8 @@ Homebox 将上游完整许可和来源写入 compose 的 YAML 注释，语言说
 已声明双架构并已生成两份包：Homebox、FileCodeBox、LobeChat、AstrBot、青龙面板、Koishi、Jellyfin（Jellyfin 只是备料，其版本仍处已撤回状态，未获重新提交授权；FileCodeBox 的普通用户运行方式尚未实测）。三张候选镜像与上述四个已上架镜像的 amd64/arm64 描述符均已从 Docker Registry 直接读取并逐层校验 SHA-256，见 `evidence/*-image-inspection.json` 与 `evidence/published-images-dual-arch.json`。
 
 **已确定的提交策略：先只提交 x86_64。** aarch64 包保留为待测产物；在该架构实机通过前不提交、也不在商店描述里声称已支持 ARM。双架构要分别提交两个版本记录。
+
+> **2026-11-29 更新（按用户指示变更）**：平台一个应用只有一个 `platform`，所以 ARM 走**独立应用**（`<id>-arm`）。三个 ARM 版本已按要求**跳过实机验证直接提交**，`config.ini` 的 `platform=aarch64` 与注册值一致。这与审核标准"双架构分别测试通过"的要求不符，人工测试环节存在被退回风险，已记录在 [SUBMISSIONS.md](SUBMISSIONS.md)。
 
 实机验收按 [RUNTIME-TEST-CHECKLIST.md](RUNTIME-TEST-CHECKLIST.md) 逐架构执行，结果需回填原始证据（命令输出、日志、`stat`/`docker inspect` 片段），不接受“看起来正常”。
 

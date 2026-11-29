@@ -70,6 +70,12 @@ def build_config(spec):
     return json.dumps(cfg, indent=2, ensure_ascii=False) + "\n"
 
 
+def lang_value(text):
+    """TOS reads these as plain single-line values; quoting leaks into the store."""
+    flat = " ".join(str(text).replace("\r", "\n").split("\n")).strip()
+    return flat.replace("\r", " ")
+
+
 def build_lang(spec):
     appid = spec["id"]
     name = spec.get("name", appid)
@@ -87,7 +93,7 @@ def build_lang(spec):
             ("name", name), ("auth", spec.get("publisher", "Linnea")),
             ("descript", descript), ("release_note", rel), ("important", imp),
         ):
-            lines.append(f'{key} = {json.dumps(value, ensure_ascii=False)}')
+            lines.append(f"{key} = {lang_value(value)}")
         lines.append("")
     return "\n".join(lines)
 

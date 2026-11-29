@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 
 class GeneratorTests(unittest.TestCase):
     def setUp(self):
-        self.spec = json.loads((ROOT / 'apps/homebox.json').read_text(encoding='utf-8'))
+        self.spec = json.loads((ROOT / 'apps/linnea-homebox.json').read_text(encoding='utf-8'))
 
     def test_homebox_explicit_probe_and_user(self):
         text = build_app.build_compose(self.spec)
@@ -49,13 +49,18 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'must stay inside'):
             build_app.build_compose(self.spec)
 
-    def test_lang_escapes_quotes_and_newlines(self):
+    def test_lang_is_plain_single_line_values(self):
         self.spec['important'] = {'en-us': 'License "quoted"\nsecond line'}
         text = build_app.build_lang(self.spec)
         cfg = configparser.ConfigParser(interpolation=None)
         cfg.read_string(text)
         for section in cfg.sections():
-            self.assertEqual(json.loads(cfg[section]['important']), 'License "quoted"\nsecond line')
+            value = cfg[section]['important']
+            self.assertEqual(value, 'License "quoted" second line')
+            self.assertFalse(value.startswith('"'), 'values must not be JSON-quoted')
+        # The platform stores the raw value, so no escape sequences may leak.
+        self.assertNotIn('\\n', text)
+        self.assertNotIn('\\"', text)
 
     def test_legacy_default_probe_still_renders(self):
         spec = dict(self.spec)
@@ -90,7 +95,7 @@ class GeneratorTests(unittest.TestCase):
 
     def test_undeclared_platform_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'not declared'):
-            build_app.build_one(str(ROOT / 'apps/homebox.json'), 'riscv64')
+            build_app.build_one(str(ROOT / 'apps/linnea-homebox.json'), 'riscv64')
 
     def test_license_cannot_escape_packaging_directory(self):
         self.spec['license_files'] = ['../outside-secret']
@@ -134,7 +139,7 @@ class DeclaredArchitectureTests(unittest.TestCase):
             if not spec.get('platforms'):
                 continue
             self.assertLessEqual(set(spec['platforms']), {'x86_64', 'aarch64'}, spec['id'])
-            self.assertEqual(spec.get('platform', 'x86_64'), 'x86_64', spec['id'])
+            self.assertIn(spec.get('platform', 'x86_64'), spec['platforms'], spec['id'])
 
     def test_napcat_remains_single_architecture(self):
         spec = json.loads((ROOT / 'apps/napcat.json').read_text(encoding='utf-8'))
