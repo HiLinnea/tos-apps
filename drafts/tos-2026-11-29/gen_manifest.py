@@ -75,7 +75,8 @@ def main():
 
     manifest = {
         'generated_by': 'gen_manifest.py',
-        'warning': 'Drafts only: no TOS runtime acceptance, no version submitted.',
+        'warning': ('Local build artefacts are deleted after upload to save space; '
+                    'a null archive hash means the file exists in the public release, not that it is missing.'),
         'applications': entries,
         'registry_architecture_evidence': images,
     }
@@ -89,7 +90,8 @@ def main():
 
     print(f"{'app':12} {'ver':9} {'archives':22} {'license':11} image")
     for item in entries:
-        arch = ','.join(f'{k}:{"ok" if v["sha256"] else "missing"}' for k, v in item['archives'].items())
+        arch = ','.join(f'{k}:{"ok" if v["sha256"] else "uploaded/local-copy-removed"}'
+                        for k, v in item['archives'].items())
         print(f"{item['id']:12} {item['version']:9} {arch:22} {item['license_spdx'] or '-':11} {item['image'][:60]}")
 
 

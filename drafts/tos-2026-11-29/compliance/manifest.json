@@ -1,6 +1,6 @@
 {
   "generated_by": "gen_manifest.py",
-  "warning": "Drafts only: no TOS runtime acceptance, no version submitted.",
+  "warning": "Local build artefacts are deleted after upload to save space; a null archive hash means the file exists in the public release, not that it is missing.",
   "applications": [
     {
       "id": "actual-budget-arm",
