@@ -12,8 +12,22 @@
 | filecodebox-arm | aarch64 | 2.9.0 | `f9992c84-a7ed-45ce-96da-325fc014c01a` | `d3e496ad-57ff-4558-8884-545af3d18c5a` | `filecodebox-arm.tar.gz` |
 | lobechat | x86_64 | 1.143.3 | `27679468-5cd2-4a76-ba3e-c3467110bd88` | `d528bdfa-8044-4c5a-9e5c-f51c48332b66` | `lobechat.tar.gz` |
 | lobechat-arm | aarch64 | 1.143.3 | `ad9b7a7c-0f5d-49c6-8b79-6565c22b8141` | `f04bf7aa-1b70-4b70-80a4-8bfc118facb9` | `lobechat-arm.tar.gz` |
+| astrbot-arm | aarch64 | 4.29.4 | `eeef44d5-771c-42bf-b00c-bcfb52f7edc4` | `97b0feda-f607-4b0c-b69e-5b56db39dd8c` | `astrbot-arm.tar.gz` |
+| qinglong-arm | aarch64 | 2.24.0 | `5cf5e297-272f-4484-95be-da6e51643fd4` | `422096b5-0d42-48a4-ab14-c75a4dead0b5` | `qinglong-arm.tar.gz` |
+| koishi-arm | aarch64 | 4.18.11 | `b519d136-4c0a-4fd7-a1b1-2b4c5fa3d181` | `fc63bbd0-1f3f-432a-9b35-5679abaaf4b1` | `koishi-arm.tar.gz` |
+
+合计 **9 个版本在审**：x86_64 3 个（linnea-homebox、filecodebox、lobechat），aarch64 6 个（上述三个 + homebox-arm、filecodebox-arm、lobechat-arm）。
+
+## 未提交 ARM 的两项
+
+- **NapCat**：`mlikiowa/napcat-docker:v4.18.42` 已 404，命名空间公开仓库为 0，上游项目结束。没有镜像就做不出可用的 ARM 包，故不提交。
+- **Jellyfin**：x86_64 版本此前按您要求撤回（status=4）。重新做 ARM 等于把已撤回的应用再捡回来，未经确认没有动。若要恢复需明确指示。
 
 每个版本都先跑完平台的自动校验（`all_status=2 passed`）才确认，解析结果里的 `app_desc`、`version`、`platform`、`file_hash` 与实际归档一致。
+
+## 后续追加的 ARM 版本（同一轮）
+
+`astrbot-arm`、`qinglong-arm`、`koishi-arm` 是为了给已经上架的三个应用补 ARM 入口而新建的独立应用；原 x86_64 应用与其在审版本未改动。对应的基础规格已收敛为 `platforms: ["x86_64"]`，避免同一份规格再产出与注册平台不匹配的包。
 
 ## 应用 ID 说明
 

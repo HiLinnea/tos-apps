@@ -1,0 +1,44 @@
+{
+  "id": "qinglong-arm",
+  "name": "青龙面板 (ARM)",
+  "publisher": "Linnea",
+  "version": "2.24.0",
+  "image": "whyour/qinglong:2.24.0-debian",
+  "web_port": 15700,
+  "web_container_port": 5700,
+  "ports": [
+    "15700:5700"
+  ],
+  "volumes": [
+    "./data:/ql/data"
+  ],
+  "env": [
+    "TZ=${TZ:-Asia/Shanghai}",
+    "QlBaseUrl=/"
+  ],
+  "category": [
+    "Development_Tools",
+    "Utilities"
+  ],
+  "help": "https://qinglong.online/guide/getting-started/installation-guide",
+  "descript": {
+    "zh-cn": "定时任务管理面板。支持 Python3、JavaScript、Shell、Typescript 脚本的定时运行、环境变量与依赖管理，常用于签到、同步与自动化任务。",
+    "zh-hk": "定時任務管理面板。支援 Python3、JavaScript、Shell、Typescript 腳本的定時運行、環境變數與依賴管理。",
+    "en-us": "Scheduled task panel. Runs Python3, JavaScript, Shell and TypeScript scripts on a schedule, with environment-variable and dependency management."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布，基于青龙 2.24.0（Debian 变体，支持非 root 运行）。 aarch64 构建，未在硬件上验证。",
+    "en-us": "1. Initial release, based on QingLong 2.24.0 (Debian variant, non-root capable). aarch64 build, not validated on hardware."
+  },
+  "important": {
+    "zh-cn": "需先安装并启用 DockerEngine。首次打开 15700 端口进入初始化向导，请立即设置管理员账号。任务脚本可执行任意命令并访问外网，请仅安装可信脚本。",
+    "en-us": "Requires DockerEngine. Open port 15700 for the initial setup and set an admin account immediately. Task scripts can run arbitrary commands and reach the network; only install trusted scripts."
+  },
+  "accent": "#0EA5E9",
+  "glyph": "Q",
+  "start_period": "180s",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64"
+}

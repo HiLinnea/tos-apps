@@ -3,25 +3,44 @@
   "warning": "Drafts only: no TOS runtime acceptance, no version submitted.",
   "applications": [
     {
+      "id": "astrbot-arm",
+      "version": "4.29.4",
+      "image": "soulter/astrbot:v4.29.4",
+      "container_user": "1000:1000",
+      "web_port": 16185,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "astrbot-arm.tar.gz",
+          "sha256": "10933557191b725dba4f05ad4ef13fe6d455afb9436bcb9a831fe9f2bf2c723c",
+          "bytes": 2029
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "astrbot",
       "version": "4.29.4",
       "image": "soulter/astrbot:v4.29.4",
       "container_user": "1000:1000",
       "web_port": 16185,
       "platforms": [
-        "x86_64",
-        "aarch64"
+        "x86_64"
       ],
       "archives": {
         "x86_64": {
-          "file": "astrbot-x86_64.tar.gz",
-          "sha256": "86c4488f2a722f9cc0289f05310db5a61d29773ad822051ab955be1779b3da89",
-          "bytes": 1973
-        },
-        "aarch64": {
-          "file": "astrbot-aarch64.tar.gz",
-          "sha256": "809b63bb914ca512819f2a07fd860848125078a870be0cfb67ceb228399b53a2",
-          "bytes": 1971
+          "file": "astrbot.tar.gz",
+          "sha256": "861c6237ab00400054a92a25318a62f8b87259f782fdc25871707ad175ca778c",
+          "bytes": 1994
         }
       },
       "license_spdx": null,
@@ -167,25 +186,44 @@
       }
     },
     {
+      "id": "koishi-arm",
+      "version": "4.18.11",
+      "image": "koishijs/koishi@sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
+      "container_user": "1000:1000",
+      "web_port": 15140,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "koishi-arm.tar.gz",
+          "sha256": "f5d16efc45e9a2e692bec25ebb3ab17acca65174aa21cd2e75753989dbd84bef",
+          "bytes": 2134
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "koishi",
       "version": "4.18.11",
       "image": "koishijs/koishi@sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
       "container_user": "1000:1000",
       "web_port": 15140,
       "platforms": [
-        "x86_64",
-        "aarch64"
+        "x86_64"
       ],
       "archives": {
         "x86_64": {
-          "file": "koishi-x86_64.tar.gz",
-          "sha256": "4cb30a22819bdea59df37fd454570dcc0e48b93bfa1e9e317f991ec4cd3ec919",
-          "bytes": 2035
-        },
-        "aarch64": {
-          "file": "koishi-aarch64.tar.gz",
-          "sha256": "ebbf01ec1f3af3867e90bd363d0fda09dec3214f1cd84900d70e57f6b5de4cac",
-          "bytes": 2034
+          "file": "koishi.tar.gz",
+          "sha256": "6ed4380bd1a0afc2ba29d535edda3a54c9510569a806389c654246f90d7c714d",
+          "bytes": 2054
         }
       },
       "license_spdx": null,
@@ -323,25 +361,44 @@
       "blocked_reason": "pinned image reference is not resolvable in the registry"
     },
     {
+      "id": "qinglong-arm",
+      "version": "2.24.0",
+      "image": "whyour/qinglong:2.24.0-debian",
+      "container_user": "1000:1000",
+      "web_port": 15700,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "qinglong-arm.tar.gz",
+          "sha256": "ada24779b0ffe1bf87e69bf6ec94ea8d0eb90ef83b5f2cf65b0a13153f56d7db",
+          "bytes": 2192
+        }
+      },
+      "license_spdx": null,
+      "upstream_source": null,
+      "packaging_source": null,
+      "license_files": [],
+      "beta": false,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "qinglong",
       "version": "2.24.0",
       "image": "whyour/qinglong:2.24.0-debian",
       "container_user": "1000:1000",
       "web_port": 15700,
       "platforms": [
-        "x86_64",
-        "aarch64"
+        "x86_64"
       ],
       "archives": {
         "x86_64": {
-          "file": "qinglong-x86_64.tar.gz",
-          "sha256": "74dff38fdc989f99016b5a6d8e68152505b203cf6d9d960bedf2d904bf86d52d",
-          "bytes": 2087
-        },
-        "aarch64": {
-          "file": "qinglong-aarch64.tar.gz",
-          "sha256": "679efab6026606c17f87209bc834c72139d741390a79eecf8525632952c6cc07",
-          "bytes": 2087
+          "file": "qinglong.tar.gz",
+          "sha256": "ed89d9a4deaa26376830525bd841331d79229bb7e4ecaf7af14f1e1c21c0c637",
+          "bytes": 2109
         }
       },
       "license_spdx": null,
