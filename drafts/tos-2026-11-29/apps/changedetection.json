@@ -1,0 +1,54 @@
+{
+  "id": "changedetection",
+  "name": "changedetection.io",
+  "publisher": "Linnea",
+  "version": "0.70.4",
+  "beta": true,
+  "image": "dgtlmoon/changedetection.io:0.70.4@sha256:b6aae2572a0bf1a671b1b202365ddcfe16a31fa8a60be89df606705731b55f8b",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16500,
+  "web_container_port": 5000,
+  "ports": [
+    "16500:5000"
+  ],
+  "volumes": [
+    "./data:/datastore"
+  ],
+  "env": [],
+  "healthcheck_test": [
+    "CMD",
+    "python",
+    "-c",
+    "import sys,urllib.request;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:5000/',timeout=5).status==200 else 1)"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://github.com/dgtlmoon/changedetection.io/wiki",
+  "source_url": "https://github.com/dgtlmoon/changedetection.io",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "Apache-2.0",
+  "license_files": [
+    "compliance/evidence/cdio-LICENSE"
+  ],
+  "attribution": "changedetection.io is by dgtlmoon and contributors, licensed Apache-2.0. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#EA580C",
+  "glyph": "C",
+  "descript": {
+    "zh-cn": "网页变更监控：定时抓取页面并在内容变化时通知，支持选择器与多种通知方式。",
+    "en-us": "Web page change monitor: poll pages and notify on changes, with CSS selectors and multiple notification channels."
+  },
+  "release_note": {
+    "zh-cn": "基于 changedetection.io 0.70.4 固定镜像；以 1000:1000 运行，数据在 /datastore。",
+    "en-us": "Pinned changedetection.io 0.70.4 image running as 1000:1000, data in /datastore."
+  },
+  "important": {
+    "zh-cn": "许可证 Apache-2.0，全文随 compose 注释附带。镜像默认以 root 运行、数据目录 /datastore，本包以 1000:1000 运行，data 目录必须允许该 UID/GID 写入。它需要访问你添加的网页来判断内容变化，请只监控你有权访问的站点；浏览器渲染步骤（playwright）在非 root 下可能受限，若报错可先只用普通抓取。首次打开 16500 端口完成基础设置，建议立即设置访问密码，避免他人添加监控任务。",
+    "en-us": "Apache-2.0; the full text ships as compose comments. The image defaults to root with /datastore for data; this package runs as 1000:1000, so the data folder must be writable by that UID/GID. It fetches the pages you register, so only watch sites you are allowed to access, and note that browser-based steps (playwright) may be restricted when running unprivileged. Complete the setup on port 16500 and set an access password so others cannot add watches."
+  }
+}

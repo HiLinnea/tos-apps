@@ -1,0 +1,54 @@
+{
+  "id": "actual-budget",
+  "name": "Actual Budget",
+  "publisher": "Linnea",
+  "version": "26.11.0",
+  "beta": true,
+  "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16506,
+  "web_container_port": 5006,
+  "ports": [
+    "16506:5006"
+  ],
+  "volumes": [
+    "./data:/data"
+  ],
+  "env": [],
+  "healthcheck_test": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:5006/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://actualbudget.org/docs/install/docker/",
+  "source_url": "https://github.com/actualbudget/actual",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/actual-LICENSE"
+  ],
+  "attribution": "Actual Budget is by the Actual Budget contributors (originally James Long), licensed MIT. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#7C3AED",
+  "glyph": "A",
+  "descript": {
+    "zh-cn": "本地优先的预算与记账工具，支持多账户、月度预算与报表。",
+    "en-us": "Local-first budgeting app with accounts, monthly budgets and reports."
+  },
+  "release_note": {
+    "zh-cn": "基于 Actual Budget 26.11.0 固定镜像；以 1000:1000 运行，数据在 /data。",
+    "en-us": "Pinned Actual Budget 26.11.0 image running as 1000:1000, data in /data."
+  },
+  "important": {
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像默认以 root 运行、数据在 /data，本包显式以 1000:1000 运行，因此 data 目录必须允许 UID:GID 1000:1000 写入，否则会启动失败。首次打开 16506 端口设置服务器密码，该密码用于加密你的账本文件，忘记无法找回。账本数据在 data 目录，升级或迁移请整目录备份；默认没有 HTTPS，公网使用需自行加反向代理。",
+    "en-us": "MIT licence; the full text ships as compose comments. The image defaults to root with data in /data, but this package runs as 1000:1000, so the data folder must be writable by UID:GID 1000:1000 or startup fails. Set the server password on port 16506 on first visit; it encrypts your budget files and cannot be recovered if lost. All budget data lives under data/ and should be backed up as a whole. There is no HTTPS by default; use a reverse proxy before exposing it."
+  }
+}

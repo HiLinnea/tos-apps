@@ -19,6 +19,8 @@
 | Uptime Kuma 2.5.12 | MIT；louislam/uptime-kuma | 已提交审核：`linnea-uptime-kuma` + `uptime-kuma-arm`（官方 rootless 镜像，node=1000） | 数据在 `/app/data` 需 1000 可写；仅监控自有主机 |
 | Vaultwarden 1.37.5 | AGPL-3.0；dani-garcia/vaultwarden | 已提交审核：`linnea-vaultwarden` + `vaultwarden-arm`（改 8080，1000:1000） | 首账号需 ADMIN_TOKEN；`data/` 含 rsa_key 必须备份；非 root 未实测 |
 | Memos 26.11.3 | MIT；usememos/memos | 已提交审核：`linnea-memos` + `memos-arm`（10001:10001） | 数据目录需 10001 可写；注册后应关闭公开注册 |
+| Actual Budget 26.11.0 | MIT；actualbudget/actual | 已提交审核：`actual-budget` + `actual-budget-arm`（1000:1000） | 数据目录需 1000 可写；服务器密码丢失不可恢复 |
+| changedetection.io 0.70.4 | Apache-2.0；dgtlmoon/changedetection.io | 已提交审核：`changedetection` + `changedetection-arm`（1000:1000） | 非 root 下 playwright 可能受限；仅监控获授权站点 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 

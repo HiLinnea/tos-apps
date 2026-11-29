@@ -29,7 +29,20 @@
 | linnea-memos | x86_64 | 26.11.3 | `a0a3a559-fb3a-4131-8518-4a0bd1a4f646` | `7315b20f-4fdc-4440-b9bc-54dd243c772a` | `linnea-memos.tar.gz` |
 | memos-arm | aarch64 | 26.11.3 | `df865072-008d-4903-8d9c-52aa5a84b3f4` | `3c64626a-5c41-4165-8274-1a61e7c00c93` | `memos-arm.tar.gz` |
 
-合计 **21 个版本在审**：x86_64 9 个、aarch64 12 个。
+| actual-budget | x86_64 | 26.11.0 | `4688480a-406a-4cbc-944e-a826004db524` | `4c46d4a5-e018-4997-b2f3-1596e3dc743b` | `actual-budget.tar.gz` |
+| actual-budget-arm | aarch64 | 26.11.0 | `0ca70485-ffd0-4e72-bb45-64b6c785a68c` | `03c3ce37-a107-4511-8fa2-6c1831b1f683` | `actual-budget-arm.tar.gz` |
+| changedetection | x86_64 | 0.70.4 | `3b37ca72-4d8c-4241-9a88-de293ab6844a` | `fa0a76e6-3aa0-46c3-aefc-4f256d05780a` | `changedetection.tar.gz` |
+| changedetection-arm | aarch64 | 0.70.4 | `e3e7fb44-553e-40f6-98ba-6e60d47e84dd` | `70acdd6e-083f-45a8-9990-fae2fca1dda5` | `changedetection-arm.tar.gz` |
+
+合计 **25 个版本在审**：x86_64 11 个、aarch64 14 个。
+
+### Actual Budget / changedetection.io 的改造点
+
+- 两个镜像都是 `User` 未设置（root）、无 PUID/PGID，端口分别 5006 / 5000，均 >1024。
+- 统一做法：`user: "1000:1000"` + 数据目录（`/data`、`/datastore`）需 1000 可写。
+- 健康检查不用 wget/curl（流式扫描确认这两个镜像里没有可直接用的）：Actual 用镜像自带 `node` 发 `fetch`，changedetection 用自带 `python` 走 `urllib`。
+- Actual Budget 首次访问要设服务器密码，该密码用于加密账本、丢失不可恢复，已写进文案。
+- changedetection 的 playwright 浏览器步骤在非 root 下可能受限，文案已注明先只用普通抓取。
 
 ### Memos 的改造点
 

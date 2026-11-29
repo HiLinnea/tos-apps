@@ -3,6 +3,68 @@
   "warning": "Drafts only: no TOS runtime acceptance, no version submitted.",
   "applications": [
     {
+      "id": "actual-budget-arm",
+      "version": "26.11.0",
+      "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
+      "container_user": "1000:1000",
+      "web_port": 16506,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/actualbudget/actual",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/actual-LICENSE",
+          "present": true,
+          "sha256": "71e4b3053e4622e1f5fc5d8aa5336350de32ead39247924c596d659b89b47b6f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "actual-budget",
+      "version": "26.11.0",
+      "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
+      "container_user": "1000:1000",
+      "web_port": 16506,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/actualbudget/actual",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/actual-LICENSE",
+          "present": true,
+          "sha256": "71e4b3053e4622e1f5fc5d8aa5336350de32ead39247924c596d659b89b47b6f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "astrbot-arm",
       "version": "4.29.4",
       "image": "soulter/astrbot:v4.29.4",
@@ -54,6 +116,68 @@
         "amd64": true,
         "arm64": true
       }
+    },
+    {
+      "id": "changedetection-arm",
+      "version": "0.70.4",
+      "image": "dgtlmoon/changedetection.io:0.70.4@sha256:b6aae2572a0bf1a671b1b202365ddcfe16a31fa8a60be89df606705731b55f8b",
+      "container_user": "1000:1000",
+      "web_port": 16500,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Apache-2.0",
+      "upstream_source": "https://github.com/dgtlmoon/changedetection.io",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/cdio-LICENSE",
+          "present": true,
+          "sha256": "94819497b44fbfbbc93198af0eb1b20144098a96c10ab577e9a868bab26d3705"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "changedetection",
+      "version": "0.70.4",
+      "image": "dgtlmoon/changedetection.io:0.70.4@sha256:b6aae2572a0bf1a671b1b202365ddcfe16a31fa8a60be89df606705731b55f8b",
+      "container_user": "1000:1000",
+      "web_port": 16500,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Apache-2.0",
+      "upstream_source": "https://github.com/dgtlmoon/changedetection.io",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/cdio-LICENSE",
+          "present": true,
+          "sha256": "94819497b44fbfbbc93198af0eb1b20144098a96c10ab577e9a868bab26d3705"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     },
     {
       "id": "filebrowser-arm",
