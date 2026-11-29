@@ -394,6 +394,37 @@
       "image_architectures_available": null
     },
     {
+      "id": "linnea-memos",
+      "version": "26.11.3",
+      "image": "neosmemo/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+      "container_user": "10001:10001",
+      "web_port": 16523,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/usememos/memos",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/memos-LICENSE",
+          "present": true,
+          "sha256": "dadc85262cec40d1344736b57da50814194ff721ab98012c09cd9d35c4b8582a"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "linnea-navidrome",
       "version": "0.60.3",
       "image": "navidrome/navidrome:0.60.3@sha256:a5dce8f33304714dd138e870cca0dcab3d937ca236be1a9f2b97da009d1a0048",
@@ -456,6 +487,37 @@
       "image_architectures_available": null
     },
     {
+      "id": "linnea-vaultwarden",
+      "version": "1.37.5",
+      "image": "vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
+      "container_user": "1000:1000",
+      "web_port": 16480,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/dani-garcia/vaultwarden/tree/1.37.5",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/vaultwarden-LICENSE",
+          "present": true,
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "lobechat-arm",
       "version": "1.143.3",
       "image": "lobehub/lobe-chat:1.143.3@sha256:b2d2454525523d9f0a19c79661f83ec45f13363dbadd5c1180887e77af35d872",
@@ -510,6 +572,37 @@
           "file": "compliance/evidence/lobechat-LICENSE",
           "present": true,
           "sha256": "790a8c42f10beb4f5e9122e05a8e65d5522de49f89ac69cd31063c0f2be93ea4"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "memos-arm",
+      "version": "26.11.3",
+      "image": "neosmemo/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+      "container_user": "10001:10001",
+      "web_port": 16523,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/usememos/memos",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/memos-LICENSE",
+          "present": true,
+          "sha256": "dadc85262cec40d1344736b57da50814194ff721ab98012c09cd9d35c4b8582a"
         }
       ],
       "beta": true,
@@ -654,6 +747,37 @@
           "file": "compliance/evidence/kuma-LICENSE",
           "present": true,
           "sha256": "a0e4fe6bed45a817794411c8ddf2deffbe010ac3a2b2f47e5b8d2fe2f9486883"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "vaultwarden-arm",
+      "version": "1.37.5",
+      "image": "vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
+      "container_user": "1000:1000",
+      "web_port": 16480,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "AGPL-3.0",
+      "upstream_source": "https://github.com/dani-garcia/vaultwarden/tree/1.37.5",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/vaultwarden-LICENSE",
+          "present": true,
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
         }
       ],
       "beta": true,

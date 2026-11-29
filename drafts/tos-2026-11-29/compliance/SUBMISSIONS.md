@@ -23,8 +23,27 @@
 | filebrowser-arm | aarch64 | 2.63.23 | `6b4897d3-0cb9-4316-9f4d-d79b9b160919` | `30cedd1e-6e8c-420c-915b-c6082a90c2b1` | `filebrowser-arm.tar.gz` |
 | linnea-uptime-kuma | x86_64 | 2.5.12 | `be17d295-548a-41dc-8ac1-a00887afa39f` | `b15626ae-69d2-46a3-8ac3-a4c0ec3ab776` | `linnea-uptime-kuma.tar.gz` |
 | uptime-kuma-arm | aarch64 | 2.5.12 | `46b21934-b8be-4d4c-9823-0749cd0ae77b` | `d48490d2-e973-4edb-9592-3ea592ed25d3` | `uptime-kuma-arm.tar.gz` |
+| linnea-vaultwarden | x86_64 | 1.37.5 | `77459bc6-e2f9-4c4d-a497-522917b31ccb` | `762d141f-0c44-44b1-bff1-cfc3e3256881` | `linnea-vaultwarden.tar.gz` |
+| vaultwarden-arm | aarch64 | 1.37.5 | `358d0947-18e2-43cb-aa0f-d639823cc271` | `5e8cfafd-8aa3-4931-9612-b37e59ac09f6` | `vaultwarden-arm.tar.gz` |
 
-合计 **17 个版本在审**：x86_64 7 个、aarch64 10 个。
+| linnea-memos | x86_64 | 26.11.3 | `a0a3a559-fb3a-4131-8518-4a0bd1a4f646` | `7315b20f-4fdc-4440-b9bc-54dd243c772a` | `linnea-memos.tar.gz` |
+| memos-arm | aarch64 | 26.11.3 | `df865072-008d-4903-8d9c-52aa5a84b3f4` | `3c64626a-5c41-4165-8274-1a61e7c00c93` | `memos-arm.tar.gz` |
+
+合计 **21 个版本在审**：x86_64 9 个、aarch64 12 个。
+
+### Memos 的改造点
+
+- 镜像 `neosmemo/memos:26.11.3@sha256:544d36b5…36274`，OCI `User=root`，但入口脚本会把数据目录 chown 后 `su-exec` 降到 **10001:10001**。
+- 本包直接以 `user: "10001:10001"` 运行、跳过 chown，所以 `data/` 必须预先允许 10001 写；这条未实测。
+- 健康检查用镜像自带 `usr/bin/wget`（流式扫描确认），打 `/healthz`。
+
+### Vaultwarden 的改造点
+
+- 镜像默认 `User` 未设置（root）、监听 80、无 PUID/PGID，`start.sh` 只做 umask + exec，不做 chown。
+- 因此改成：`ROCKET_PORT=8080` 避开低端口，compose 显式 `user: "1000:1000"`，卷 `./data:/data` 需 1000 可写。
+- 健康检查用镜像自带的 `/usr/bin/curl`（流式扫描确认存在），打 `/alive`。
+- 默认 `SIGNUPS_ALLOWED=false`；首个账号需临时加 `ADMIN_TOKEN` 才能通过管理页面邀请创建，已写进商店文案。
+- 许可 AGPL-3.0，全文随 compose 注释附带。
 
 ## 新应用：Navidrome、Gitea、File Browser
 

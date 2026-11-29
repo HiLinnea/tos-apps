@@ -1,0 +1,58 @@
+{
+  "id": "memos-arm",
+  "name": "Memos (ARM)",
+  "publisher": "Linnea",
+  "version": "26.11.3",
+  "beta": true,
+  "image": "neosmemo/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+  "container_user": "10001:10001",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 16523,
+  "web_container_port": 5230,
+  "ports": [
+    "16523:5230"
+  ],
+  "volumes": [
+    "./data:/var/opt/memos"
+  ],
+  "env": [
+    "MEMOS_PORT=5230"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:5230/healthz"
+  ],
+  "start_period": "90s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://www.usememos.com/docs/install",
+  "source_url": "https://github.com/usememos/memos",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/memos-LICENSE"
+  ],
+  "attribution": "Memos is by the Memos contributors, licensed MIT. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#F97316",
+  "glyph": "M",
+  "descript": {
+    "zh-cn": "轻量笔记与碎片记录工具，支持标签、搜索与 Markdown。",
+    "en-us": "Lightweight note-taking and micro-blogging tool with tags, search and Markdown."
+  },
+  "release_note": {
+    "zh-cn": "基于 Memos 26.11.3 固定镜像的 aarch64 构建，以 10001:10001 运行。",
+    "en-us": "aarch64 build of the pinned Memos 26.11.3 image, running as 10001."
+  },
+  "important": {
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像入口原本以 root 启动后自动降权到 10001，本包直接以 10001:10001 运行、跳过 chown，因此 data 目录必须允许 UID:GID 10001:10001 写入，否则会启动失败。首次打开 16523 端口创建账号，第一个注册用户即管理员；注册完成后建议关闭公开注册。数据（默认 SQLite）全部在 data 目录，升级或迁移请整目录备份。",
+    "en-us": "MIT licence; the full text ships as compose comments. The upstream entrypoint starts as root and drops to 10001; this package runs as 10001:10001 directly and skips the chown, so the data folder must be writable by UID:GID 10001:10001 or startup fails. Create the account on port 16523; the first user becomes the administrator, and public sign-ups should be disabled afterwards. All state (SQLite by default) lives under data/ and should be backed up as a whole."
+  }
+}

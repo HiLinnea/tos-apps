@@ -29,6 +29,8 @@ URLS = {
     'navidrome-LICENSE': 'https://raw.githubusercontent.com/navidrome/navidrome/v0.60.3/LICENSE',
     'gitea-LICENSE': 'https://raw.githubusercontent.com/go-gitea/gitea/v28.4.0/LICENSE',
     'kuma-LICENSE': 'https://raw.githubusercontent.com/louislam/uptime-kuma/2.5.12/LICENSE',
+    'vaultwarden-LICENSE': 'https://raw.githubusercontent.com/dani-garcia/vaultwarden/1.37.5/LICENSE.txt',
+    'memos-LICENSE': 'https://raw.githubusercontent.com/usememos/memos/main/LICENSE',
     'filebrowser-LICENSE': 'https://raw.githubusercontent.com/filebrowser/filebrowser/v2.63.23/LICENSE',
 }
 

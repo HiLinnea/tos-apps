@@ -1,0 +1,57 @@
+{
+  "id": "linnea-vaultwarden",
+  "name": "Vaultwarden",
+  "publisher": "Linnea",
+  "version": "1.37.5",
+  "beta": true,
+  "image": "vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16480,
+  "web_container_port": 8080,
+  "ports": [
+    "16480:8080"
+  ],
+  "volumes": [
+    "./data:/data"
+  ],
+  "env": [
+    "ROCKET_PORT=8080",
+    "SIGNUPS_ALLOWED=false"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "curl",
+    "-fsS",
+    "http://127.0.0.1:8080/alive"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://github.com/dani-garcia/vaultwarden/wiki",
+  "source_url": "https://github.com/dani-garcia/vaultwarden/tree/1.37.5",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "AGPL-3.0",
+  "license_files": [
+    "compliance/evidence/vaultwarden-LICENSE"
+  ],
+  "attribution": "Vaultwarden is by Daniel García and contributors, licensed AGPL-3.0. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#1D4ED8",
+  "glyph": "V",
+  "descript": {
+    "zh-cn": "兼容 Bitwarden 客户端的轻量密码库服务端，用于自托管密码与密钥。",
+    "en-us": "Lightweight Bitwarden-compatible password vault server for self-hosted credentials."
+  },
+  "release_note": {
+    "zh-cn": "基于 Vaultwarden 1.37.5 固定镜像；改用 8080 端口并以 1000:1000 运行；默认关闭公开注册。",
+    "en-us": "Pinned Vaultwarden 1.37.5 image, switched to port 8080 and running as 1000:1000. Public sign-ups are disabled."
+  },
+  "important": {
+    "zh-cn": "许可证 AGPL-3.0，全文随 compose 注释附带。已把监听端口从 80 改到 8080，以便普通用户运行；同时默认关闭注册（SIGNUPS_ALLOWED=false）。首次使用必须先进入管理页面生成 ADMIN_TOKEN 才能创建第一个账号：可在容器环境变量里临时加 ADMIN_TOKEN 后重启，或用管理页面拿到的 token 登录后再移除。数据（数据库、附件、rsa_key）全部在 data 目录，必须允许 UID:GID 1000:1000 写入，且必须随备份一起保存——丢失 rsa_key 会导致已保存的条目无法解密。不要在没有 HTTPS 的情况下把端口暴露到公网。",
+    "en-us": "AGPL-3.0; the full text ships as compose comments. The listener is moved from 80 to 8080 so a non-root user can bind it, and public sign-ups are disabled. To create the first account you need an ADMIN_TOKEN: add it as a temporary environment variable and restart, then remove it once your account exists. Everything (database, attachments, rsa_key) lives under data/ and must be writable by UID:GID 1000:1000 and backed up together — losing rsa_key makes saved items undecryptable. Do not expose the port publicly without HTTPS."
+  }
+}

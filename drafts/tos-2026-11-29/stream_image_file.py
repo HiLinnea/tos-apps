@@ -29,14 +29,50 @@ def jget(url, headers=None):
         return json.load(response)
 
 
+def list_members(options, pattern):
+    """List member names matching a regex without keeping any blob on disk."""
+    query = urllib.parse.urlencode({'service': 'registry.docker.io',
+                                    'scope': f'repository:{options.repo}:pull'})
+    token = jget('https://auth.docker.io/token?' + query)['token']
+    bearer = {'Authorization': 'Bearer ' + token, 'Accept': ACCEPT}
+    index = jget(f'https://registry-1.docker.io/v2/{options.repo}/manifests/{options.digest}', bearer)
+    descriptor = next(m for m in index['manifests']
+                      if m.get('platform', {}).get('os') == 'linux'
+                      and m.get('platform', {}).get('architecture') == options.arch)
+    manifest = jget(
+        f"https://registry-1.docker.io/v2/{options.repo}/manifests/{descriptor['digest']}", bearer)
+    matches = set()
+    for layer in reversed(manifest['layers']):
+        request = urllib.request.Request(
+            f"https://registry-1.docker.io/v2/{options.repo}/blobs/{layer['digest']}",
+            headers={'Authorization': 'Bearer ' + token})
+        try:
+            with urllib.request.urlopen(request, timeout=300) as response:
+                with tarfile.open(fileobj=response, mode='r|*') as archive:
+                    for member in archive:
+                        name = member.name.lstrip('./')
+                        if pattern in name:
+                            matches.add(name)
+        except (tarfile.TarError, OSError) as exc:
+            print('skip layer', layer['digest'][:19], str(exc)[:80])
+    for name in sorted(matches):
+        print(name)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--name', required=True)
     parser.add_argument('--repo', required=True)
     parser.add_argument('--arch', default='amd64')
     parser.add_argument('--digest', required=True)
-    parser.add_argument('--path', required=True)
+    parser.add_argument('--path')
+    parser.add_argument('--list', help='substring to list instead of extracting')
     options = parser.parse_args()
+    if options.list:
+        list_members(options, options.list)
+        return
+    if not options.path:
+        parser.error('--path is required unless --list is used')
 
     query = urllib.parse.urlencode({'service': 'registry.docker.io',
                                     'scope': f'repository:{options.repo}:pull'})

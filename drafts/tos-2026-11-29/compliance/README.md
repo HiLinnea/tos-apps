@@ -17,6 +17,8 @@
 | Gitea 28.4.0 | MIT；go-gitea/gitea | 已提交审核：`linnea-gitea` + `gitea-arm`（官方 rootless 镜像，1000:1000） | SSH 未映射；`etc/` 与 `data/` 需 1000 可写；ROOT_URL 需按实际地址修改 |
 | File Browser 2.63.23 | Apache-2.0；filebrowser/filebrowser | 已提交审核：`filebrowser` + `filebrowser-arm`（镜像 User=user/1000） | 容器内 80 端口依赖 Docker 允许非 root 绑定；可读写挂载目录，需限制访问 |
 | Uptime Kuma 2.5.12 | MIT；louislam/uptime-kuma | 已提交审核：`linnea-uptime-kuma` + `uptime-kuma-arm`（官方 rootless 镜像，node=1000） | 数据在 `/app/data` 需 1000 可写；仅监控自有主机 |
+| Vaultwarden 1.37.5 | AGPL-3.0；dani-garcia/vaultwarden | 已提交审核：`linnea-vaultwarden` + `vaultwarden-arm`（改 8080，1000:1000） | 首账号需 ADMIN_TOKEN；`data/` 含 rsa_key 必须备份；非 root 未实测 |
+| Memos 26.11.3 | MIT；usememos/memos | 已提交审核：`linnea-memos` + `memos-arm`（10001:10001） | 数据目录需 10001 可写；注册后应关闭公开注册 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 
