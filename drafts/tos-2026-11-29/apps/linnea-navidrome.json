@@ -1,0 +1,62 @@
+{
+  "id": "linnea-navidrome",
+  "name": "Navidrome",
+  "publisher": "Linnea",
+  "version": "0.60.3",
+  "beta": true,
+  "image": "navidrome/navidrome:0.60.3@sha256:a5dce8f33304714dd138e870cca0dcab3d937ca236be1a9f2b97da009d1a0048",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16433,
+  "web_container_port": 4533,
+  "ports": [
+    "16433:4533"
+  ],
+  "volumes": [
+    "./data:/data",
+    "./music:/music"
+  ],
+  "env": [
+    "ND_MUSICFOLDER=/music",
+    "ND_DATAFOLDER=/data",
+    "ND_PORT=4533",
+    "ND_LOGLEVEL=info"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:4533/ping"
+  ],
+  "start_period": "90s",
+  "category": [
+    "Audio_Video_Entertainment"
+  ],
+  "help": "https://www.navidrome.org/docs/installation/docker/",
+  "source_url": "https://github.com/navidrome/navidrome/tree/v0.60.3",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "GPL-3.0",
+  "license_files": [
+    "compliance/evidence/navidrome-LICENSE"
+  ],
+  "attribution": "Navidrome is by the Navidrome contributors, licensed GPL-3.0. This package only references the upstream image by digest and adds deployment configuration.",
+  "accent": "#0F766E",
+  "glyph": "N",
+  "descript": {
+    "zh-cn": "自托管音乐服务器，支持扫描本地音乐库、网页播放与 Subsonic 协议客户端。",
+    "en-us": "Self-hosted music server that scans a local library and streams it via the web UI or Subsonic-compatible clients."
+  },
+  "release_note": {
+    "zh-cn": "基于 Navidrome 0.60.3 固定镜像；以普通用户 1000 运行；音乐库目录需自行放入音频文件。",
+    "en-us": "Pinned Navidrome 0.60.3 image, running as non-root user 1000. Place your audio files in the music folder."
+  },
+  "important": {
+    "zh-cn": "许可证 GPL-3.0，完整文本随 compose 注释附带。首次打开 16433 端口创建管理员账号。音乐文件请放入应用数据目录下的 music 文件夹（/Volume1/DockerAppData/navidrome/music）；数据目录需允许 UID:GID 1000:1000 写入。默认没有 HTTPS，公网暴露前请自行加反向代理。媒体库很大时首次扫描会较慢。",
+    "en-us": "GPL-3.0; the full text ships as compose comments. Create the admin account on first visit to port 16433. Put audio files in the music folder under the application data directory (/Volume1/DockerAppData/navidrome/music); the data folder must be writable by UID:GID 1000:1000. There is no HTTPS by default; add a reverse proxy before exposing it publicly. The first scan of a large library can take a while."
+  }
+}

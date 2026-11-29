@@ -1,0 +1,58 @@
+{
+  "id": "filebrowser-arm",
+  "name": "File Browser (ARM)",
+  "publisher": "Linnea",
+  "version": "2.63.23",
+  "beta": true,
+  "image": "filebrowser/filebrowser:v2.63.23@sha256:a469ea076d4a1b4b1d86a41d130f2f536cd9da996a2b1fb39c0d7635f9d89b9a",
+  "container_user": "1000:1000",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 16380,
+  "web_container_port": 80,
+  "ports": [
+    "16380:80"
+  ],
+  "volumes": [
+    "./config:/config",
+    "./database:/database",
+    "./srv:/srv"
+  ],
+  "env": [],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:80/health"
+  ],
+  "start_period": "60s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://filebrowser.org/installation",
+  "source_url": "https://github.com/filebrowser/filebrowser/tree/v2.63.23",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "Apache-2.0",
+  "license_files": [
+    "compliance/evidence/filebrowser-LICENSE"
+  ],
+  "attribution": "File Browser is by the filebrowser contributors, licensed Apache-2.0. This package references the official image by digest and adds deployment configuration only.",
+  "accent": "#2563EB",
+  "glyph": "B",
+  "descript": {
+    "zh-cn": "轻量网页文件管理器，可浏览、上传、下载、重命名并在线预览文件。",
+    "en-us": "Lightweight web file manager for browsing, uploading, downloading, renaming and previewing files."
+  },
+  "release_note": {
+    "zh-cn": "aarch64 构建；镜像本身以 1000:1000 运行。",
+    "en-us": "aarch64 build; the image already runs as 1000:1000."
+  },
+  "important": {
+    "zh-cn": "许可证 Apache-2.0，全文随 compose 注释附带。首次启动的初始账号与随机密码会打印在容器日志里，请登录后立即修改。要管理的文件放在应用数据目录的 srv 文件夹（/Volume1/DockerAppData/filebrowser/srv），config 与 database 也必须允许 UID:GID 1000:1000 写入，否则会启动失败或丢配置。该文件管理器可直接读写挂载目录内的文件，请只授予可信用户，不要暴露到公网。",
+    "en-us": "Apache-2.0; the full text ships as compose comments. The initial account and random password are printed in the container log on first start, so change them immediately. Files you want to manage go in the srv folder under the application data directory (/Volume1/DockerAppData/filebrowser/srv); config and database must also be writable by UID:GID 1000:1000 or startup will fail or settings will be lost. This tool reads and writes everything under its mount, so keep it for trusted users and off the public internet."
+  }
+}

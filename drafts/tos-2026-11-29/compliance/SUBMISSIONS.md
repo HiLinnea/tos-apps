@@ -15,8 +15,41 @@
 | astrbot-arm | aarch64 | 4.29.4 | `eeef44d5-771c-42bf-b00c-bcfb52f7edc4` | `97b0feda-f607-4b0c-b69e-5b56db39dd8c` | `astrbot-arm.tar.gz` |
 | qinglong-arm | aarch64 | 2.24.0 | `5cf5e297-272f-4484-95be-da6e51643fd4` | `422096b5-0d42-48a4-ab14-c75a4dead0b5` | `qinglong-arm.tar.gz` |
 | koishi-arm | aarch64 | 4.18.11 | `b519d136-4c0a-4fd7-a1b1-2b4c5fa3d181` | `fc63bbd0-1f3f-432a-9b35-5679abaaf4b1` | `koishi-arm.tar.gz` |
+| linnea-navidrome | x86_64 | 0.60.3 | `794e9360-b07b-4b1d-a6c3-7e20439aa672` | `09363bad-a9f5-47ed-ba54-0dd84fce7301` | `linnea-navidrome.tar.gz` |
+| navidrome-arm | aarch64 | 0.60.3 | `71a18369-3894-4a8e-91aa-da9e11354c90` | `c1a349d3-7cff-43dd-8153-29ede40640c1` | `navidrome-arm.tar.gz` |
+| linnea-gitea | x86_64 | 28.4.0 | `88a3bc93-d529-4eb3-8347-1c02353809e6` | `2cd3b1c0-07e1-430d-b9e6-5c7772209cdb` | `linnea-gitea.tar.gz` |
+| gitea-arm | aarch64 | 28.4.0 | `2f333f9a-8846-45ca-a428-978d62b0af10` | `7c4d2f09-62a6-47e9-a644-0034c6263ace` | `gitea-arm.tar.gz` |
+| filebrowser | x86_64 | 2.63.23 | `780c1d81-bbdd-4a4e-9193-c91d4c7651f6` | `b8d67617-731d-4421-9901-9a30bdb6fdc2` | `filebrowser.tar.gz` |
+| filebrowser-arm | aarch64 | 2.63.23 | `6b4897d3-0cb9-4316-9f4d-d79b9b160919` | `30cedd1e-6e8c-420c-915b-c6082a90c2b1` | `filebrowser-arm.tar.gz` |
 
-合计 **9 个版本在审**：x86_64 3 个（linnea-homebox、filecodebox、lobechat），aarch64 6 个（上述三个 + homebox-arm、filecodebox-arm、lobechat-arm）。
+合计 **15 个版本在审**：x86_64 6 个、aarch64 9 个。
+
+## 新应用：Navidrome、Gitea、File Browser
+
+- **ID 占用**：`navidrome`、`gitea`、`homebox`、`filebrowser` 中只有 `filebrowser` 可用；其余分别注册为 `linnea-navidrome`、`linnea-gitea`、`linnea-homebox`。ARM 侧 `homebox-arm`/`filecodebox-arm`/`lobechat-arm`/`gitea-arm`/`navidrome-arm`/`filebrowser-arm` 均一次成功。
+- **Navidrome** `navidrome/navidrome:0.60.3@sha256:a5dce8f3…1a0048`：纯二进制入口，无启动期 chown，用 `1000:1000` + 可写 `/data`；健康检查 `wget /ping`。
+- **Gitea** `gitea/gitea:28.4.0-rootless@sha256:15ab7fad…bb073a`：官方 rootless 变体本身 `User=1000:1000`，端口 3000（SSH 2222 未映射）；卷 `/etc/gitea` + `/var/lib/gitea`；健康检查 `/api/healthz`。
+- **File Browser** `filebrowser/filebrowser:v2.63.23@sha256:a469ea07…59d89b9a`：镜像 `User=user`，`/etc/passwd` 实测 `user:x:1000:1000`；容器端口 80（非 root 在 Docker 默认可绑定）；卷 `/config`、`/database`、`/srv`；健康检查 `/health`。
+- 三者都没有在 NAS 上跑过，与前面一致。
+
+## 还能做什么（已核查，供选择）
+
+| 应用 | 镜像结论 | 阻塞点 |
+| --- | --- | --- |
+| Uptime Kuma | `louislam/uptime-kuma:2.5.12-rootless`，`User=node`，3001 | 需确认 node 的数值 UID（镜像 618MB，本机取 `/etc/passwd` 时磁盘写满，未取到） |
+| Memos | `neosmemo/memos:26.11.3`，入口以 root 启动后自降权到 10001 | 需要 `MEMOS_UID/GID` 与数据目录配合，未实测 |
+| Miniflux | `miniflux/miniflux:2.3.5`，`User=65534`，8080 | 必须外接 PostgreSQL，属多服务 |
+| Vaultwarden | `1.37.5`，root、默认 80 | 需 `ROCKET_PORT=8080` + 预 chown `/data` |
+| Actual Budget / changedetection.io | root、5006 / 5000 | 需 `--user` + 预 chown 数据目录 |
+| Dozzle | `amir20/dozzle:v11.5.0` | **必须挂 `docker.sock`，放弃** |
+| Linkwarden / Karakeep | 官方镜像在 ghcr.io（Docker Hub 无官方仓库） | 需先确认平台是否接受非 Docker Hub 镜像 |
+
+- `navidrome` 这个 ID 也被占用，最终注册为 `linnea-navidrome`；ARM 版 `navidrome-arm` 一次成功。
+- 镜像 `navidrome/navidrome:0.60.3` 索引 `sha256:a5dce8f3…1a0048`（2026-10-13），amd64/arm64 都有，`User` 未设置（默认 root）。
+- 该镜像是纯二进制入口 `/app/navidrome`，不含启动期 chown，因此用 `user: "1000:1000"` + 可写 `/data` 就能以普通用户运行；镜像内有 busybox，健康检查用 `wget /ping`。
+- 两个卷：`./data:/data`（数据库、缓存，需可写）、`./music:/music`（媒体库，用户自己放文件）。
+- 许可 GPL-3.0，全文随 compose 注释附带。
+- 与其它应用一样：**未在 NAS 上验证**。
 
 ## 未提交 ARM 的两项
 

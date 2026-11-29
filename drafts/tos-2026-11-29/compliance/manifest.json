@@ -56,6 +56,68 @@
       }
     },
     {
+      "id": "filebrowser-arm",
+      "version": "2.63.23",
+      "image": "filebrowser/filebrowser:v2.63.23@sha256:a469ea076d4a1b4b1d86a41d130f2f536cd9da996a2b1fb39c0d7635f9d89b9a",
+      "container_user": "1000:1000",
+      "web_port": 16380,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "filebrowser-arm.tar.gz",
+          "sha256": "cfa33b18d210344111037866a5d6b3bd701a224809893d00edfe6c0d83e7c5eb",
+          "bytes": 6606
+        }
+      },
+      "license_spdx": "Apache-2.0",
+      "upstream_source": "https://github.com/filebrowser/filebrowser/tree/v2.63.23",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/filebrowser-LICENSE",
+          "present": true,
+          "sha256": "4a1946819f24b20b3144360151a4dc1ed1b8e407bfb11045a74884abd6816100"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "filebrowser",
+      "version": "2.63.23",
+      "image": "filebrowser/filebrowser:v2.63.23@sha256:a469ea076d4a1b4b1d86a41d130f2f536cd9da996a2b1fb39c0d7635f9d89b9a",
+      "container_user": "1000:1000",
+      "web_port": 16380,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "filebrowser.tar.gz",
+          "sha256": "0e57872eda6151a285c7051be58e8e10b242cf4db8bf0dbdc8914e60c47189f1",
+          "bytes": 6675
+        }
+      },
+      "license_spdx": "Apache-2.0",
+      "upstream_source": "https://github.com/filebrowser/filebrowser/tree/v2.63.23",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/filebrowser-LICENSE",
+          "present": true,
+          "sha256": "4a1946819f24b20b3144360151a4dc1ed1b8e407bfb11045a74884abd6816100"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "filecodebox-arm",
       "version": "2.9.0",
       "image": "lanol/filecodebox:2.9.0@sha256:1f8dcf00c31a2ee6861ae61e45b9b76fa41358beff827c370c10da4e517f9e2b",
@@ -119,6 +181,37 @@
         "amd64": true,
         "arm64": true
       }
+    },
+    {
+      "id": "gitea-arm",
+      "version": "28.4.0",
+      "image": "gitea/gitea:28.4.0-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
+      "container_user": "1000:1000",
+      "web_port": 16300,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "gitea-arm.tar.gz",
+          "sha256": "f17f47091c1d7d316ab7b0731aafe96a4b3e57ac0cf360cd2cd72b810e43e7c9",
+          "bytes": 3278
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/go-gitea/gitea/tree/v28.4.0",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/gitea-LICENSE",
+          "present": true,
+          "sha256": "ed2f10a9d78b8c6c9ef33f1420d0eb266981891caf2f15d630553f02dc60d3ae"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     },
     {
       "id": "homebox-arm",
@@ -239,6 +332,37 @@
       }
     },
     {
+      "id": "linnea-gitea",
+      "version": "28.4.0",
+      "image": "gitea/gitea:28.4.0-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
+      "container_user": "1000:1000",
+      "web_port": 16300,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "linnea-gitea.tar.gz",
+          "sha256": "85e4e8d767a9bf367d4b96128a4a743e3acea4fae1051f31e11de45d3ce6fc8d",
+          "bytes": 3311
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/go-gitea/gitea/tree/v28.4.0",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/gitea-LICENSE",
+          "present": true,
+          "sha256": "ed2f10a9d78b8c6c9ef33f1420d0eb266981891caf2f15d630553f02dc60d3ae"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "linnea-homebox",
       "version": "0.27.1",
       "image": "sysadminsmedia/homebox:0.27.1-rootless@sha256:6bb4472e91d3084d292ce654772e26df765d01aa0d38aa7077a7bb07b7d44ac7",
@@ -262,6 +386,37 @@
           "file": "compliance/evidence/homebox-LICENSE",
           "present": true,
           "sha256": "4df3c306dddaaf4baffdff5ca820cc679ac8cd6dc263c6a74517783e42fa7a3b"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "linnea-navidrome",
+      "version": "0.60.3",
+      "image": "navidrome/navidrome:0.60.3@sha256:a5dce8f33304714dd138e870cca0dcab3d937ca236be1a9f2b97da009d1a0048",
+      "container_user": "1000:1000",
+      "web_port": 16433,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": "linnea-navidrome.tar.gz",
+          "sha256": "4c3cf5f37cd27ab3cd1c97de3ab566552bd33d4a9cbf59c5d1a2869d792f4ca8",
+          "bytes": 14067
+        }
+      },
+      "license_spdx": "GPL-3.0",
+      "upstream_source": "https://github.com/navidrome/navidrome/tree/v0.60.3",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/navidrome-LICENSE",
+          "present": true,
+          "sha256": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f"
         }
       ],
       "beta": true,
@@ -359,6 +514,37 @@
         "arm64": false
       },
       "blocked_reason": "pinned image reference is not resolvable in the registry"
+    },
+    {
+      "id": "navidrome-arm",
+      "version": "0.60.3",
+      "image": "navidrome/navidrome:0.60.3@sha256:a5dce8f33304714dd138e870cca0dcab3d937ca236be1a9f2b97da009d1a0048",
+      "container_user": "1000:1000",
+      "web_port": 16433,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": "navidrome-arm.tar.gz",
+          "sha256": "f8b9df1350b0f42d7793a55baaa1f864f92d320b234312b281e70837abc54db1",
+          "bytes": 14067
+        }
+      },
+      "license_spdx": "GPL-3.0",
+      "upstream_source": "https://github.com/navidrome/navidrome/tree/v0.60.3",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/navidrome-LICENSE",
+          "present": true,
+          "sha256": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     },
     {
       "id": "qinglong-arm",

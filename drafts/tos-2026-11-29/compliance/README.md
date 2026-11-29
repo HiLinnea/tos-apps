@@ -13,6 +13,9 @@
 | Drawnix 0.4.1 | MIT；plait-board/drawnix | 未提交：去遥测 HTML 已就绪，派生镜像未构建 | 需要 Docker 构建镜像；探针；8080 端口；BusyBox GPL-2.0 义务 |
 | Excalidraw | MIT；excalidraw/excalidraw | 已确认固定镜像内存在 Simple Analytics 并生成去遥测 `index.html`；派生镜像草案未构建 | 派生镜像需构建与两架构测试；默认字体 CDN 外联需说明；BusyBox GPL-2.0 义务；协作/云功能不得虚标 |
 | LobeChat 1.143.3 | LobeHub Community License；lobehub/lobe-chat | 已提交审核：`lobechat` + `lobechat-arm` | 默认无访问密码；两架构实机测试 |
+| Navidrome 0.60.3 | GPL-3.0；navidrome/navidrome | 已提交审核：`linnea-navidrome` + `navidrome-arm` | 镜像默认 root，需实测非 root 与 `/data` 写权限；媒体库目录需自行放文件 |
+| Gitea 28.4.0 | MIT；go-gitea/gitea | 已提交审核：`linnea-gitea` + `gitea-arm`（官方 rootless 镜像，1000:1000） | SSH 未映射；`etc/` 与 `data/` 需 1000 可写；ROOT_URL 需按实际地址修改 |
+| File Browser 2.63.23 | Apache-2.0；filebrowser/filebrowser | 已提交审核：`filebrowser` + `filebrowser-arm`（镜像 User=user/1000） | 容器内 80 端口依赖 Docker 允许非 root 绑定；可读写挂载目录，需限制访问 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 

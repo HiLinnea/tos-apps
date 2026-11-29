@@ -1,0 +1,54 @@
+{
+  "repository": "navidrome/navidrome",
+  "tag": "0.60.3",
+  "index_digest": "sha256:a5dce8f33304714dd138e870cca0dcab3d937ca236be1a9f2b97da009d1a0048",
+  "platforms": {
+    "amd64": {
+      "available": true,
+      "manifest_digest": "sha256:b727edf8e091ad84106218dbd3517772cff9803bf67bbedb934f8a0c26cec495",
+      "created": "2026-02-10T23:50:17.678581689Z",
+      "User": null,
+      "WorkingDir": "/app",
+      "Entrypoint": [
+        "/app/navidrome"
+      ],
+      "Cmd": null,
+      "Healthcheck": null,
+      "Labels": {
+        "maintainer": "deluan@navidrome.org",
+        "org.opencontainers.image.created": "2026-02-10T23:47:47.280Z",
+        "org.opencontainers.image.description": "\ud83c\udfa7\u2601\ufe0f Your Personal Streaming Service",
+        "org.opencontainers.image.licenses": "GPL-3.0",
+        "org.opencontainers.image.revision": "34c6f12aeeb11144100d764b06248e0a40ccb126",
+        "org.opencontainers.image.source": "https://github.com/navidrome/navidrome",
+        "org.opencontainers.image.title": "navidrome",
+        "org.opencontainers.image.url": "https://github.com/navidrome/navidrome",
+        "org.opencontainers.image.version": "0.60.3"
+      }
+    },
+    "arm64": {
+      "available": true,
+      "manifest_digest": "sha256:20d443ba93c2a769be6de9ed7b6dbfe94a62eb024f7039684cef14064a49c5ff",
+      "created": "2026-02-10T23:50:30.016320459Z",
+      "User": null,
+      "WorkingDir": "/app",
+      "Entrypoint": [
+        "/app/navidrome"
+      ],
+      "Cmd": null,
+      "Healthcheck": null,
+      "Labels": {
+        "maintainer": "deluan@navidrome.org",
+        "org.opencontainers.image.created": "2026-02-10T23:47:46.710Z",
+        "org.opencontainers.image.description": "\ud83c\udfa7\u2601\ufe0f Your Personal Streaming Service",
+        "org.opencontainers.image.licenses": "GPL-3.0",
+        "org.opencontainers.image.revision": "34c6f12aeeb11144100d764b06248e0a40ccb126",
+        "org.opencontainers.image.source": "https://github.com/navidrome/navidrome",
+        "org.opencontainers.image.title": "navidrome",
+        "org.opencontainers.image.url": "https://github.com/navidrome/navidrome",
+        "org.opencontainers.image.version": "0.60.3"
+      }
+    }
+  },
+  "runtime_tested": false
+}

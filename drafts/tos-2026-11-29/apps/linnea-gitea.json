@@ -1,0 +1,60 @@
+{
+  "id": "linnea-gitea",
+  "name": "Gitea",
+  "publisher": "Linnea",
+  "version": "28.4.0",
+  "beta": true,
+  "image": "gitea/gitea:28.4.0-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 16300,
+  "web_container_port": 3000,
+  "ports": [
+    "16300:3000"
+  ],
+  "volumes": [
+    "./etc:/etc/gitea",
+    "./data:/var/lib/gitea"
+  ],
+  "env": [
+    "GITEA__server__HTTP_PORT=3000",
+    "GITEA__server__ROOT_URL=http://localhost:3000/"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:3000/api/healthz"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Development_Tools"
+  ],
+  "help": "https://docs.gitea.com/installation/install-with-docker-rootless",
+  "source_url": "https://github.com/go-gitea/gitea/tree/v28.4.0",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/gitea-LICENSE"
+  ],
+  "attribution": "Gitea is by the Gitea Authors, licensed MIT. This package references the official rootless image by digest and adds deployment configuration only.",
+  "accent": "#1F8E4B",
+  "glyph": "G",
+  "descript": {
+    "zh-cn": "自托管 Git 服务，提供仓库、Issue、Pull Request 与网页管理。",
+    "en-us": "Self-hosted Git service with repositories, issues, pull requests and a web UI."
+  },
+  "release_note": {
+    "zh-cn": "基于 Gitea 28.4.0 rootless 官方镜像；镜像本身即以 1000:1000 运行；未映射 SSH 端口，仅提供 HTTP/HTTPS 克隆。",
+    "en-us": "Official Gitea 28.4.0 rootless image, which already runs as 1000:1000. SSH is not mapped; clone over HTTP only."
+  },
+  "important": {
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。首次打开 16300 端口完成安装向导，第一个注册账号即管理员。本包未映射 SSH（22/2222），只能用 HTTP 克隆；需要 SSH 请自行调整。配置在 etc/，仓库数据在 data/，两者都必须允许 UID:GID 1000:1000 写入，升级/备份请整个目录一起处理。ROOT_URL 目前写的是 localhost，绑定域名后请改成实际访问地址，否则克隆链接不正确。",
+    "en-us": "MIT licence; the full text ships as compose comments. Complete the installer on port 16300; the first registered account becomes the administrator. SSH is not mapped, so clone over HTTP only. Configuration lives in etc/ and repositories in data/; both must be writable by UID:GID 1000:1000, and back them up together. ROOT_URL currently points at localhost; change it to your real address or clone URLs will be wrong."
+  }
+}

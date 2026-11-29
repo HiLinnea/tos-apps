@@ -26,6 +26,9 @@ URLS = {
     'filecodebox-dockerhub.json': 'https://hub.docker.com/v2/repositories/lanol/filecodebox/tags/2.9.0',
     'drawnix-dockerhub.json': 'https://hub.docker.com/v2/repositories/pubuzhixing/drawnix/tags/v0.4.1',
     'lobechat-LICENSE': 'https://raw.githubusercontent.com/lobehub/lobe-chat/v1.143.3/LICENSE',
+    'navidrome-LICENSE': 'https://raw.githubusercontent.com/navidrome/navidrome/v0.60.3/LICENSE',
+    'gitea-LICENSE': 'https://raw.githubusercontent.com/go-gitea/gitea/v28.4.0/LICENSE',
+    'filebrowser-LICENSE': 'https://raw.githubusercontent.com/filebrowser/filebrowser/v2.63.23/LICENSE',
 }
 
 def main():
