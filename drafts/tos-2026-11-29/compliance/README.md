@@ -21,6 +21,7 @@
 | Memos 26.11.3 | MIT；usememos/memos | 已提交审核：`linnea-memos` + `memos-arm`（10001:10001） | 数据目录需 10001 可写；注册后应关闭公开注册 |
 | Actual Budget 26.11.0 | MIT；actualbudget/actual | 已提交审核：`actual-budget` + `actual-budget-arm`（1000:1000） | 数据目录需 1000 可写；服务器密码丢失不可恢复 |
 | changedetection.io 0.70.4 | Apache-2.0；dgtlmoon/changedetection.io | 已提交审核：`changedetection` + `changedetection-arm`（1000:1000） | 非 root 下 playwright 可能受限；仅监控获授权站点 |
+| Linkding 1.47.0 | MIT；sissbruecker/linkding | 已提交审核：`linnea-linkding` + `linkding-arm`（1000:1000） | 数据目录需 1000 可写；归档功能占空间 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。
 

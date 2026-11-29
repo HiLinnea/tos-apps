@@ -34,7 +34,17 @@
 | changedetection | x86_64 | 0.70.4 | `3b37ca72-4d8c-4241-9a88-de293ab6844a` | `fa0a76e6-3aa0-46c3-aefc-4f256d05780a` | `changedetection.tar.gz` |
 | changedetection-arm | aarch64 | 0.70.4 | `e3e7fb44-553e-40f6-98ba-6e60d47e84dd` | `70acdd6e-083f-45a8-9990-fae2fca1dda5` | `changedetection-arm.tar.gz` |
 
-合计 **25 个版本在审**：x86_64 11 个、aarch64 14 个。
+| linnea-linkding | x86_64 | 1.47.0 | `828da7f7-9600-4574-a049-7e7619befc21` | `23fb81da-1812-4a92-9007-9dc5ff327c2f` | `linnea-linkding.tar.gz` |
+| linkding-arm | aarch64 | 1.47.0 | `a29e4cce-e8af-49b7-a411-7815a146d499` | `3df59642-219b-4844-9995-fc6c8971e693` | `linkding-arm.tar.gz` |
+
+合计 **27 个版本在审**：x86_64 12 个、aarch64 15 个。
+
+### Linkding 的改造点
+
+- `sissbruecker/linkding:1.47.0@sha256:e35cb50e…45522`，`User` 未设置（root），端口 9090，数据 `/etc/linkding/data`。
+- 改为 `user: "1000:1000"`，数据目录需该 UID 可写；健康检查用镜像自带 `python` 打 `/health`（未见 wget）。
+- 许可 MIT（仓库里是 `LICENSE.txt`，不是 `LICENSE`）。
+- 网页归档会整页抓取、占用增长快，文案已提示可关闭。
 
 ### Actual Budget / changedetection.io 的改造点
 
