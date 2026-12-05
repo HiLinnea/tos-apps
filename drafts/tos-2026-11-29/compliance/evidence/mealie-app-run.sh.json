@@ -1,0 +1,10 @@
+{
+  "image": "mealie-recipes/mealie",
+  "index_digest": "sha256:86eb67572f68e1a8d306e805d7a2677c751247bd84093f4304587d0b61094d26",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:99f10b796592664187c16b2788b8480c957da58a02a847cc652f44c588c6debb",
+  "path": "app/run.sh",
+  "sha256": "4038c2746c116840ce43355ca791744ae18122719572b0f29ba22f4bf5a2fdd4",
+  "size": 1252,
+  "runtime_tested": false
+}

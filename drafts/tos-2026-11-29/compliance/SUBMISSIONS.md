@@ -43,9 +43,11 @@
 | syncthing-arm | aarch64 | 2.1.7 | `cb4976a1-5f30-483b-855e-98c0c07ca714` | `0a7147a6-97b3-4d40-9813-8578ff4b0566` | `syncthing-arm.tar.gz` |
 | komga | x86_64 | 1.30.2 | `0d523574-1063-4449-99af-ea042368fb18` | `44c5c1be-8ef5-43a0-9aaa-a861d359cdea` | `komga.tar.gz` |
 | komga-arm | aarch64 | 1.30.2 | `a2f43155-fa93-4fca-9201-3607c566fd8b` | `e20132c9-7424-4c3c-8a95-55f492d4148c` | `komga-arm.tar.gz` |
+| linnea-mealie | x86_64 | 3.32.0 | `87144257-8c13-4d4f-b9f9-328f9d4a65ee` | `19c91da0-9721-4829-8866-ab412327f498` | `linnea-mealie.tar.gz` |
+| mealie-arm | aarch64 | 3.32.0 | `9ba2bf0e-ceda-4b96-ae6b-68c88de5fceb` | `e507bd20-6b57-478a-bafb-37b8e60fa8aa` | `mealie-arm.tar.gz` |
 
 
-合计 **36 个在审版本**（平台侧 status=0 共 36：x86_64 18 / aarch64 18；另 11 个已撤回记录）。覆盖 18 个应用：Homebox、FileCodeBox、LobeChat、Navidrome、Gitea、File Browser、Uptime Kuma、Vaultwarden、Memos、Actual Budget、changedetection.io、Linkding、TriliumNext、Syncthing、Komga、AstrBot、青龙面板、Koishi。
+合计 **38 个在审版本**（x86_64 19 / aarch64 19），覆盖 19 个应用：Homebox、FileCodeBox、LobeChat、Navidrome、Gitea、File Browser、Uptime Kuma、Vaultwarden、Memos、Actual Budget、changedetection.io、Linkding、TriliumNext、Syncthing、Komga、Mealie、AstrBot、青龙面板、Koishi。
 
 ### TriliumNext 的改造点
 
