@@ -1,0 +1,60 @@
+{
+  "id": "syncthing-arm",
+  "name": "Syncthing (ARM)",
+  "publisher": "Linnea",
+  "version": "2.1.7",
+  "beta": true,
+  "image": "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
+  "container_user": "1000:1000",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 18384,
+  "web_container_port": 8384,
+  "ports": [
+    "18384:8384",
+    "22000:22000",
+    "22000:22000/udp"
+  ],
+  "volumes": [
+    "./data:/var/syncthing"
+  ],
+  "env": [
+    "HOME=/var/syncthing"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:8384/rest/noauth/health"
+  ],
+  "start_period": "90s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://docs.syncthing.net/users/docker.html",
+  "source_url": "https://github.com/syncthing/syncthing",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MPL-2.0",
+  "license_files": [
+    "compliance/evidence/syncthing-LICENSE"
+  ],
+  "attribution": "Syncthing is by the Syncthing contributors, licensed MPL-2.0. This package references the official image by digest and adds deployment configuration only.",
+  "accent": "#0891B2",
+  "glyph": "S",
+  "descript": {
+    "zh-cn": "点对点文件同步工具，设备间直接同步目录，不经过第三方服务器。",
+    "en-us": "Peer-to-peer file synchronisation between your own devices, without a central server."
+  },
+  "release_note": {
+    "zh-cn": "基于 Syncthing 2.1.7 官方镜像；镜像入口在非 root 启动时不再做 chown；已映射 Web 与同步端口。（aarch64 构建）",
+    "en-us": "Official Syncthing 2.1.7 image; its entrypoint skips chown when started non-root. Web and sync ports are mapped. (aarch64 build)"
+  },
+  "important": {
+    "zh-cn": "许可证 MPL-2.0，全文随 compose 注释附带。共享目录放在应用数据目录的 data 文件夹（/Volume1/DockerAppData/syncthing/data），必须允许 UID:GID 1000:1000 写入。Web 管理界面在 18384 端口，首次打开请立即设置用户名密码——默认没有密码，同网段任何人都能改配置。同步端口 22000 的 TCP 与 UDP 都已映射，另一台设备据此连接；若在两台 NAT 后的设备间同步，可能走中继。不要把它当作云盘对外暴露。",
+    "en-us": "MPL-2.0; the full text ships as compose comments. Shared folders live in the data folder under the application data directory (/Volume1/DockerAppData/syncthing/data), which must be writable by UID:GID 1000:1000. The web UI is on port 18384; set a username and password on first visit, because there is no password by default and anyone on the LAN could change the configuration. Sync port 22000 is mapped for both TCP and UDP; devices connect to it, and transfers between two NATed peers may go through a relay. Do not treat this as a publicly exposed cloud drive."
+  }
+}

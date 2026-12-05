@@ -1,0 +1,36 @@
+{
+  "_comment": "build_app.py 的输入模板；字段说明见各键。生成前把 _comment 删掉无所谓，构建器只读已知键。",
+  "id": "example",
+  "name": "Example App",
+  "publisher": "Linnea",
+  "version": "1.0.0",
+  "image": "owner/image:1.0.0",
+  "web_port": 18080,
+  "web_container_port": 8080,
+  "ports": ["18080:8080"],
+  "volumes": ["./data:/data"],
+  "env": ["TZ=${TZ:-Asia/Shanghai}"],
+  "category": ["Utilities"],
+  "help": "https://example.com/docs",
+  "descript": {
+    "zh-cn": "一句话说明这个应用做什么。",
+    "zh-hk": "一句話說明這個應用做甚麼。",
+    "en-us": "One sentence describing what this app does."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布。",
+    "en-us": "1. Initial release."
+  },
+  "important": {
+    "zh-cn": "需要先安装 DockerEngine。",
+    "en-us": "Requires DockerEngine."
+  },
+  "accent": "#2563EB",
+  "glyph": "E",
+  "font_size": 200,
+  "start_period": "120s",
+  "container_user": "1000:1000",
+  "platform": "x86_64",
+  "beta": false,
+  "low_version": "TOS7.0"
+}

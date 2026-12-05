@@ -1,0 +1,59 @@
+{
+  "id": "komga-arm",
+  "name": "Komga (ARM)",
+  "publisher": "Linnea",
+  "version": "1.30.2",
+  "beta": true,
+  "image": "gotson/komga:1.30.2@sha256:e4198a0d529d2be70bee5012484538154897c2d3071043b133bdaeacb806444e",
+  "container_user": "1000:1000",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 16560,
+  "web_container_port": 25600,
+  "ports": [
+    "16560:25600"
+  ],
+  "volumes": [
+    "./config:/config",
+    "./books:/data"
+  ],
+  "env": [
+    "KOMGA_CONFIGDIR=/config"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:25600/"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Audio_Video_Entertainment"
+  ],
+  "help": "https://komga.org/docs/installation/docker",
+  "source_url": "https://github.com/gotson/komga",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/komga-LICENSE"
+  ],
+  "attribution": "Komga is by the Komga contributors, licensed MIT. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#7C3AED",
+  "glyph": "K",
+  "descript": {
+    "zh-cn": "?????????????????????? OPDS ???",
+    "en-us": "Comic and ebook server with a web reader, collections and OPDS support."
+  },
+  "release_note": {
+    "zh-cn": "?? Komga 1.30.2 ????? aarch64 ???? 1000:1000 ???",
+    "en-us": "aarch64 build of the pinned Komga 1.30.2 image, running as 1000:1000."
+  },
+  "important": {
+    "zh-cn": "??? MIT???? compose ???????/??????????? books ????/Volume1/DockerAppData/komga/books???????????? /data?config ?????????????????????? UID:GID 1000:1000 ??????????????? 16560 ??????????????????????? CPU????? HTTPS????????????",
+    "en-us": "MIT licence; the full text ships as compose comments. Put comics and books in the books folder under the application data directory (/Volume1/DockerAppData/komga/books) and point a library at /data in the web UI. The config folder holds the database, thumbnails and index; both must be writable by UID:GID 1000:1000 or startup fails. Create the admin account on port 16560. Scanning a large library and generating thumbnails takes CPU. No HTTPS by default; use a reverse proxy before exposing it."
+  }
+}

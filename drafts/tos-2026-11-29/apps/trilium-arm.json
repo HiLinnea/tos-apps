@@ -1,0 +1,56 @@
+{
+  "id": "trilium-arm",
+  "name": "TriliumNext Notes (ARM)",
+  "publisher": "Linnea",
+  "version": "0.107.0",
+  "beta": true,
+  "image": "triliumnext/trilium:v0.107.0@sha256:739ba0f0488f506549f7c21dc9e792decd99382cc759f01d5ec1abba32e87da8",
+  "container_user": "1000:1000",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 16980,
+  "web_container_port": 8080,
+  "ports": [
+    "16980:8080"
+  ],
+  "volumes": [
+    "./data:/home/node/trilium-data"
+  ],
+  "env": [
+    "TRILIUM_DATA_DIR=/home/node/trilium-data"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://triliumnext.github.io/Docs/",
+  "source_url": "https://github.com/TriliumNext/Trilium",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "AGPL-3.0",
+  "license_files": [
+    "compliance/evidence/trilium-LICENSE"
+  ],
+  "attribution": "TriliumNext Notes is a community fork of Trilium Notes, licensed AGPL-3.0. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#0F766E",
+  "glyph": "T",
+  "descript": {
+    "zh-cn": "层级式个人知识库，支持富文本笔记、关系图、脚本与网页剪藏。",
+    "en-us": "Hierarchical personal knowledge base with rich notes, link maps, scripting and web clipping."
+  },
+  "release_note": {
+    "zh-cn": "基于 TriliumNext 0.107.0 固定镜像的 aarch64 构建，以 1000:1000 运行。",
+    "en-us": "aarch64 build of the pinned TriliumNext 0.107.0 image, running as 1000:1000."
+  },
+  "important": {
+    "zh-cn": "许可证 AGPL-3.0，全文随 compose 注释附带。镜像默认以 root 启动并可能对数据目录做 chown，本包直接以 1000:1000 运行、跳过该步骤，因此 data 目录必须允许 UID:GID 1000:1000 写入，否则会启动失败——这是本包最需要实机确认的一点。首次打开 16980 端口完成初始化并设置密码。数据只有 data 一个目录，升级前请整目录备份。默认没有 HTTPS，公网使用请加反向代理。",
+    "en-us": "AGPL-3.0; the full text ships as compose comments. The image normally starts as root and may chown its data directory; this package runs as 1000:1000 and skips that step, so the data folder must be writable by UID:GID 1000:1000 or startup fails — that is the main thing to confirm on hardware. Finish setup and set a password on port 16980. Everything lives in the single data folder, so back it up before upgrades. No HTTPS by default; use a reverse proxy before exposing it."
+  }
+}

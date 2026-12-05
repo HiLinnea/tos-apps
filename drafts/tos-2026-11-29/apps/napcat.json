@@ -1,0 +1,30 @@
+{
+  "id": "napcat",
+  "name": "NapCat",
+  "publisher": "Linnea",
+  "version": "4.18.42",
+  "image": "mlikiowa/napcat-docker:v4.18.42",
+  "web_port": 16099,
+  "web_container_port": 6099,
+  "ports": ["16099:6099", "13000:3000", "13001:3001"],
+  "volumes": ["./config:/app/napcat/config", "./qq:/app/.config/QQ"],
+  "env": ["TZ=${TZ:-Asia/Shanghai}", "NAPCAT_UID=1000", "NAPCAT_GID=1000", "WSR_ENABLE=true", "ACCOUNT="],
+  "category": ["Development_Tools", "Utilities"],
+  "help": "https://github.com/XingYunStar/NapCatQQ",
+  "descript": {
+    "zh-cn": "基于 NTQQ 的 OneBot 11 协议端实现。在 NAS 上运行 QQ 机器人，提供 HTTP 与 WebSocket 接口，供 NoneBot、Koishi 等框架接入。",
+    "zh-hk": "基於 NTQQ 的 OneBot 11 協議端實作。在 NAS 上運行 QQ 機械人，提供 HTTP 與 WebSocket 介面。",
+    "en-us": "OneBot 11 protocol implementation built on NTQQ. Runs a QQ bot on your NAS and exposes HTTP and WebSocket APIs for frameworks such as NoneBot and Koishi."
+  },
+  "release_note": {
+    "zh-cn": "1. 首次发布，基于 NapCat v4.18.42。",
+    "en-us": "1. Initial release, based on NapCat v4.18.42."
+  },
+  "important": {
+    "zh-cn": "需先在应用中心安装并启用 DockerEngine。首次启动后请在容器日志中获取 WebUI 登录令牌，并访问 16099 端口完成 QQ 扫码登录。",
+    "en-us": "Requires DockerEngine. Read the WebUI token from the container log after first start and open port 16099 to scan the QQ QR code."
+  },
+  "accent": "#39C5BB",
+  "glyph": "N",
+  "start_period": "120s"
+}

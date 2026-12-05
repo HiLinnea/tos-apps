@@ -1,0 +1,54 @@
+{
+  "id": "linkding-arm",
+  "name": "Linkding (ARM)",
+  "publisher": "Linnea",
+  "version": "1.47.0",
+  "beta": true,
+  "image": "sissbruecker/linkding:1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
+  "container_user": "1000:1000",
+  "platforms": [
+    "aarch64"
+  ],
+  "platform": "aarch64",
+  "web_port": 16909,
+  "web_container_port": 9090,
+  "ports": [
+    "16909:9090"
+  ],
+  "volumes": [
+    "./data:/etc/linkding/data"
+  ],
+  "env": [],
+  "healthcheck_test": [
+    "CMD",
+    "python",
+    "-c",
+    "import sys,urllib.request;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:9090/health',timeout=5).status==200 else 1)"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Utilities"
+  ],
+  "help": "https://linkding.link/installation/",
+  "source_url": "https://github.com/sissbruecker/linkding",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "MIT",
+  "license_files": [
+    "compliance/evidence/linkding-LICENSE"
+  ],
+  "attribution": "Linkding is by Sascha Ißbrücker and contributors, licensed MIT. This package references the upstream image by digest and adds deployment configuration only.",
+  "accent": "#0891B2",
+  "glyph": "L",
+  "descript": {
+    "zh-cn": "自托管书签管理器，支持标签、全文搜索、自动抓取标题与可选的网页归档。",
+    "en-us": "Self-hosted bookmark manager with tags, full-text search, automatic metadata and optional page archiving."
+  },
+  "release_note": {
+    "zh-cn": "基于 Linkding 1.47.0 固定镜像的 aarch64 构建，以 1000:1000 运行。",
+    "en-us": "aarch64 build of the pinned Linkding 1.47.0 image, running as 1000:1000."
+  },
+  "important": {
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像默认以 root 运行并把数据放在 /etc/linkding/data，本包以 1000:1000 运行，data 目录必须允许该 UID/GID 写入。首次打开 16909 端口创建超级用户（容器启动时会打印默认账号，建议登录后立即修改）。网页归档功能会下载整页资源，占用空间增长较快，可在设置里关闭。默认没有 HTTPS，公网使用请自行加反向代理。",
+    "en-us": "MIT licence; the full text ships as compose comments. The image defaults to root with data in /etc/linkding/data; this package runs as 1000:1000, so the data folder must be writable by that UID/GID. Create the superuser on port 16909 (a default account is printed in the container log — change it immediately). Page archiving downloads full pages and grows quickly; disable it if you do not need it. No HTTPS by default; use a reverse proxy before exposing it."
+  }
+}

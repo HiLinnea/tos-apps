@@ -1,0 +1,58 @@
+{
+  "id": "linnea-n8n",
+  "name": "n8n",
+  "publisher": "Linnea",
+  "version": "1.111.0",
+  "beta": true,
+  "image": "ghcr.io/n8n-io/n8n:1.111.0@sha256:8c99deed73dbb7f7b32c49f328015fe8322129a9dcf0459a10c4398af255083f",
+  "container_user": "1000:1000",
+  "platforms": [
+    "x86_64"
+  ],
+  "platform": "x86_64",
+  "web_port": 15678,
+  "web_container_port": 5678,
+  "ports": [
+    "15678:5678"
+  ],
+  "volumes": [
+    "./data:/home/node/.n8n"
+  ],
+  "env": [
+    "GENERIC_TIMEZONE=Asia/Shanghai",
+    "N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true"
+  ],
+  "healthcheck_test": [
+    "CMD",
+    "node",
+    "-e",
+    "fetch('http://127.0.0.1:5678/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  ],
+  "start_period": "120s",
+  "category": [
+    "Development_Tools",
+    "Utilities"
+  ],
+  "help": "https://docs.n8n.io/hosting/installation/docker/",
+  "source_url": "https://github.com/n8n-io/n8n",
+  "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+  "license": "Sustainable Use License 1.0",
+  "license_files": [
+    "compliance/evidence/n8n-LICENSE.md"
+  ],
+  "attribution": "n8n is by n8n GmbH and contributors, distributed under the Sustainable Use License 1.0 (plus separately licensed enterprise files). This package references the official image from ghcr.io by digest and adds deployment configuration only.",
+  "accent": "#EA4B71",
+  "glyph": "n",
+  "descript": {
+    "zh-cn": "可视化工作流自动化工具，用节点连接 API、数据库与应用，定时或事件触发。",
+    "en-us": "Visual workflow automation: connect APIs, databases and apps with nodes, triggered on a schedule or by events."
+  },
+  "release_note": {
+    "zh-cn": "基于 n8n 1.111.0 官方镜像（ghcr.io，按 digest 固定）；镜像本身即以 node（1000）用户运行；数据在 data 目录。",
+    "en-us": "Official n8n 1.111.0 image from ghcr.io, pinned by digest; the image already runs as node (1000), with state under data/."
+  },
+  "important": {
+    "zh-cn": "许可证为 Sustainable Use License 1.0（非 OSI 开源许可）：允许自用、内部业务与非商业分发，禁止收费分发；企业级 .ee 文件另有商业许可。完整文本随 compose 注释附带。镜像本身以 node 用户（1000）运行，本包显式声明 1000:1000，data 目录必须允许该用户写入。首次打开 15678 端口创建管理员账号；该账号即工作流的最高权限，请立即设置强密码。工作流可以调用任意 HTTP API 并执行代码节点，等同于在你的 NAS 上运行脚本，只应导入可信工作流。默认使用 SQLite，数据与加密密钥都在 data 目录，备份时必须整目录备份，否则已保存的凭据无法解密。默认没有 HTTPS，公网使用请加反向代理。",
+    "en-us": "Licensed under the Sustainable Use License 1.0 (not an OSI open-source licence): internal, personal and free non-commercial distribution are allowed, paid distribution is not, and .ee enterprise files need a separate commercial licence. The full text ships as compose comments. The image already runs as the node user (1000); this package states 1000:1000 explicitly, so the data folder must be writable by that user. Create the admin account on port 15678; it has full control over every workflow, so set a strong password immediately. Workflows can call arbitrary HTTP APIs and run code nodes, which is equivalent to running scripts on your NAS — only import workflows you trust. State and the encryption key live in data/ (SQLite); back the whole folder up or saved credentials cannot be decrypted. No HTTPS by default; use a reverse proxy before exposing it."
+  }
+}
