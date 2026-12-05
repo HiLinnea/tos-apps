@@ -122,7 +122,25 @@
 - `homebox` 已被其他开发者占用（HTTP 409 / code 300604），按回退方案注册为 **`linnea-homebox`**。应用 ID 创建后不能修改，所以包内 `config.ini` 的 `id`、容器名、图标路径都用这个新 ID。
 - 平台一个应用只能有一个 `platform`，因此 ARM 版是**独立应用**：`homebox-arm`、`filecodebox-arm`、`lobechat-arm`，包内 `config.ini` 的 `id` 与 `platform=aarch64` 对应一致。
 
-## 待决定：4 个版本的 UID 修正（2026-12-05）
+## 2026-12-05 处理结果：4 个版本已按 1000:1000 重提，NapCat 已撤回
+
+已执行（用户确认）：
+
+| 应用 | 旧版本（已撤回 status=4） | 新版本（status=0 在审） | 新包资源 |
+| --- | --- | --- | --- |
+| linnea-homebox | `34c41e89-ee43-407a-80ba-9f3f9f270742` | `f755f02d-90f9-4c50-89c6-016929821659` | `linnea-homebox-v2.tar.gz` |
+| homebox-arm | `3a0084b0-f60f-4f4d-90b2-2238e59cd144` | `d95502a4-e8a0-4cdf-8251-4dd325502549` | `homebox-arm-v2.tar.gz` |
+| linnea-memos | `7315b20f-4fdc-4440-b9bc-54dd243c772a` | `7fe6d661-7ade-413f-a9b0-d3ea79b7099b` | `linnea-memos-v2.tar.gz` |
+| memos-arm | `3c64626a-5c41-4165-8274-1a61e7c00c93` | `80274bcc-8bde-4f47-910f-084d50004af5` | `memos-arm-v2.tar.gz` |
+
+- 四个新版本均跑完自动校验（`all_status=2 passed`）后确认，哈希与旧版本不同，说明确实换了包。
+- 从 Release 重新下载 `linnea-homebox-v2.tar.gz` 复核：`user: "1000:1000"`、`id=linnea-homebox`、`platform=x86_64`，且不再出现 `65532`。
+- **napcat x86_64 v4.18.42（`8a13385f-6c5f-460d-b47f-a7b16087dad8`）已撤回**（status=4），理由：上游镜像 `mlikiowa/napcat-docker:v4.18.42` 返回 404，该版本无法安装。
+- 撤回不计入"连续拒绝"计数，是状态处置而非被拒。
+
+撤回后账号总计 **32 个在审**（x86_64 16 / aarch64 16），另有 11 个已撤回记录。
+
+## 附：UID 修正的依据（原待决定项）
 
 按第 10 章"第三方 Docker 应用通常分配 1000:1000"的指引，以下 4 个在审版本建议改为 `1000:1000` 后重提：
 

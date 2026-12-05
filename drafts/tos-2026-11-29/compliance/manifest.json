@@ -348,9 +348,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "homebox-arm.tar.gz",
-          "sha256": "e67ef84daa202c0c92daa1f5e8c2d0f4e7761865a1f41489d5636524f894bbe9",
-          "bytes": 16434
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "AGPL-3.0",
@@ -528,9 +528,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "linnea-homebox.tar.gz",
-          "sha256": "0fc181e32e6e6c84e83ddef3bea111f1ff6461037fa49feb30d9a915782259df",
-          "bytes": 16395
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "AGPL-3.0",
@@ -590,9 +590,9 @@
       ],
       "archives": {
         "x86_64": {
-          "file": "linnea-memos.tar.gz",
-          "sha256": "e8dae8a38063b01c8e0ec5ef27f4607aa34ed286a7cc690abe0ba09f1bfde856",
-          "bytes": 3229
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "MIT",
@@ -807,9 +807,9 @@
       ],
       "archives": {
         "aarch64": {
-          "file": "memos-arm.tar.gz",
-          "sha256": "1e4ceb1ffe09b9c55c2244caf134483b5d5d1d7e689563a37d641cb63354052a",
-          "bytes": 3245
+          "file": null,
+          "sha256": null,
+          "bytes": null
         }
       },
       "license_spdx": "MIT",
