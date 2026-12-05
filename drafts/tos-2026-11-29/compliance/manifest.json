@@ -118,6 +118,37 @@
       }
     },
     {
+      "id": "audiobookshelf-arm",
+      "version": "2.38.0",
+      "image": "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
+      "container_user": "1000:1000",
+      "web_port": 18378,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "GPL-3.0",
+      "upstream_source": "https://github.com/advplyr/audiobookshelf",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/audiobookshelf-LICENSE",
+          "present": true,
+          "sha256": "67bc57299ed0387354c5d421e1dd052c568457f6e834ba3be6b979827a0161b7"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "changedetection-arm",
       "version": "0.70.4",
       "image": "dgtlmoon/changedetection.io:0.70.4@sha256:b6aae2572a0bf1a671b1b202365ddcfe16a31fa8a60be89df606705731b55f8b",
@@ -549,6 +580,37 @@
       "image_architectures_available": null
     },
     {
+      "id": "linnea-audiobookshelf",
+      "version": "2.38.0",
+      "image": "ghcr.io/advplyr/audiobookshelf:2.38.0@sha256:60064c23f32fd9099fd39e82c5132c51701d1221135bbca04cd099b589e1edc3",
+      "container_user": "1000:1000",
+      "web_port": 18378,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "GPL-3.0",
+      "upstream_source": "https://github.com/advplyr/audiobookshelf",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/audiobookshelf-LICENSE",
+          "present": true,
+          "sha256": "67bc57299ed0387354c5d421e1dd052c568457f6e834ba3be6b979827a0161b7"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "linnea-gitea",
       "version": "28.4.0",
       "image": "gitea/gitea:28.4.0-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
@@ -696,6 +758,37 @@
           "file": "compliance/evidence/memos-LICENSE",
           "present": true,
           "sha256": "dadc85262cec40d1344736b57da50814194ff721ab98012c09cd9d35c4b8582a"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "linnea-n8n",
+      "version": "1.111.0",
+      "image": "ghcr.io/n8n-io/n8n:1.111.0@sha256:8c99deed73dbb7f7b32c49f328015fe8322129a9dcf0459a10c4398af255083f",
+      "container_user": "1000:1000",
+      "web_port": 15678,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Sustainable Use License 1.0",
+      "upstream_source": "https://github.com/n8n-io/n8n",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/n8n-LICENSE.md",
+          "present": true,
+          "sha256": "d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965"
         }
       ],
       "beta": true,
@@ -975,6 +1068,37 @@
           "file": "compliance/evidence/memos-LICENSE",
           "present": true,
           "sha256": "dadc85262cec40d1344736b57da50814194ff721ab98012c09cd9d35c4b8582a"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "n8n-arm",
+      "version": "1.111.0",
+      "image": "ghcr.io/n8n-io/n8n:1.111.0@sha256:8c99deed73dbb7f7b32c49f328015fe8322129a9dcf0459a10c4398af255083f",
+      "container_user": "1000:1000",
+      "web_port": 15678,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Sustainable Use License 1.0",
+      "upstream_source": "https://github.com/n8n-io/n8n",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/n8n-LICENSE.md",
+          "present": true,
+          "sha256": "d2f621f59aa4c10eab79b6333e59d9d3d5b53307dcfd16dbd75e40e679e84965"
         }
       ],
       "beta": true,
