@@ -22,6 +22,8 @@
 | Actual Budget 26.11.0 | MIT；actualbudget/actual | 已提交审核：`actual-budget` + `actual-budget-arm`（1000:1000） | 数据目录需 1000 可写；服务器密码丢失不可恢复 |
 | changedetection.io 0.70.4 | Apache-2.0；dgtlmoon/changedetection.io | 已提交审核：`changedetection` + `changedetection-arm`（1000:1000） | 非 root 下 playwright 可能受限；仅监控获授权站点 |
 | Linkding 1.47.0 | MIT；sissbruecker/linkding | 已提交审核：`linnea-linkding` + `linkding-arm`（1000:1000） | 数据目录需 1000 可写；归档功能占空间 |
+| Syncthing 2.1.7 | MPL-2.0；syncthing/syncthing | 已提交审核：`linnea-syncthing` + `syncthing-arm`（1000:1000） | 入口在非 root 时直接 exec、不 chown；同步端口 22000 需映射 |
+| Komga 1.30.2 | MIT；gotson/komga | 已提交审核：`komga` + `komga-arm`（镜像内含 ubuntu uid 1000） | config 与 books 需 1000 可写；扫描大库耗 CPU |
 | TriliumNext 0.107.0 | AGPL-3.0；TriliumNext/Trilium | 已提交审核：`linnea-trilium` + `trilium-arm`（1000:1000） | 入口原本 root 做 chown，本包跳过；数据目录权限必须实测 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。

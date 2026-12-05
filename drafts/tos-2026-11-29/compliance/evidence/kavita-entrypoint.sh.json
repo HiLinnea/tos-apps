@@ -1,0 +1,10 @@
+{
+  "image": "kizaing/kavita",
+  "index_digest": "sha256:e07017b34ef152bb033d6f804c6ff4bbc92aa348bf32b8ed9808e405d6ffdf64",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:3f1863f730391826991b5e61ee7030b62a2a42800b404cde5180c2d7a0c9179b",
+  "path": "entrypoint.sh",
+  "sha256": "58705307b6b768e3062a6624924504074836c65a1e38a1a01c6eadac486df509",
+  "size": 1827,
+  "runtime_tested": false
+}

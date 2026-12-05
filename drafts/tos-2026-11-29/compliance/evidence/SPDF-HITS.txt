@@ -1,0 +1,60 @@
+   70   mkdir -p /usr/local/bin
+   78   mkdir -p /usr/local/bin
+   86   command_exists java && java -version 2>&1 | head -n 1 | log
+  139 CURRENT_USER="$(id -un)"
+  140 CURRENT_UID="$(id -u)"
+  141 SWITCH_USER_WARNING_EMITTED=false
+  144   if [ "$SWITCH_USER_WARNING_EMITTED" = false ]; then
+  145     log "WARNING: Unable to switch to user ${RUNTIME_USER:-stirlingpdfuser}; running command as ${CURRENT_USER}."
+  146     SWITCH_USER_WARNING_EMITTED=true
+  151   if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then
+  154     # Set HOME/USER/LOGNAME to match gosu behavior (setpriv does not touch env vars)
+  155     env HOME="$(getent passwd "$RUNTIME_USER" | cut -d: -f6)" \
+  156         USER="$RUNTIME_USER" \
+  157         LOGNAME="$RUNTIME_USER" \
+  158       setpriv --reuid="$RUNTIME_USER" --regid="$(id -gn "$RUNTIME_USER")" --init-groups -- "$@"
+  265 #   3. RUNTIME, java -XX:AOTCache=... starts with pre-linked classes + compiled methods
+  278   mkdir -p "$aot_dir" 2>/dev/null || true
+  317       java "-Xmx${record_xmx}" ${COMPACT_HEADERS_FLAG:-} ${COMPRESSED_OOPS_FLAG} \
+  327     java "-Xmx${record_xmx}" ${COMPACT_HEADERS_FLAG:-} ${COMPRESSED_OOPS_FLAG} \
+  363       java "-Xmx${create_xmx}" ${COMPACT_HEADERS_FLAG:-} ${COMPRESSED_OOPS_FLAG} \
+  371     java "-Xmx${create_xmx}" ${COMPACT_HEADERS_FLAG:-} ${COMPRESSED_OOPS_FLAG} \
+  394     chmod 644 "$aot_path" 2>/dev/null || true
+  416   fp+="jdk:$(JAVA_TOOL_OPTIONS= JDK_JAVA_OPTIONS= _JAVA_OPTIONS= java -version 2>&1 | head -1);"
+  467   chmod 644 "$fp_file" 2>/dev/null || true
+  547 if java -XX:+UseCompactObjectHeaders -version >/dev/null 2>&1; then
+  566   if ! java -XX:AOTMode=off -version >/dev/null 2>&1; then
+  625 RUNTIME_USER="stirlingpdfuser"
+  626 if id -u "$RUNTIME_USER" >/dev/null 2>&1; then
+  627   RUID="$(id -u "$RUNTIME_USER")"
+  628   RGRP="$(id -gn "$RUNTIME_USER")"
+  630   RUID="$(id -u)"
+  632   RUNTIME_USER="$(id -un)"
+  634 CURRENT_USER="$(id -un)"
+  635 CURRENT_UID="$(id -u)"
+  638 mkdir -p "${XDG_RUNTIME_DIR}" || true
+  639 if [ "$(id -u)" -eq 0 ]; then
+  640   chown "${RUNTIME_USER}:${RGRP}" "${XDG_RUNTIME_DIR}" 2>/dev/null || true
+  642 chmod 700 "${XDG_RUNTIME_DIR}" 2>/dev/null || true
+  652 if [ "$(id -u)" -eq 0 ]; then
+  653   if id -u stirlingpdfuser >/dev/null 2>&1; then
+  654     if [ -n "${PUID:-}" ] && [ "$PUID" != "$(id -u stirlingpdfuser)" ]; then
+  656       chown stirlingpdfuser:stirlingpdfgroup "${XDG_RUNTIME_DIR}" 2>/dev/null || true
+  668 mkdir -p /tmp/stirling-pdf /tmp/stirling-pdf/heap_dumps /logs /configs /configs/heap_dumps /configs/cache /customFiles /pipeline /storage || true
+  673   mkdir -p "${STIRLING_ENGINE_HOME:-/opt/stirling-engine}/data" || true
+  679     chown -R "stirlingpdfuser:stirlingpdfgroup" "$p" 2>/dev/null || CHOWN_OK=false
+  680     find "$p" -type d -exec chmod 755 {} + 2>/dev/null || true
+  684 # Verify write access to critical directories; repair if chown failed on bind mounts
+  690       log "WARNING: ${RUNTIME_USER} cannot write to $dir - attempting to fix permissions"
+  692       chmod -R o+rwX "$dir" 2>/dev/null \
+  693         || chmod -R a+rwX "$dir" 2>/dev/null \
+  694         || log "ERROR: Could not grant ${RUNTIME_USER} write access to $dir. Check your volume mount permissions (e.g. set PUID/PGID or fix host direc
+  709   mkdir -p "$private_dir" 2>/dev/null || true
+  711     chown "stirlingpdfuser:stirlingpdfgroup" "$private_dir" 2>/dev/null || true
+  712     chmod 700 "$private_dir" 2>/dev/null || true
+  777   if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then
+  781         HOME="$(getent passwd "$RUNTIME_USER" | cut -d: -f6)" \
+  782         USER="$RUNTIME_USER" \
+  783         LOGNAME="$RUNTIME_USER" \
+  784       setpriv --reuid="$RUNTIME_USER" --regid="$(id -gn "$RUNTIME_USER")" --init-groups -- "${ENGINE_CMD[@]}" &
+  792 if [ "$CURRENT_USER" = "$RUNTIME_USER" ]; then

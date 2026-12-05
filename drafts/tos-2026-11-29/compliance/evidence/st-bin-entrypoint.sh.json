@@ -1,0 +1,10 @@
+{
+  "image": "syncthing/syncthing",
+  "index_digest": "sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:8ba4f31fff47e52d0ba4a2231cff685df2ceb41e47466589416cb81d59788a19",
+  "path": "bin/entrypoint.sh",
+  "sha256": "9aecc52040843f0f6a5497d387c38742081cf0cdbef0c1da4940039a6571260f",
+  "size": 737,
+  "runtime_tested": false
+}

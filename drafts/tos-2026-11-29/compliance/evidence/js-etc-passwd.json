@@ -1,0 +1,10 @@
+{
+  "image": "fallenbagel/jellyseerr",
+  "index_digest": "sha256:91edd5620e51ed512ecdfd8b2e157c473faf385edf88c3764dc9ec32d310c0df",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:f7f2d304681aaa935c9cfd180850cf616ae843efce7682873d6521ded7268937",
+  "path": "etc/passwd",
+  "sha256": "17dd1d5ea465c04d1318b3e0c8d8bc22ea02527dd7d3a2be7887dd4a804ab519",
+  "size": 739,
+  "runtime_tested": false
+}

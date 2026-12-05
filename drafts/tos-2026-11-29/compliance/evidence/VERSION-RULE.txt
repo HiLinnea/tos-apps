@@ -1,0 +1,2 @@
+  31 | All required fields present (id/icon/publisher/exec/version/help/category/platform/application_type/user; `low_version` optional) | Check the platform-validated config.ini fields item by item. `help` **is** required; `
+  95 | Version format, incrementation, and consistency required | The format and the numeric increment must comply with 4.2.1. Keep `config.ini` and `DEBIAN/control` in sync (see 4.2.2) | 4.2 Version Number Specification | **

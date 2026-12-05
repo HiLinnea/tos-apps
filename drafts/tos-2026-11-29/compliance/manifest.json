@@ -456,6 +456,68 @@
       }
     },
     {
+      "id": "komga-arm",
+      "version": "1.30.2",
+      "image": "gotson/komga:1.30.2@sha256:e4198a0d529d2be70bee5012484538154897c2d3071043b133bdaeacb806444e",
+      "container_user": "1000:1000",
+      "web_port": 16560,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/gotson/komga",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/komga-LICENSE",
+          "present": true,
+          "sha256": "0c34b357f56a8d8947e5bf153d8a02ca378611f089d8a3c371667f28c223653f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "komga",
+      "version": "1.30.2",
+      "image": "gotson/komga:1.30.2@sha256:e4198a0d529d2be70bee5012484538154897c2d3071043b133bdaeacb806444e",
+      "container_user": "1000:1000",
+      "web_port": 16560,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MIT",
+      "upstream_source": "https://github.com/gotson/komga",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/komga-LICENSE",
+          "present": true,
+          "sha256": "0c34b357f56a8d8947e5bf153d8a02ca378611f089d8a3c371667f28c223653f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "linkding-arm",
       "version": "1.47.0",
       "image": "sissbruecker/linkding:1.47.0@sha256:e35cb50e0581178f245125ffaa909c565416c94c9f22ace305a7d234a4345522",
@@ -634,6 +696,37 @@
           "file": "compliance/evidence/navidrome-LICENSE",
           "present": true,
           "sha256": "c61f12da7cdad526bdcbed47a4c0a603e60dbbfdaf8b66933cd088e9132c303f"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "linnea-syncthing",
+      "version": "2.1.7",
+      "image": "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
+      "container_user": "1000:1000",
+      "web_port": 18384,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MPL-2.0",
+      "upstream_source": "https://github.com/syncthing/syncthing",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/syncthing-LICENSE",
+          "present": true,
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
         }
       ],
       "beta": true,
@@ -939,6 +1032,37 @@
         "amd64": true,
         "arm64": true
       }
+    },
+    {
+      "id": "syncthing-arm",
+      "version": "2.1.7",
+      "image": "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
+      "container_user": "1000:1000",
+      "web_port": 18384,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "MPL-2.0",
+      "upstream_source": "https://github.com/syncthing/syncthing",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/syncthing-LICENSE",
+          "present": true,
+          "sha256": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
     },
     {
       "id": "trilium-arm",

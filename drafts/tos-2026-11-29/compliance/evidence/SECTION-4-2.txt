@@ -1,0 +1,45 @@
+  49 ### 4.2 Version Number Specification
+  50 
+  51 #### 4.2.1 Version Number Rules
+  52 
+  53 > **Requirement:** The version number must follow the character and format rules below, must be numerically comparable, and must be greater than the previously published version of the same application. A version number that does not comply cannot be delivered to existing users as an update.
+  54 
+  55 **Why the format matters — update detection:**
+  56 
+  57 The TOS App Center determines whether an update is available by **comparing version numbers numerically, segment by segment**:
+  58 
+  59 - If the new version is **numerically greater** than the installed one, users see the update prompt for the app.
+  60 - If it is **not greater** (equal, lower, or not numerically comparable such as `v2` or `1.0.0-rc1`), no update prompt is generated and the new version never reaches existing users — even though the package itself is accepted.
+  61 
+  62 **Character rules (Debian version syntax):**
+  63 
+  64 | Character | Supported | Description |
+  65 | :--- | :--- | :--- |
+  66 | `0-9` | Yes | Digits |
+  67 | `a-z` `A-Z` | Yes | Letters |
+  68 | `.` | Yes | Version segment separator |
+  69 | `+` | Yes | Commonly used for `<upstream>+build1` / `+dfsg` |
+  70 | `~` | Yes | Marks a pre-release version; sorts lower than other characters |
+  71 | `-` | Conditional | Separates the Debian revision; may also appear in the upstream version, but the format rules must be respected |
+  72 | `:` | Conditional | Separates the epoch; normally allowed only at the beginning of the version number |
+  73 | `_` | No | Not allowed in a standard Debian version number |
+  74 | space | No | A version number cannot contain spaces |
+  75 | `/` `\\` | No | Not allowed |
+  76 | `@` `#` `$` `%` | No | Not allowed |
+  77 | `!` `?` `*` | No | Not allowed |
+  78 
+  79 **Additional rules:**
+  80 
+  81 | Rule | Description |
+  82 | :--- | :--- |
+  83 | **Comparability** | Version numbers submitted for the same application must be comparable with each other |
+  84 | **Incrementation** | A new version number must be greater than all previously published version numbers |
+  85 | **Segments** | 1 to 3 numeric segments (e.g., `1`, `1.2`, `1.2.3`) |
+  86 | **Segment length** | No per-segment length limit; each segment can contain any number of digits |
+  87 | **Total length** | Keep the version string short (the previous limit was 20 characters) |
+  88 | **Beta versions** | Use the `"beta": true` field in `config.ini` rather than a `-beta` / `-rc` suffix, so beta builds are still recognised as new versions by beta users |
+  89 
+  90 **Comparison Rules (Version Ordering):**
+  91 
+  92 Versions are compared **segment-by-segment as numbers**, from left to right:
+  93 

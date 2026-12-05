@@ -1,0 +1,10 @@
+{
+  "image": "frooodle/s-pdf",
+  "index_digest": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:bcb2d0ff5215f70861f50cb94fa06d6366b44e6c3e7664bd448e68399d63dcbb",
+  "path": "etc/passwd",
+  "sha256": "8565ab50dc8fa45064d953cfadb37c549eb82271814eddc6eb25170d3ca71dab",
+  "size": 1205,
+  "runtime_tested": false
+}

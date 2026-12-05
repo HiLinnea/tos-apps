@@ -1,0 +1,10 @@
+{
+  "image": "gotson/komga",
+  "index_digest": "sha256:e4198a0d529d2be70bee5012484538154897c2d3071043b133bdaeacb806444e",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:517b871c26eac1b24d47992388bcc20e2afba3643a89e8c4a3921bfa5e1d1d28",
+  "path": "etc/passwd",
+  "sha256": "4c64f40bde7febebe91ea2f99d83c619ebcd7c4050eeba7fc9fa6f1d921c8410",
+  "size": 888,
+  "runtime_tested": false
+}

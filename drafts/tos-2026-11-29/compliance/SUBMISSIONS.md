@@ -39,8 +39,13 @@
 
 | linnea-trilium | x86_64 | 0.107.0 | `f11bfa60-8cd3-47e0-905a-5f6f6235cfa1` | `1b2639a4-9e58-49d8-874f-6dc5835b84cc` | `linnea-trilium.tar.gz` |
 | trilium-arm | aarch64 | 0.107.0 | `ad8fde24-88de-45c4-90e5-16597316e30b` | `20279562-5c63-4cbe-b0d2-1fa4e943e774` | `trilium-arm.tar.gz` |
+| linnea-syncthing | x86_64 | 2.1.7 | `d9fd997a-dd97-4daa-837c-088a5aaaed34` | `17792b22-7910-4eda-bed9-b67f3ae3f16e` | `linnea-syncthing.tar.gz` |
+| syncthing-arm | aarch64 | 2.1.7 | `cb4976a1-5f30-483b-855e-98c0c07ca714` | `0a7147a6-97b3-4d40-9813-8578ff4b0566` | `syncthing-arm.tar.gz` |
+| komga | x86_64 | 1.30.2 | `0d523574-1063-4449-99af-ea042368fb18` | `44c5c1be-8ef5-43a0-9aaa-a861d359cdea` | `komga.tar.gz` |
+| komga-arm | aarch64 | 1.30.2 | `a2f43155-fa93-4fca-9201-3607c566fd8b` | `e20132c9-7424-4c3c-8a95-55f492d4148c` | `komga-arm.tar.gz` |
 
-合计 **29 个版本在审（本轮工作产出）**：x86_64 13 个、aarch64 16 个。另有 4 个早前提交、仍在审的历史版本（astrbot / qinglong / koishi 的 x86_64 与 napcat），平台侧合计 **33 个 status=0**。
+
+合计 **36 个在审版本**（平台侧 status=0 共 36：x86_64 18 / aarch64 18；另 11 个已撤回记录）。覆盖 18 个应用：Homebox、FileCodeBox、LobeChat、Navidrome、Gitea、File Browser、Uptime Kuma、Vaultwarden、Memos、Actual Budget、changedetection.io、Linkding、TriliumNext、Syncthing、Komga、AstrBot、青龙面板、Koishi。
 
 ### TriliumNext 的改造点
 

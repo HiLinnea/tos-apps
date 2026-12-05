@@ -1,0 +1,10 @@
+{
+  "image": "syncthing/syncthing",
+  "index_digest": "sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:e2de96513ba9eb53b431787ec8a65cdde380ac4772a3e4c4b714dcfde2a102b5",
+  "path": "etc/passwd",
+  "sha256": "31a94f06f17bc3b9085fccab1d0fa6ee9e79c4a1e4d91f617fa5de95863be015",
+  "size": 702,
+  "runtime_tested": false
+}

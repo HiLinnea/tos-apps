@@ -1,0 +1,35 @@
+  12 - Data must be persisted to NAS-accessible directories via volume mounts
+  13 - **Privileged mode is strictly prohibited**
+  14 - **System reserved ports (22, 80, 443, 445, 3306, 5050, 5432, 6379, 8181, 8443) must not be occupied** — full list: Appendix B of Chapter 20 / §12.8
+  15 
+  16 
+
+ 130    x-app-meta:
+ 131      web:
+ 132        port: 8080
+ 133        protocol: http
+ 134    ```
+
+ 133        protocol: http
+ 134    ```
+ 135 3. **Comments**: `#` comments are supported in the `docker-compose.yml` file (a comment must be preceded by a space, e.g., `port: 8080 # Web UI port`). However, **comments must not appear inside a `volumes` or `ports` sequence** — keep the items of those sequences contiguous and place any comment above the key or outside the sequence (see the note below the example).
+ 136    ```yaml
+ 137    volumes:
+
+ 166 
+ 167 5. **Port Mapping**:
+ 168    - Disabled ports: 22, 80, 443, 445, 3306, 5050, 5432, 6379, 8181, 8443 (system services — full list: Appendix B of Chapter 20 / §12.8)
+ 169    - Recommended range: 8000-19999
+ 170    - Verify that the selected port is not in use on the TNAS before submission
+
+ 211 - Type: Docker application
+ 212 - Image: `linuxserver/myapp:latest`
+ 213 - Port: 8080
+ 214 - Dependency: DockerEngine
+ 215 
+
+ 261 x-app-meta:
+ 262   web:
+ 263     port: 8080
+ 264     protocol: http
+ 265 ```

@@ -1,0 +1,10 @@
+{
+  "image": "frooodle/s-pdf",
+  "index_digest": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:7a6512f9229d3f69d7e3fc5977920c22963e4c920b121ed37733b21ff19329e5",
+  "path": "scripts/init-without-ocr.sh",
+  "sha256": "300266b7d365e5dfcfcd040f8b4b8b5d34a51b71e0e9dd4f6ef7acc1d4e14a92",
+  "size": 35345,
+  "runtime_tested": false
+}
