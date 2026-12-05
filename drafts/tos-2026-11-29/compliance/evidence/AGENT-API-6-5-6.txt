@@ -1,0 +1,36 @@
+  965 #### 6.5.6 What the platform does not validate
+  966 
+  967 Do not rely on the platform as a gatekeeper for any of the following:
+  968 
+  969 - **`tag` versus the package's own version** — `tag` is a free-form label with no format, ordering, or uniqueness requirement, and is never compared with `config.ini`'s `version`.
+  970 - **Version-number format and uniqueness** — the Version Number only has to be non-empty. There is no semantic-version requirement, and duplicate version numbers may be submitted.
+  971 - **Package file name, extension, and `Content-Type`** — form is decided by file header alone.
+  972 - **Package signature, build toolchain, `.deb` control information, and executable content** — only the files listed in 6.5.2 are read. Every other member is ignored, though it still counts against the size ceilings.
+  973 - **`config.ini` field values other than `id`, `application_type`, and `platform`** — the remaining required fields only have to be non-empty, and their contents are never compared. In particular, `config.ini`'s `icon` field is never compared with the actual icon file.
+  974 - **`application_type` versus the submitted package form** — only the allowed value set is checked, not whether the value matches single-package or double-package form.
+  975 - **Icon semantics** — see 6.5.4.
+  976 - **Multi-architecture or multi-package submission** — one task validates exactly one package file; packages for different architectures are neither merged nor cross-checked.
+  977 - **Language file content quality** — only completeness and non-emptiness are checked, and only the `en-us` section is captured into the Version.
+  978 - **Content de-duplication** — the same package may be submitted repeatedly, as long as the App has no Version under review.
+  979 
+  980 #### 6.5.7 Edge cases worth knowing
+  981 
+  982 - **A download-stage failure leaves all seven parse steps `waiting`** — the package never opened, so there is nothing to say about its contents.
+  983 - **A corrupt `.tar.gz` is classified as a download failure, not an unpack failure.** Format detection reads only the file header, so a damaged archive fails `package_download_failed`.
+  984 - **"Missing" and "non-compliant" are different failures.** A file that is not found fails `missing_required_files`; a file that is present but wrong fails its own content step (`invalid_config_ini`, `invalid_language_files`, or `icon_validation_failed`).
+  985 - **A non-compliant `config.ini` suppresses three checks** — see 6.5.4.
+  986 - **Task endpoints require ownership.** Status, result, cancel, and confirm all require the task to belong to the Token's Developer and to the App in the path; otherwise it is treated as not found (`404` `310502`).
+  987 - **Cancellation has a boundary.** You may cancel while the download or validation is running; a task whose confirmation has already begun cannot be cancelled, because the platform does not interrupt a write that has started.
+  988 
+  989 ### 6.6 Version Disposal
+  990 
+  991 There is **no endpoint that unconditionally deletes a Version immediately.** Deleting a version would remove a package that users may already have installed. Disposal is therefore state-dependent: read the Version's `status` first, then choose the valid operation.
+  992 
+  993 ```bash
+  994 VERSION_JSON="$({
+  995   curl --fail-with-body --silent --show-error \
+  996     -H "Authorization: Bearer ${TDP_API_TOKEN}" \
+  997     "${TDP_BASE_URL}/v1/apps/${APP_ID}/versions/${VERSION_ID}"
+  998 })"
+  999 
+ 1000 printf '%s\n' "${VERSION_JSON}" | jq '{id, version, status, created_at}'

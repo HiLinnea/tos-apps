@@ -28,6 +28,17 @@
 
 许可证允许开源使用不等于商标、所有依赖/素材和镜像重分发已经全部获得核验。这里没有作出“无漏洞”“无后门”“零外联”的保证。
 
+## 官方规则变更（2026-12-05 复核）
+
+官方仓库 2026-12-01 修改了第 9 章（第 16 章审核标准逐行未变），并新增自研奖励计划表单。要点：
+
+- **镜像源放开**：除 Docker Hub 外，现在接受 **ghcr.io** 与 **quay.io**；仍拒绝自建私有仓库与"未经验证、缺少文档的个人镜像"（此限定已不再局限于 Docker Hub）。
+- **root 运行仍被严格禁止**，`--privileged` 严格禁止，必须用 `user` 指定非 root。
+- **UID 采用 1000:1000 更稳**：第 10 章说平台安装时会对挂载目录 chown，且"第三方 Docker 应用通常分配 1000:1000"，但精确规则官方自认待确认。因此 `1000:1000` 在两种解释下都成立。
+- 双架构仍需分别实测，未放宽。
+
+完整 diff 与影响分析见 [RULE-CHANGES-2026-12-05.md](RULE-CHANGES-2026-12-05.md)。
+
 ## TOS 规范复核
 
 依据 [官方 Docker 规范](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/09_Docker_Development.md) 和 [审核标准](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/16_Review_Standards.md)：

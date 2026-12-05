@@ -15,7 +15,8 @@ class GeneratorTests(unittest.TestCase):
 
     def test_homebox_explicit_probe_and_user(self):
         text = build_app.build_compose(self.spec)
-        self.assertIn('user: "65532:65532"', text)
+        self.assertIn(f'user: "{self.spec["container_user"]}"', text)
+        self.assertEqual(self.spec["container_user"], "1000:1000")
         line = next(s for s in text.splitlines() if s.strip().startswith('test:'))
         probe = json.loads(line.strip()[6:])
         self.assertEqual(probe[0:2], ['CMD', 'wget'])

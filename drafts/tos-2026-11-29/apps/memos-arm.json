@@ -5,7 +5,7 @@
   "version": "26.11.3",
   "beta": true,
   "image": "neosmemo/memos:26.11.3@sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
-  "container_user": "10001:10001",
+  "container_user": "1000:1000",
   "platforms": [
     "aarch64"
   ],
@@ -52,7 +52,7 @@
     "en-us": "aarch64 build of the pinned Memos 26.11.3 image, running as 10001."
   },
   "important": {
-    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像入口原本以 root 启动后自动降权到 10001，本包直接以 10001:10001 运行、跳过 chown，因此 data 目录必须允许 UID:GID 10001:10001 写入，否则会启动失败。首次打开 16523 端口创建账号，第一个注册用户即管理员；注册完成后建议关闭公开注册。数据（默认 SQLite）全部在 data 目录，升级或迁移请整目录备份。",
-    "en-us": "MIT licence; the full text ships as compose comments. The upstream entrypoint starts as root and drops to 10001; this package runs as 10001:10001 directly and skips the chown, so the data folder must be writable by UID:GID 10001:10001 or startup fails. Create the account on port 16523; the first user becomes the administrator, and public sign-ups should be disabled afterwards. All state (SQLite by default) lives under data/ and should be backed up as a whole."
+    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像入口原本以 root 启动后自动降权到 10001，本包改为以平台默认的 1000:1000 运行（镜像入口在非 root 启动时会跳过 chown），因此 data 目录必须允许 UID:GID 1000:1000 写入，否则会启动失败。首次打开 16523 端口创建账号，第一个注册用户即管理员；注册完成后建议关闭公开注册。数据（默认 SQLite）全部在 data 目录，升级或迁移请整目录备份。",
+    "en-us": "MIT licence; the full text ships as compose comments. The upstream entrypoint starts as root and drops to 10001; this package runs as the platform default 1000:1000 (the entrypoint skips the chown when started non-root), so the data folder must be writable by UID:GID 1000:1000 or startup fails. Create the account on port 16523; the first user becomes the administrator, and public sign-ups should be disabled afterwards. All state (SQLite by default) lives under data/ and should be backed up as a whole."
   }
 }

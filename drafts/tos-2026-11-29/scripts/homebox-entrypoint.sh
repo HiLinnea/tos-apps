@@ -18,7 +18,7 @@ else
         fail 'pepper path is not a regular file'
     fi
     if [ ! -e "$pepper_file" ]; then
-        tmp="$(mktemp "$data_dir/.tos-pepper.XXXXXX")" || fail 'data directory must be writable by UID 65532'
+        tmp="$(mktemp "$data_dir/.tos-pepper.XXXXXX")" || fail "data directory must be writable by the container user (uid $(id -u))"
         trap 'rm -f "$tmp"' 0
         trap 'exit 1' 1 2 15
         dd if=/dev/urandom bs=48 count=1 2>/dev/null | base64 | tr -d '\r\n' > "$tmp"

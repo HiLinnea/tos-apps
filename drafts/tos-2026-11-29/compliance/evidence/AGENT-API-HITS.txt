@@ -1,0 +1,50 @@
+--- around line 299
+  296 | --- | --- | --- | --- |
+  297 | `kind` | string | `all` | Filter by package type. One of `all`, `deb`, `docker`. |
+  298 
+  299 > **Only the plain values are valid.** Pass `all`, `deb` or `docker`. The display form this endpoint returns (`.deb` / `docker image`) is **not** a valid filter value — never feed it back. No other value is defined for this parameter.
+  300 
+  301 ```bash
+  302 curl --fail-with-body --silent --show-error \
+  303   -H "Authorization: Bearer ${TDP_API_TOKEN}" \
+  304   "${TDP_BASE_URL}/v1/apps?kind=all"
+--- around line 321
+  318 ]
+  319 ```
+  320 
+  321 > **`kind` has two notations.** In *this endpoint's response* `kind` is a display string — `.deb` or `docker image`. Every other endpoint (create App, get App, update repo) uses the plain form `deb` / `docker` in both requests and responses. Never compare or f
+  322 
+  323 `created_at` is Unix seconds. Save the `id` field — every App and Version path uses this entity UUID. To select an App by its business `app_id`:
+  324 
+  325 ```bash
+  326 export APP_ID="$({
+--- around line 894
+  891 | --- | --- |
+  892 | `config.ini` | `usr/local/{AppID}/config.ini` |
+  893 | language file | `usr/local/{AppID}/{AppID}.lang` |
+  894 | icon | `usr/local/{AppID}/images/icons/{AppID}.svg` |
+  895 
+  896 A file that is not found at its path is reported as *missing* (`missing_required_files`), not as a content problem. A package that is corrupt, truncated, or compressed with an unsupported method fails `package_unzip_failed`.
+  897 
+  898 **(b) deb-kind app, double-package `.tar.gz`** — the outer archive must embed a `.deb`. The platform prefers the member named `{AppID}.deb`; failing that, it takes the first `.deb` member containing a `usr/local/{AppID}/` directory. No usable embedded package 
+  899 
+--- around line 965
+  962 
+  963 A genuine package failure always points at exactly one Step Key.
+  964 
+  965 #### 6.5.6 What the platform does not validate
+  966 
+  967 Do not rely on the platform as a gatekeeper for any of the following:
+  968 
+  969 - **`tag` versus the package's own version** — `tag` is a free-form label with no format, ordering, or uniqueness requirement, and is never compared with `config.ini`'s `version`.
+  970 - **Version-number format and uniqueness** — the Version Number only has to be non-empty. There is no semantic-version requirement, and duplicate version numbers may be submitted.
+--- around line 1290
+ 1287 - **Most collection endpoints are not paginated.** `GET /v1/apps` and `GET /v1/apps/{app_id}/versions` return the complete list as a bare JSON array — there is no `{items, pagination}` wrapper and no page parameters. The one exception is `GET /v1/apps/{app_id}
+ 1288 - **Enumerations are integers,** not strings. See [Version status](#42-version-status).
+ 1289 - **Timestamps come in two flavors.** Unix seconds on business objects, RFC 3339 strings on token metadata. This is deliberate; see [Time fields](#time-fields).
+ 1290 - **`kind` has two notations.** `.deb` / `docker image` (display form) in the App-list response; `deb` / `docker` everywhere else. See [section 6.2](#62-apps).
+ 1291 - **UUIDs in paths, business IDs in bodies.** `{app_id}` in a path is always the entity UUID; the human-readable business identifier travels as the `app_id` body field. The two are never interchangeable.
+ 1292 - **`DELETE` on a version is not a delete.** It creates a takedown request. See [section 6.5](#66-version-disposal).
+ 1293 - **There is no idempotency key.** Confirmation is idempotent by `task_id`, and re-submitting the current repo URL is idempotent; for everything else, avoid blind retries and re-read state first.
+ 1294 
+ 1295 ---

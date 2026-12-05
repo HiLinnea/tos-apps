@@ -1,0 +1,80 @@
+  46 #### 9.2.1 Docker-specific `config.ini` Fields
+  47 
+  48 **Field ownership:** `config.ini`, `app.lang` and the icon file follow the complete specifications in Chapter 8 — §8.4 (fields), §8.5 (`app.lang`) and §8.6 (icon) — and apply to Docker applications in exactly the same way. This section documents only what differs for Docker applications; do not treat §8.4.2 as a Deb-only list of fields to be redefined here.
+  49 
+  50 **1) `depend` — required for Docker applications**
+  51 
+  52 | Field | Type | Required | Description | Detailed Description |
+  53 |---|---|---|---|---|
+  54 | `depend` | []string | ✅ Yes | Dependency application list | Must contain `DockerEngine`. Additional App IDs of other App Center applications that this application depends on may be appended. Dependencies are resolved by App ID and installed in list order; circular dependencies are prohibited. Example: `["DockerEngine", "<app_id>"]`. |
+  55 
+  56 **Rules:**
+  57 - `depend` **must contain `DockerEngine`** — a Docker application cannot run without the container runtime, and the platform uses this list to install and start it first.
+  58 - Additional elements are **App IDs** of other applications published in the same App Center; do not put image names, container names or free-text descriptions in the list.
+  59 - Dependencies are installed **in list order**; a circular dependency between applications is prohibited and will be rejected.
+  60 - If a declared dependency cannot be installed, the installation of this application is aborted with an explicit error rather than started in a degraded state.
+  61 - **Deb applications never use this field** — they declare dependencies in the `Depends` field of `DEBIAN/control` (Chapter 5 · §5.2, §8.13). `depend` exists for Docker applications only.
+  62 
+  63 **2) Common fields shared with §8.4.2:** `id`, `icon`, `publisher`, `exec`, `version`, `help`, `category`, `platform`, `application_type`, `user` are required for Docker as well, while `low_version` stays optional; all of them keep the meaning, type and required status defined in §8.4.2; for a Docker application `application_type` must be `"docker"`. In addition, `compose_project` is **required** for a Docker application and must be left empty for a Deb application (§8.4.2). UI-related fields follow §9.3 (`x-app-meta`) instead of the Deb `path` / `open_path` / `type` fields.
+  64 
+  65 **3) Minimal example:**
+  66 
+  67 ```json
+  68 {
+  69   "id": "<appid>",
+  70   "icon": "/images/icons/<appid>.svg",
+  71   "publisher": "publisher name",
+  72   "exec": true,
+  73   "version": "<app_version>",
+  74   "low_version": "<low_version>",
+  75   "category": ["Utilities"],
+  76   "platform": "x86_64",
+  77   "user": "<app_user>",
+  78   "application_type": "docker",
+  79   "depend": ["DockerEngine"]
+  80 }
+  81 ```
+  82 
+  83 > The icon path, id and version values must match the archive contents described in §9.2.
+  84 
+  85 ### 9.3 docker-compose.yml Specification
+  86 
+  87 ```yaml
+  88 version: "3.8"
+  89 services:
+  90   <appid>:
+  91     image: <registry>/<image>:<tag>  
+  92     container_name: <container_name>
+  93     restart: unless-stopped
+  94     ports:
+  95       - "<host_port>:<container_port>"
+  96     volumes:
+  97       - ./data:/data
+  98     environment:
+  99       - TZ=Asia/Shanghai   # optional — the container reads the host timezone by default
+ 100     user: "1000:1000"
+ 101 
+ 102 x-app-meta:
+ 103   web:
+ 104     port: <host_port>
+ 105     protocol: http
+ 106 ```
+ 107 
+ 108 > **Note:** Compose files are static configurations with no dynamic parameter matching.
+ 109 
+ 110 > **Named volumes:** a named volume is *referenced* in the service (`<appid>-data:/data`) but must be *declared* under the top-level `volumes:` key — a service-level reference alone is not enough:
+ 111 >
+ 112 > ```yaml
+ 113 > services:
+ 114 >   <appid>:
+ 115 >     volumes:
+ 116 >       - <appid>-data:/data
+ 117 >
+ 118 > volumes:
+ 119 >   <appid>-data:
+ 120 >     driver: local
+ 121 > ```
+ 122 >
+ 123 > ⛔ **A named volume referenced in a service (`name:/container/path`) MUST also be declared under the top-level `volumes:` key. Missing the declaration makes Compose reject the whole project before pulling any image (`service "x" refers to undefined volume "y"`), and App Center installation fails immediately.** Bind mounts (`./data:/data`, `/data:/data`) need no top-level declaration — see Rule 4 below.
+ 124 
+ 125 **Rules:**

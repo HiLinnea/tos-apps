@@ -1,0 +1,10 @@
+{
+  "image": "neosmemo/memos",
+  "index_digest": "sha256:544d36b5f2a0747addb16e320bd601fddf626e29d71ddcbd371c3443c2636274",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:a219a520b0c1978af8b4991d05bef401851606b5af2f1a8b037bda0dc826b95d",
+  "path": "usr/local/memos/entrypoint.sh",
+  "sha256": "ea52ddd94c6acea3f5ea165e18a1eddcbed3fc5997504f5d32b54cda99f875a3",
+  "size": 1636,
+  "runtime_tested": false
+}
