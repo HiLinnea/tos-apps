@@ -27,6 +27,7 @@
 | Mealie 3.32.0 | AGPL-3.0；mealie-recipes/mealie（ghcr.io） | 已提交审核：`linnea-mealie` + `mealie-arm`（1000:1000） | 镜像原本 root+911，本包直接以 1000 运行；`/app/data` 需 1000 可写；属未实测配置 |
 | n8n 1.111.0 | Sustainable Use License 1.0；n8n-io/n8n（ghcr.io） | 已提交审核：`linnea-n8n` + `n8n-arm`（镜像本身即 node/1000） | 非 OSI 许可，已如实披露；工作流可执行代码，需信任来源 |
 | Audiobookshelf 2.38.0 | GPL-3.0；advplyr/audiobookshelf（ghcr.io） | 已提交审核：`linnea-audiobookshelf` + `audiobookshelf-arm`（1000:1000） | 上游默认监听 80，本包用 PORT=13378 改高端口 |
+| ntfy 2.38.3 | Apache-2.0 OR GPL-2.0；binwiederhier/ntfy | 已提交审核：`ntfy` + `ntfy-arm`（1000:1000） | 上游监听 80，本包用 NTFY_LISTEN_HTTP 改 8080；默认无认证 |
 | TriliumNext 0.107.0 | AGPL-3.0；TriliumNext/Trilium | 已提交审核：`linnea-trilium` + `trilium-arm`（1000:1000） | 入口原本 root 做 chown，本包跳过；数据目录权限必须实测 |
 
 其余四个原应用（IYUUPlus、为知笔记、节点小宝、NoneBot2）的镜像核查结论与阻塞原因见 [LEGACY-APPS.md](LEGACY-APPS.md)：其中节点小宝要求 host 网络与高权限，与 TOS 硬规则冲突；为知笔记服务端闭源、需厂商书面授权；IYUUPlus 需先解决非 root；NoneBot2 需自建镜像。

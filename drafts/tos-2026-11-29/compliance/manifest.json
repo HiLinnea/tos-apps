@@ -1167,6 +1167,68 @@
       "image_architectures_available": null
     },
     {
+      "id": "ntfy-arm",
+      "version": "2.38.3",
+      "image": "binwiederhier/ntfy:v2.38.3@sha256:874299b207a9815e7a0cf551b3a094241db7604fa2d274bbd86f569154b6ea51",
+      "container_user": "1000:1000",
+      "web_port": 15853,
+      "platforms": [
+        "aarch64"
+      ],
+      "archives": {
+        "aarch64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Apache-2.0 OR GPL-2.0-only",
+      "upstream_source": "https://github.com/binwiederhier/ntfy",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/ntfy-LICENSE",
+          "present": true,
+          "sha256": "41c6b5205cdb17128b6d003732c48e1d1cdf1080160fc8ac8dc9d992dd8dc398"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
+      "id": "ntfy",
+      "version": "2.38.3",
+      "image": "binwiederhier/ntfy:v2.38.3@sha256:874299b207a9815e7a0cf551b3a094241db7604fa2d274bbd86f569154b6ea51",
+      "container_user": "1000:1000",
+      "web_port": 15853,
+      "platforms": [
+        "x86_64"
+      ],
+      "archives": {
+        "x86_64": {
+          "file": null,
+          "sha256": null,
+          "bytes": null
+        }
+      },
+      "license_spdx": "Apache-2.0 OR GPL-2.0-only",
+      "upstream_source": "https://github.com/binwiederhier/ntfy",
+      "packaging_source": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
+      "license_files": [
+        {
+          "file": "compliance/evidence/ntfy-LICENSE",
+          "present": true,
+          "sha256": "41c6b5205cdb17128b6d003732c48e1d1cdf1080160fc8ac8dc9d992dd8dc398"
+        }
+      ],
+      "beta": true,
+      "runtime_tested": false,
+      "submitted": false,
+      "image_architectures_available": null
+    },
+    {
       "id": "qinglong-arm",
       "version": "2.24.0",
       "image": "whyour/qinglong:2.24.0-debian",

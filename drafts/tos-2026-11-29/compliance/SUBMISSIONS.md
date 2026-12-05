@@ -46,6 +46,8 @@
 | linnea-mealie | x86_64 | 3.32.0 | `87144257-8c13-4d4f-b9f9-328f9d4a65ee` | `19c91da0-9721-4829-8866-ab412327f498` | `linnea-mealie.tar.gz` |
 | mealie-arm | aarch64 | 3.32.0 | `9ba2bf0e-ceda-4b96-ae6b-68c88de5fceb` | `e507bd20-6b57-478a-bafb-37b8e60fa8aa` | `mealie-arm.tar.gz` |
 | linnea-n8n | x86_64 | 1.111.0 | `b917975b-18e2-486d-8d88-69253eb9f859` | `c74c5bcc-8fe8-4e2e-9836-181fc8547aa2` | `linnea-n8n.tar.gz` |
+| ntfy | x86_64 | 2.38.3 | `754f536b-466f-47d3-903c-11cc4b4dab44` | `c87513dc-95ca-4c6b-ab40-9bb8e8aa758c` | `ntfy.tar.gz` |
+| ntfy-arm | aarch64 | 2.38.3 | `780e06b1-309e-48ce-9201-ac4ff89d9bda` | `fede6ed0-f0d5-41da-ac1d-048d49b261e2` | `ntfy-arm.tar.gz` |
 | n8n-arm | aarch64 | 1.111.0 | `b1bb5c08-e734-4319-b3ba-47334db94938` | `c0879a93-745c-4fc6-a663-080d2426e903` | `n8n-arm.tar.gz` |
 | linnea-audiobookshelf | x86_64 | 2.38.0 | `e77db020-dbbd-41d3-a03c-c179947af00e` | `4418b61b-f60e-468c-a0b5-da6ca0c1536e` | `linnea-audiobookshelf.tar.gz` |
 | audiobookshelf-arm | aarch64 | 2.38.0 | `a1f4efeb-4802-45f3-a4f5-83e5895c5733` | `1da9123a-994b-46a7-aef3-06913be50d60` | `audiobookshelf-arm.tar.gz` |
