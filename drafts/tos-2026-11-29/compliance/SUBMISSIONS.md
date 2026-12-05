@@ -184,3 +184,77 @@ python .tdp/tdp.py versions <app_uuid>
 python .tdp/tdp.py version <app_uuid> <version_uuid>
 python .tdp/tdp.py reviews <app_uuid> <version_uuid>
 ```
+
+## 2026-12-05 全量重提：修复语言文件被截断
+
+审计方法：逐个用当前规格重建包，与平台在确认时记录的 `hash` 对比。
+首轮 42 个版本中 35 个完全一致、7 个不一致，进一步排查发现根因：
+
+**平台的 `.lang` 解析器把 ASCII `;` 当作注释起点，会静默截断后面的内容。**
+
+证据（截断前后对比）：
+
+| 应用 | 修复前存储的 release_notes | 修复后 |
+| --- | --- | --- |
+| n8n | `Official n8n 1.111.0 image from ghcr.io, pinned by digest`（57 字符，在 `;` 处断） | 121 字符完整 |
+| Audiobookshelf | `Official Audiobookshelf 2.38.0 image from ghcr.io`（49） | 135 字符完整 |
+| Komga | `Pinned Komga 1.30.2 image`（25） | 97 字符完整 |
+| Syncthing | `Official Syncthing 2.1.7 image`（30） | 112 字符完整 |
+
+同样的解析器也会截断 `important` 字段——那正是携带许可证、非 root、备份与安全提醒的字段。全部 44 个规格里有 43 个含 `;`，意味着此前提交的包普遍只显示提醒的第一句。
+
+**处理：**
+
+1. `build_app.lang_value()` 现在把 `;` 换成 `,`、`#` 换成全角 `＃`，并新增了回归测试断言。
+2. 定位到另一个真实 bug：`create_release.py` 原来按**文件大小**判断是否覆盖资源，文案改动后字节数相同就会跳过上传，导致平台拿到旧内容。已改为对比 SHA-256。
+3. 按修复后的生成器重建并重提全部 42 个在审版本，旧版本保留为 status=4 撤回记录。
+4. 重跑审计：**42/42 重建字节一致**（之前为 35/42）。
+
+**新版本映射：**
+
+| 应用 | 新版本 UUID | 新 hash（前 16） |
+| --- | --- | --- |
+| audiobookshelf-arm | `d6bb8ee3-20e7-42fa-b889-da7f46bfe76a` | `6045b0d3d3d51814` |
+| linnea-audiobookshelf | `563fcd7a-cac9-4fb9-bb69-425b0f77ba68` | `2099d35605e48c67` |
+| n8n-arm | `c7adda30-9677-4bad-9628-e1fa14b8b8cd` | `dcc76cc557030ddb` |
+| linnea-n8n | `fb268327-852f-4669-8dc1-47acb3ac9d94` | `6beeb0dc88e2f345` |
+| mealie-arm | `8a5ed642-449a-483e-9840-0ea23fed794c` | `5b88328ba7005e9a` |
+| linnea-mealie | `1b05edb7-7854-438c-aa7e-f540feb41034` | `e5d77138fb20c079` |
+| komga-arm | `5efe0c67-a132-43bb-8291-4a45e4682de4` | `93900ba7a1abf4c5` |
+| komga | `e9b3c510-03e4-4d7a-9661-868f9481b50c` | `b76c501208b1c193` |
+| syncthing-arm | `6b9676e3-6f01-48b7-a8fe-abfebfaa0cd1` | `9470e8fa7344a1a5` |
+| linnea-syncthing | `0f406af2-0e24-4cbb-8456-bde290772d07` | `8998671b65ccf5c8` |
+| trilium-arm | `82188887-0756-4b65-a912-76557a7c3233` | `b4b93e969580142f` |
+| linnea-trilium | `53b1acf5-5ef2-411c-91d2-b435752faae0` | `dd5c03d659f1500a` |
+| linkding-arm | `51b621fc-d94b-49f6-8819-a85b58726b36` | `e962e0419108f6e5` |
+| linnea-linkding | `f822f4f3-1a91-46a5-b366-80b481f4e1e8` | `081ea8bb4b898a83` |
+| changedetection-arm | `0a2e33d0-9797-41cd-9277-2dcea30cde8c` | `4b865b9670ff745f` |
+| changedetection | `1ba683ec-5561-4aa7-9341-2e0f6f8ff1df` | `925fb6e7859a966e` |
+| actual-budget-arm | `42ce1702-a4a6-4832-9be7-d295aea83daf` | `cbcd155e762e27be` |
+| actual-budget | `36357c76-ed09-4f9f-bd4e-0f308d9e9efa` | `de8a06bf620861d2` |
+| memos-arm | `85db149d-1721-409b-a27e-d6fb29d1a3a2` | `bdcca96011183fd0` |
+| linnea-memos | `378543c2-58d9-4c91-90eb-10bd5b2d06ce` | `f40085b075c071e5` |
+| vaultwarden-arm | `5157308b-5b5f-480c-b888-ec11be7a2f4d` | `9d3c9b8d005849ab` |
+| linnea-vaultwarden | `a6d8099d-af65-4ede-b27b-cd6c4f3f18b1` | `3e8f8599c808716c` |
+| uptime-kuma-arm | `f6377e28-bcbd-4ffb-a9ec-24a20e5166dd` | `e1819026981c2ddb` |
+| linnea-uptime-kuma | `188e22cb-8c12-465c-8903-b4cec2086a29` | `49b64469749dcf86` |
+| filebrowser-arm | `6f048dee-af4c-4e5f-8fbf-4f337f7abaea` | `2809b4ea8f0ecb30` |
+| filebrowser | `400edfa2-fe73-4dd3-ab73-729c9df95e39` | `c280a606abe559e8` |
+| gitea-arm | `deea96e7-3ff9-49f5-93f3-eb6050a74939` | `fd703c96dd0af7e0` |
+| linnea-gitea | `94d1abc5-5d5a-4a71-88a0-e67b75da4cd1` | `887e3398355dc27e` |
+| navidrome-arm | `700ed139-f519-4209-ae10-43d3e3fd2065` | `11065249d3d07192` |
+| linnea-navidrome | `92beb61d-7507-4827-9082-5bf3e3d1350b` | `64ce15626eedf6a2` |
+| koishi-arm | `91555219-5cc3-4c47-b968-f64bece8734d` | `2366026c03bcdef1` |
+| qinglong-arm | `04a0a009-cc72-46b8-bd45-4814cf28b8f5` | `85c943437bc19a0f` |
+| astrbot-arm | `0da86add-a044-44db-aca0-d885dff782d5` | `a5e93995d4a9e42b` |
+| lobechat-arm | `68ac49e6-03d0-43be-991e-7a408be87ebc` | `c9f9f06c7b531033` |
+| filecodebox-arm | `91a65da9-16c8-484f-80a4-faac5f017a86` | `682b5fc406761de2` |
+| homebox-arm | `982c8bf1-f93c-4e6a-b387-9803540c6a6a` | `a5a382edaf5c915d` |
+| filecodebox | `bc8840ec-5ac7-4da8-bd0c-47e9997a8281` | `a381d5cf16b34706` |
+| linnea-homebox | `11fb1eec-b39c-4a2a-96ca-68d2e1d7c0e8` | `04feaebd92ca158d` |
+| koishi | `2cc81604-9fa3-421e-9c63-5d8ced226716` | `42e555421e932bed` |
+| qinglong | `fa6b57a1-ddd7-4ed9-bc51-3b2fd18e7e27` | `20205608addabf5f` |
+| lobechat | `3af0225a-9a28-4523-9579-cf8da525534a` | `9fabc0a57705ebd1` |
+| astrbot | `08021c15-6c54-42bc-ada9-71ae88c8311d` | `b0f3f669791908cc` |
+
+共 **42 个版本**已重提并处于 status=0。

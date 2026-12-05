@@ -71,9 +71,19 @@ def build_config(spec):
 
 
 def lang_value(text):
-    """TOS reads these as plain single-line values; quoting leaks into the store."""
+    """Flatten a value for the TOS .lang format.
+
+    Two hazards are handled here, both confirmed against the platform:
+
+    * JSON-style quoting leaks into the store listing, so values stay plain;
+    * the platform's .lang parser treats `;` and `#` as the start of a comment
+      and silently truncates the rest of the value. Every release note that
+      contained a semicolon was stored cut off at it, so those characters are
+      replaced with safe equivalents instead of being escaped.
+    """
     flat = " ".join(str(text).replace("\r", "\n").split("\n")).strip()
-    return flat.replace("\r", " ")
+    flat = flat.replace(";", ",").replace("#", "\uff03")
+    return flat
 
 
 def build_lang(spec):

@@ -50,6 +50,17 @@ class GeneratorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'must stay inside'):
             build_app.build_compose(self.spec)
 
+    def test_lang_never_emits_comment_characters(self):
+        self.spec['important'] = {'en-us': 'first part; second part # note'}
+        text = build_app.build_lang(self.spec)
+        cfg = configparser.ConfigParser(interpolation=None)
+        cfg.read_string(text)
+        for section in cfg.sections():
+            value = cfg[section]['important']
+            self.assertNotIn(';', value, 'semicolon would truncate the value on the platform')
+            self.assertIn('first part', value)
+            self.assertIn('second part', value)
+
     def test_lang_is_plain_single_line_values(self):
         self.spec['important'] = {'en-us': 'License "quoted"\nsecond line'}
         text = build_app.build_lang(self.spec)
