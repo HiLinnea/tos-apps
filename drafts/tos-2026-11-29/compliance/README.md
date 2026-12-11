@@ -36,6 +36,10 @@
 
 > **2026-12-05 实测规则：** 平台的 `.lang` 解析器把 ASCII `;` 当作注释起点，会静默截断整个值。包括 `important`。生成器已自动替换这两个字符，并有回归测试与 [check_lang_chars.py](../check_lang_chars.py) 守门。详情见 [SUBMISSIONS.md](SUBMISSIONS.md)。
 
+> **2026-12-08 首批审核反馈：** Komga 已安装并启动成功（继续审核）；ntfy 因显示名重复与 **缺 `NTFY_BASE_URL` 导致启动失败** 被判 Not Passed；Audiobookshelf(ARM) 因用 `PORT` 改容器端口而安装失败被拒。四个应用已按报告整改并重提，详情见 [SUBMISSIONS.md](SUBMISSIONS.md)。
+
+隐私政策：https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md · 第三方接口：https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md
+
 ## 官方规则变更（2026-12-05 复核）
 
 官方仓库 2026-12-01 修改了第 9 章（第 16 章审核标准逐行未变），并新增自研奖励计划表单。要点：

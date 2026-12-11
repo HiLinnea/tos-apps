@@ -11,9 +11,9 @@
   ],
   "platform": "x86_64",
   "web_port": 18378,
-  "web_container_port": 13378,
+  "web_container_port": 80,
   "ports": [
-    "18378:13378"
+    "18378:80"
   ],
   "volumes": [
     "./config:/config",
@@ -21,14 +21,13 @@
     "./audiobooks:/audiobooks"
   ],
   "env": [
-    "PORT=13378",
     "TZ=${TZ:-Asia/Shanghai}"
   ],
   "healthcheck_test": [
     "CMD",
     "node",
     "-e",
-    "fetch('http://127.0.0.1:13378/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+    "fetch('http://127.0.0.1:80/ping').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
   ],
   "start_period": "120s",
   "category": [
@@ -49,11 +48,11 @@
     "en-us": "Audiobook and podcast server with chapters, progress sync, multiple users and mobile clients."
   },
   "release_note": {
-    "zh-cn": "基于 Audiobookshelf 2.38.0 官方镜像（ghcr.io）；镜像默认监听 80，本包用 PORT=13378 改到高端口以便普通用户运行。",
-    "en-us": "Official Audiobookshelf 2.38.0 image from ghcr.io; upstream listens on 80, this package sets PORT=13378 so a non-root user can bind it."
+    "zh-cn": "基于 Audiobookshelf 2.38.0 官方镜像;容器内保持镜像默认的 80 端口,主机映射 18378;以 1000:1000 运行。",
+    "en-us": "Official Audiobookshelf 2.38.0 image. The container keeps the image default port 80 and maps host 18378; runs as 1000:1000."
   },
   "important": {
-    "zh-cn": "许可证 GPL-3.0，全文随 compose 注释附带。镜像默认以 root 监听 80 端口，本包通过 PORT=13378 改到高端口，并以 1000:1000 运行；config 与 metadata 目录必须允许该用户写入，否则启动失败。有声书文件放在应用数据目录的 audiobooks 文件夹（/Volume1/DockerAppData/audiobookshelf/audiobooks），在网页里把资料库指向 /audiobooks。首次打开 18378 端口创建管理员账号。默认没有 HTTPS，公网使用请加反向代理；移动客户端连接时也需要可访问的地址。",
-    "en-us": "GPL-3.0; the full text ships as compose comments. Upstream listens on port 80 as root; this package moves it to a high port with PORT=13378 and runs as 1000:1000, so config and metadata must be writable by that user or startup fails. Put audio files in the audiobooks folder under the application data directory (/Volume1/DockerAppData/audiobookshelf/audiobooks) and point a library at /audiobooks. Create the admin account on port 18378. There is no HTTPS by default; use a reverse proxy before exposing it, and make sure mobile clients can reach the same address."
+    "zh-cn": "隐私政策：https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md ；第三方接口披露：https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md 。许可证 GPL-3.0,全文随 compose 注释附带。镜像默认监听 80 端口,本包保持容器内 80、把主机端口映射为 18378,并以 1000:1000 运行(上一个版本尝试用 PORT 改容器端口,导致安装后无法访问,已改回镜像默认端口)。config 与 metadata 目录必须允许该用户写入。有声书文件放在应用数据目录的 audiobooks 文件夹,在网页里把资料库指向 /audiobooks。首次打开 18378 端口创建管理员账号。默认没有 HTTPS,公网使用请加反向代理。",
+    "en-us": "Privacy policy: https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md ; third-party endpoints: https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md. GPL-3.0, with the full text in the compose comments. Upstream listens on container port 80, so this package keeps 80 inside the container and maps host port 18378 to it, running as 1000:1000. The previous version tried to move the container port with PORT=13378, which left the service unreachable after installation; the image default is restored here. Config and metadata must be writable by that user. Put audio files in the audiobooks folder under the application data directory and point a library at /audiobooks. Create the admin account on port 18378. There is no HTTPS by default; use a reverse proxy before exposing it."
   }
 }
