@@ -307,6 +307,25 @@ python .tdp/tdp.py reviews <app_uuid> <version_uuid>
 | linnea-audiobookshelf | `28648afa-6d80-4a3a-afbe-b140f04cdcbc` | `2ad7a7e862689543` |
 | audiobookshelf-arm | `9b41d1c3-2c24-40a3-a793-45c79f81d1cc` | `de3ac8f07c91bceb` |
 
+## 2026-12-11 更正：ntfy 恢复提交（不撤回）
+
+先前按下架处理，随后改为**保留并恢复**。撤回只是状态流转，重新提交同一份修复后的包即可
+回到审核队列，无需改动 App ID。
+
+| 应用 | 显示名 | 在审版本 UUID | hash（前 16） |
+| --- | --- | --- | --- |
+| ntfy | `ntfy (Linnea)` | `c551676f-913a-4a28-9f99-ce5902e7546a` | `0e1bb8c0c7738146` |
+| ntfy-arm | `ntfy ARM (Linnea)` | `983fbff2-0993-4a00-8bff-9c4f0c2a0b24` | `1417626a453d8628` |
+
+恢复后的版本已包含 2026-12-08 报告要求的全部整改：
+
+- `NTFY_BASE_URL=http://${ip}:15853`（修复 F2 启动失败）；
+- 显示名与平台上 4 个 "ntfy" 区分开，规避 P3 同名上限；
+- 描述与说明明确仅限可信局域网，并给出反向代理 + `NTFY_AUTH_FILE` / `deny-all` 指引（S6）；
+- 应用说明附隐私政策与第三方接口披露链接（C3/C4/C7/C8）。
+
+历史记录保留：两个应用各有两条 status=4 的撤回记录，属于状态流转，不计入"连续拒绝"。
+
 ## 2026-12-11 决策：重复应用直接下架（ntfy）
 
 审核报告指出平台上已有 4 个名为 "ntfy" 的应用（同类名字上限 2 个）。产品决策：
