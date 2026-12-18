@@ -1,26 +1,45 @@
 {
   "id": "filebrowser",
-  "name": "File Browser",
+  "name": "File Browser (Linnea)",
   "publisher": "Linnea",
   "version": "2.63.23",
   "beta": true,
   "image": "filebrowser/filebrowser:v2.63.23@sha256:a469ea076d4a1b4b1d86a41d130f2f536cd9da996a2b1fb39c0d7635f9d89b9a",
   "container_user": "1000:1000",
-  "platforms": ["x86_64"],
+  "platforms": [
+    "x86_64"
+  ],
   "platform": "x86_64",
   "web_port": 16380,
   "web_container_port": 80,
-  "ports": ["16380:80"],
-  "volumes": ["./config:/config", "./database:/database", "./srv:/srv"],
+  "ports": [
+    "16380:80"
+  ],
+  "volumes": [
+    "./config:/config",
+    "./database:/database",
+    "./srv:/srv"
+  ],
   "env": [],
-  "healthcheck_test": ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:80/health"],
+  "healthcheck_test": [
+    "CMD",
+    "wget",
+    "-q",
+    "-O",
+    "/dev/null",
+    "http://127.0.0.1:80/health"
+  ],
   "start_period": "60s",
-  "category": ["Utilities"],
+  "category": [
+    "Utilities"
+  ],
   "help": "https://filebrowser.org/installation",
   "source_url": "https://github.com/filebrowser/filebrowser/tree/v2.63.23",
   "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
   "license": "Apache-2.0",
-  "license_files": ["compliance/evidence/filebrowser-LICENSE"],
+  "license_files": [
+    "compliance/evidence/filebrowser-LICENSE"
+  ],
   "attribution": "File Browser is by the filebrowser contributors, licensed Apache-2.0. This package references the official image by digest and adds deployment configuration only.",
   "accent": "#2563EB",
   "glyph": "B",

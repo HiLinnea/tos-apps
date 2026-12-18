@@ -51,6 +51,9 @@
 
 完整 diff 与影响分析见 [RULE-CHANGES-2026-12-05.md](RULE-CHANGES-2026-12-05.md)。
 
+> **2026-12-18 进展：首批上架成功。** 已有 5 个版本状态为 published：Audiobookshelf (ARM)、changedetection.io (ARM)、Komga (ARM)、Linkding (ARM)、n8n (x86_64)。
+> 另有 4 个 x86_64 版本被暂停（actual-budget、filebrowser 因显示名重复 P3；komga、mealie 待复核），已整改重提。
+
 ## TOS 规范复核
 
 依据 [官方 Docker 规范](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/09_Docker_Development.md) 和 [审核标准](https://github.com/terramaster-tos/tos-app-pkg-tools/blob/main/TOS%207%20Application%20Development%20Guide/16_Review_Standards.md)：

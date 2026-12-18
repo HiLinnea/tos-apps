@@ -30,7 +30,7 @@
     "/dev/null",
     "http://127.0.0.1:25600/"
   ],
-  "start_period": "120s",
+  "start_period": "300s",
   "category": [
     "Audio_Video_Entertainment"
   ],

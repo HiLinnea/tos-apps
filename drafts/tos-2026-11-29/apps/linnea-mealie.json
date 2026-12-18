@@ -19,7 +19,7 @@
     "HOME=/tmp",
     "TZ=${TZ:-Asia/Shanghai}"
   ],
-  "start_period": "180s",
+  "start_period": "240s",
   "category": [
     "Utilities"
   ],

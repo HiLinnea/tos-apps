@@ -344,3 +344,45 @@ python .tdp/tdp.py reviews <app_uuid> <version_uuid>
 
 平台没有公开的应用目录接口（`GET /v1/apps` 只返回本开发者的应用），因此重复只能通过两种
 途径发现：审核报告中的 P3 条目，或用户在 App Center 中直接看到的已有条目。
+
+## 2026-12-15 ~ 12-18 第二批审核结果
+
+### 已上架（status=2 published）—— 5 个版本
+
+| 应用 | 架构 | 版本 UUID | 结果依据 |
+| --- | --- | --- | --- |
+| Audiobookshelf (ARM) | aarch64 | `9b41d1c3-2c24-40a3-a793-45c79f81d1cc` | 12-09 报告判 F1 安装失败；恢复容器默认 80 端口后重提，**已上架** |
+| changedetection.io (ARM) | aarch64 | `0a2e33d0-9797-41cd-9277-2dcea30cde8c` | 12-17 Not Passed → 12-18 **Conditionally Approved**，已上架 |
+| Komga (ARM) | aarch64 | `5efe0c67-a132-43bb-8291-4a45e4682de4` | 12-17 三轮：Not Passed → Approved，已上架 |
+| Linkding (ARM) | aarch64 | `51b621fc-d94b-49f6-8819-a85b58726b36` | **已上架** |
+| n8n | x86_64 | `fb268327-852f-4669-8dc1-47acb3ac9d94` | 12-18 **Conditionally Approved**（仅 D16 相对挂载一项待后续改进），已上架 |
+
+### 被暂停/需整改（status=8）—— 4 个版本
+
+| 应用 | 审核结论 | 原因 |
+| --- | --- | --- |
+| actual-budget x86_64 | Not Passed（12-15） | **P3 显示名重复**：已有 4 个名为 actual-budget 的应用（上限 2） |
+| filebrowser x86_64 | Not Passed（12-15） | **P3 显示名重复**：已有 3 个名为 filebrowser 的应用 |
+| komga x86_64 | Suspended（12-15） | 安装成功但**打不开网页**；审核方称是应用侧问题，而同一包的 aarch64 版已上架 |
+| linnea-mealie x86_64 | Not Passed（12-16） | 未通过"必装前检查"；报告内容存在明显损坏（见下） |
+
+### 报告质量问题（需向审核方反馈）
+
+1. **actual-budget / filebrowser 的报告大量为模板误报**：报告称缺 `relation: ["docker","DockerEngine"]`（C25）和缺 `x-app-meta`（D11），
+   但重新构建后核对包内容：`config.ini` 的 `relation` 为 `["docker","DockerEngine"]`，compose 末尾有完整 `x-app-meta` 块。两项均不成立。
+2. **linnea-mealie 的报告条目代码是正则碎片**（如 `[C0] [0-9]|F0[0-9]|D1[0-9]|beta|SHA|...`），并且同一份报告里同时出现
+   "V1 以 root 运行"、"V4 恶意代码"、"S3 host 网络"等与包内容明显矛盾的条目；判定为审核流水线生成异常。
+   报告却据此给出"阻塞"，无法定位具体可改项。
+3. **audiobookshelf-arm 12-09 报告**把 Deb 专有项（`F22 缺少 webui.bz2`）套到了 Docker 包上。
+
+### 本轮已执行的整改（第二轮）
+
+| 应用 | 改动 | 新版本 UUID |
+| --- | --- | --- |
+
+| actual-budget | 显示名改为 `Actual Budget (Linnea)`，规避 P3 | `d4b786aa-832f-42a9-a606-797af0ca5cca` |
+| actual-budget-arm | 显示名改为 `Actual Budget ARM (Linnea)`，与上条保持成对 | `ab095fc9-e4f0-42b5-8a2d-a7808483f674` |
+| filebrowser | 显示名改为 `File Browser (Linnea)`，规避 P3 | `55f5c4eb-d474-4ece-945f-5590c9a3206c` |
+| filebrowser-arm | 显示名改为 `File Browser ARM (Linnea)`，与上条保持成对 | `8f3774b1-5957-48d9-9d16-7bb6df97f6b6` |
+| komga | `start_period` 120s → 300s（同一包的 ARM 版已上架，x86 版打不开页面疑为首启超时） | `fd8aa5cc-4711-4a95-8304-dc811e4cd621` |
+| linnea-mealie | `start_period` 180s → 240s，重新提交等待复评 | `a6bee035-21c5-4ca1-b1ee-10f9929476fb` |
