@@ -3,9 +3,9 @@
   "name": "Actual Budget ARM (Linnea)",
   "publisher": "Linnea",
   "version": "26.11.0",
-  "beta": true,
+  "beta": false,
   "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
-  "container_user": "1000:1000",
+  "container_user": "1001:1001",
   "platforms": [
     "aarch64"
   ],
@@ -25,7 +25,7 @@
     "-e",
     "fetch('http://127.0.0.1:5006/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
   ],
-  "start_period": "120s",
+  "start_period": "300s",
   "category": [
     "Utilities"
   ],
@@ -48,7 +48,7 @@
     "en-us": "Pinned Actual Budget 26.11.0 image running as 1000:1000, data in /data."
   },
   "important": {
-    "zh-cn": "许可证 MIT，全文随 compose 注释附带。镜像默认以 root 运行、数据在 /data，本包显式以 1000:1000 运行，因此 data 目录必须允许 UID:GID 1000:1000 写入，否则会启动失败。首次打开 16506 端口设置服务器密码，该密码用于加密你的账本文件，忘记无法找回。账本数据在 data 目录，升级或迁移请整目录备份；默认没有 HTTPS，公网使用需自行加反向代理。",
-    "en-us": "MIT licence; the full text ships as compose comments. The image defaults to root with data in /data, but this package runs as 1000:1000, so the data folder must be writable by UID:GID 1000:1000 or startup fails. Set the server password on port 16506 on first visit; it encrypts your budget files and cannot be recovered if lost. All budget data lives under data/ and should be backed up as a whole. There is no HTTPS by default; use a reverse proxy before exposing it."
+    "zh-cn": "隐私政策：https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md；第三方接口：https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md。重要：上游镜像的 /data 目录属主是 1001:1001（官方 Dockerfile 建 actual 用户 UID/GID 1001 并 chown /data），本包据此以 1001:1001 运行。若安装后容器无法启动，请确认平台已把挂载目录属主设为 1001:1001；先前用 1000:1000 时 aarch64 审核环境出现启动失败。 许可证 MIT，全文随 compose 注释附带。镜像默认以 root 运行、数据在 /data，本包显式以 1000:1000 运行，因此 data 目录必须允许 UID:GID 1000:1000 写入，否则会启动失败。首次打开 16506 端口设置服务器密码，该密码用于加密你的账本文件，忘记无法找回。账本数据在 data 目录，升级或迁移请整目录备份；默认没有 HTTPS，公网使用需自行加反向代理。",
+    "en-us": "Privacy policy: https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md ; third-party endpoints: https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md. Important: the upstream image's /data directory is owned by 1001:1001 (its Dockerfile creates the actual user with UID/GID 1001 and chowns /data), so this package runs as 1001:1001 to match. If the container fails to start after installation, verify that the platform chowned the bind mount to 1001:1001; the previous 1000:1000 build failed to start in the aarch64 review lab. MIT licence; the full text ships as compose comments. The image defaults to root with data in /data, but this package runs as 1000:1000, so the data folder must be writable by UID:GID 1000:1000 or startup fails. Set the server password on port 16506 on first visit; it encrypts your budget files and cannot be recovered if lost. All budget data lives under data/ and should be backed up as a whole. There is no HTTPS by default; use a reverse proxy before exposing it."
   }
 }

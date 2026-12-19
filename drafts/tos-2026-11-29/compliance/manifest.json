@@ -6,7 +6,7 @@
       "id": "actual-budget-arm",
       "version": "26.11.0",
       "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
-      "container_user": "1000:1000",
+      "container_user": "1001:1001",
       "web_port": 16506,
       "platforms": [
         "aarch64"
@@ -28,7 +28,7 @@
           "sha256": "71e4b3053e4622e1f5fc5d8aa5336350de32ead39247924c596d659b89b47b6f"
         }
       ],
-      "beta": true,
+      "beta": false,
       "runtime_tested": false,
       "submitted": false,
       "image_architectures_available": null
@@ -37,7 +37,7 @@
       "id": "actual-budget",
       "version": "26.11.0",
       "image": "actualbudget/actual-server:26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6",
-      "container_user": "1000:1000",
+      "container_user": "1001:1001",
       "web_port": 16506,
       "platforms": [
         "x86_64"
@@ -59,7 +59,7 @@
           "sha256": "71e4b3053e4622e1f5fc5d8aa5336350de32ead39247924c596d659b89b47b6f"
         }
       ],
-      "beta": true,
+      "beta": false,
       "runtime_tested": false,
       "submitted": false,
       "image_architectures_available": null

@@ -386,3 +386,34 @@ python .tdp/tdp.py reviews <app_uuid> <version_uuid>
 | filebrowser-arm | 显示名改为 `File Browser ARM (Linnea)`，与上条保持成对 | `8f3774b1-5957-48d9-9d16-7bb6df97f6b6` |
 | komga | `start_period` 120s → 300s（同一包的 ARM 版已上架，x86 版打不开页面疑为首启超时） | `fd8aa5cc-4711-4a95-8304-dc811e4cd621` |
 | linnea-mealie | `start_period` 180s → 240s，重新提交等待复评 | `a6bee035-21c5-4ca1-b1ee-10f9929476fb` |
+
+## 2026-12-19 第三批审核结果
+
+| 应用 | 审核结论 | 说明 |
+| --- | --- | --- |
+| linnea-trilium x86_64 | **Conditionally Approved，已上架** | 安装并启动成功；15 项为后续改进项，其中 S9 明确注明"审核方记录，无需开发者处理"，不影响上架 |
+| actual-budget-arm aarch64 | **Not Passed** | 安装成功但**服务启动失败**；阻塞原因未在审核评论中给出具体日志，仅列 D16/T1/V11 三项非阻塞项 |
+
+### Actual Budget 启动失败的修复
+
+从上游 `Dockerfile` 实读确认（本轮抓取）：
+
+```
+ARG USERNAME=actual
+ARG USER_UID=1001
+RUN groupadd --gid $USER_GID $USERNAME && useradd --uid $USER_UID ...
+RUN mkdir /data && chown -R ${USERNAME}:${USERNAME} /data
+```
+
+即镜像内 `/data` 属主是 **1001:1001**，而此前打包用了 `1000:1000`（平台通用默认值），二者不一致。
+本轮把 x86_64 与 aarch64 两个规格都改为 `user: "1001:1001"`，并：
+
+- 去掉 `beta: true`（V11）；
+- `start_period` 120s → 300s；
+- 在应用说明里写明"安装后若无法启动，请确认平台把挂载目录 chown 为 1001:1001"。
+
+| 应用 | 新版本 UUID | 新 hash（前 16） |
+| --- | --- | --- |
+
+| actual-budget | `73dd7cb2-1e82-4abb-af59-696d599036ec` | `0ac65f76fa61e419` |
+| actual-budget-arm | `65ac3c5f-fbbe-4e39-8544-017372e60c33` | `a8b87dfc11b3f86e` |

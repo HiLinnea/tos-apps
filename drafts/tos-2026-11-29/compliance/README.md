@@ -51,6 +51,8 @@
 
 完整 diff 与影响分析见 [RULE-CHANGES-2026-12-05.md](RULE-CHANGES-2026-12-05.md)。
 
+> **2026-12-19：TriliumNext(x86_64) 已上架**，累计 6 个版本 published。actual-budget-arm 因启动失败被暂停，已从镜像 Dockerfile 定位到 UID 冲突（镜像 /data 属主 1001:1001，此前用 1000:1000），两个架构均已改 1001:1001 重提。
+
 > **2026-12-18 进展：首批上架成功。** 已有 5 个版本状态为 published：Audiobookshelf (ARM)、changedetection.io (ARM)、Komga (ARM)、Linkding (ARM)、n8n (x86_64)。
 > 另有 4 个 x86_64 版本被暂停（actual-budget、filebrowser 因显示名重复 P3；komga、mealie 待复核），已整改重提。
 
