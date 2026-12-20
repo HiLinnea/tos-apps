@@ -417,3 +417,23 @@ RUN mkdir /data && chown -R ${USERNAME}:${USERNAME} /data
 
 | actual-budget | `73dd7cb2-1e82-4abb-af59-696d599036ec` | `0ac65f76fa61e419` |
 | actual-budget-arm | `65ac3c5f-fbbe-4e39-8544-017372e60c33` | `a8b87dfc11b3f86e` |
+
+## 2026-12-20 决策：撤回 Mealie（止损）
+
+Mealie 两个版本全部撤回，不再重提：
+
+| 应用 | 平台 | 最后版本 UUID | 状态 |
+| --- | --- | --- | --- |
+| linnea-mealie | x86_64 | `a6bee035-21c5-4ca1-b1ee-10f9929476fb` | withdrawn（status=4） |
+| mealie-arm | aarch64 | `8a5ed642-449a-483e-9840-0ea23fed794c` | withdrawn（status=4） |
+
+**撤回理由：** 12-16 与 12-20 两次审核都只返回笼统的
+"the submission did not pass the mandatory pre-install checks"，没有给出具体失败项；
+包自检 28/29 通过，同类 ghcr.io 应用（n8n、Audiobookshelf）均已上架。
+在审核方给出可复现的具体失败点之前，不再做盲目的重提尝试。
+
+撤回原因已写入平台评论：说明自检通过、同类包可上架、审核未给具体项，
+并明确"只在拿到具体 finding 后再考虑恢复"。
+
+本地规格与证据保留在仓库中，只是不再提交；将来若审核方给出明确原因，
+可直接用现有 spec 重新打包提交。
