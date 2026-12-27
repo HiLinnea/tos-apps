@@ -3,7 +3,7 @@
   "name": "Syncthing (ARM)",
   "publisher": "Linnea",
   "version": "2.1.7",
-  "beta": true,
+  "beta": false,
   "image": "syncthing/syncthing:2.1.7@sha256:2b71da7c0d0a91a6ae5285ad079226fecc0a365d08b27720e1f7037b018f7546",
   "container_user": "1000:1000",
   "platforms": [
@@ -35,7 +35,7 @@
   "category": [
     "Utilities"
   ],
-  "help": "https://docs.syncthing.net/users/docker.html",
+  "help": "https://docs.syncthing.net/users/index.html",
   "source_url": "https://github.com/syncthing/syncthing",
   "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
   "license": "MPL-2.0",

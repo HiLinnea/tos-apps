@@ -13,7 +13,8 @@
     "./data:/koishi"
   ],
   "env": [
-    "TZ=${TZ:-Asia/Shanghai}"
+    "TZ=${TZ:-Asia/Shanghai}",
+    "HOME=/koishi"
   ],
   "category": [
     "Development_Tools",
@@ -30,8 +31,8 @@
     "en-us": "1. Initial release, based on Koishi 4.18.11. aarch64 build, not validated on hardware."
   },
   "important": {
-    "zh-cn": "需先安装并启用 DockerEngine。首次启动需初始化依赖，请等待 1-3 分钟后访问 15140 端口进入控制台。与 QQ 对接请先安装 adapter-onebot 插件，再连接 NapCat 的 OneBot 反向 WebSocket。",
-    "en-us": "Requires DockerEngine. The first start installs dependencies; wait 1-3 minutes then open port 15140. To connect QQ, install the adapter-onebot plugin and point it at NapCat's OneBot reverse WebSocket."
+    "zh-cn": "需先安装并启用 DockerEngine。首次启动需初始化依赖，请等待 1-3 分钟后访问 15140 端口进入控制台。与 QQ 对接请先安装 adapter-onebot 插件，再连接 NapCat 的 OneBot 反向 WebSocket。 本次修复：上游 entrypoint 的 chown -R root:root /koishi 在 1000:1000 下必然报 Operation not permitted 导致容器重启循环，本包改用等价的启动脚本（仅去掉该 chown，保留首次解压 boilerplate 与监听 0.0.0.0），并设置 HOME=/koishi。隐私政策：https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md ；第三方接口披露：https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md。",
+    "en-us": "Requires DockerEngine. The first start installs dependencies; wait 1-3 minutes then open port 15140. To connect QQ, install the adapter-onebot plugin and point it at NapCat's OneBot reverse WebSocket. Fix: the upstream entrypoint runs chown -R root:root /koishi, which fails with EPERM as 1000:1000 and made the container restart in a loop. This package uses an equivalent bootstrap that only drops that chown (first-run unzip of the boilerplate and the 0.0.0.0 listen tweak are kept) and sets HOME=/koishi. Privacy policy: https://github.com/HiLinnea/tos-apps/blob/main/PRIVACY-POLICY.md ; third-party endpoints: https://github.com/HiLinnea/tos-apps/blob/main/THIRD-PARTY-APIS.md."
   },
   "accent": "#14B8A6",
   "glyph": "K",
@@ -39,5 +40,8 @@
   "platforms": [
     "aarch64"
   ],
-  "platform": "aarch64"
+  "platform": "aarch64",
+  "entrypoint_script_file": "scripts/koishi-entrypoint.sh",
+  "beta": false,
+  "container_user": "1000:1000"
 }

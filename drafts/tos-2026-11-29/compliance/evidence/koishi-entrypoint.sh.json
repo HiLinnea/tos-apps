@@ -1,0 +1,10 @@
+{
+  "image": "koishijs/koishi",
+  "index_digest": "sha256:5f8b1ea86b0af2b92a56fd3be032074fb98716fe09a4bdfa93d74e14fc130612",
+  "platform": "linux/amd64",
+  "layer_digest": "sha256:726ff3f8c22814a5b93d1cac4b1b23c1bed491bae405965fdc069da783737b42",
+  "path": "entrypoint.sh",
+  "sha256": "2a22deaef580b043de2fa84a448ff87b7dc258dcdd6882f7655e819b869a2736",
+  "size": 225,
+  "runtime_tested": false
+}
