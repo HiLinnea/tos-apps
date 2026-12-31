@@ -35,7 +35,7 @@
   "category": [
     "Utilities"
   ],
-  "help": "https://docs.syncthing.net/users/index.html",
+  "help": "https://syncthing.net/",
   "source_url": "https://github.com/syncthing/syncthing",
   "packaging_source_url": "https://github.com/HiLinnea/tos-apps/tree/main/drafts/tos-2026-11-29",
   "license": "MPL-2.0",

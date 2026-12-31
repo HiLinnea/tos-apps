@@ -525,3 +525,34 @@ LobeChat x86_64 与 Homebox x86_64 收到 "Approval Notice (Listing Pending)"，
 仍在审的 17 个：AstrBot x86；changedetection x86；Koishi x86 + ARM；Komga x86；Audiobookshelf x86；
 Gitea x86；Homebox x86；Linkding x86；Memos x86 + ARM；Syncthing x86 + ARM；Vaultwarden x86；
 LobeChat x86；n8n ARM；Navidrome ARM。
+
+## 2026-12-28 ~ 12-30 新一批上架与处理（2026-12-31 记录）
+
+再次查 QQ 邮箱（137 封，新增 10 封）：
+
+- 4 封提交确认（12-27 我们重提的 Syncthing x86/ARM、Koishi x86/ARM）
+- 4 封 Approval Notice：Navidrome (ARM) 12-28、Komga x86_64 12-28、Syncthing x86_64 12-30、Memos x86_64 12-30
+- Navidrome(ARM) 与 Komga(x86_64) 的 Conditionally Approved 结果邮件
+
+**已上架累计 19 个版本**。
+
+### 12-30 新出现 3 个 not-passed
+
+| 应用 | 原因 |
+| --- | --- |
+| Syncthing (ARM) | 再次报 P2 help 链接不可用（同一链接的 x86 版已上架） |
+| Koishi x86_64 | 安装后打不开网页（web UI unreachable） |
+| Koishi (ARM) | 测试环境在线安装失败 |
+
+### 处理（2026-12-31）
+
+- **Koishi x86_64 + ARM**：撤回止损（entrypoint 修复后仍失败且无具体日志）。
+- **Syncthing (ARM)**：再试一次。help 从 `https://docs.syncthing.net/users/index.html` 换成
+  `https://syncthing.net/`（两者都实测 200，官网首页响应更快）；重提新版本
+  `3e9d35a7-17cb-4fe4-88bf-4fdf43682059`（hash `e30279c954a12835`）。
+  若仍报 P2，则按止损处理不再重提。
+
+当前状态：**19 已上架、11 在审、0 暂停、90 条撤回记录**。
+
+在审 11 个：AstrBot x86、changedetection.io x86、Audiobookshelf x86、Gitea x86、Homebox x86、
+Linkding x86、Vaultwarden x86、LobeChat x86、Memos ARM、n8n ARM、Syncthing ARM。
