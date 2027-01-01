@@ -3,7 +3,7 @@
   "name": "Gitea",
   "publisher": "Linnea",
   "version": "28.4.0",
-  "beta": true,
+  "beta": false,
   "image": "gitea/gitea:28.4.0-rootless@sha256:15ab7fadb44981a2b781f40c712cad07066197f395100ea1c6326e14e5bb073a",
   "container_user": "1000:1000",
   "platforms": [
@@ -31,7 +31,7 @@
     "/dev/null",
     "http://127.0.0.1:3000/api/healthz"
   ],
-  "start_period": "120s",
+  "start_period": "300s",
   "category": [
     "Development_Tools"
   ],

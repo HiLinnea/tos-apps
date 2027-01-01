@@ -636,7 +636,7 @@
           "sha256": "ed2f10a9d78b8c6c9ef33f1420d0eb266981891caf2f15d630553f02dc60d3ae"
         }
       ],
-      "beta": true,
+      "beta": false,
       "runtime_tested": false,
       "submitted": false,
       "image_architectures_available": null

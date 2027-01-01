@@ -1,3 +1,5 @@
+> **2027-01-01：** Gitea x86_64 被暂停（App Center 打不开界面），已把 start_period 120s→300s 并去掉 beta 后重提。当前 19 已上架、11 在审、0 暂停。
+
 > **2026-12-31：** 已上架 19 个。新增 4 个（Navidrome ARM、Komga x86_64、Syncthing x86_64、Memos x86_64）。Koishi x86+ARM 已撤回止损；Syncthing ARM 换 help 链接后再试一次。当前 11 在审。
 
 > **2026-12-27 止损完成：** 8 个 on-hold 版本及 ntfy / File Browser 的 ARM 在审版共 10 个版本已撤回。当前 **15 已上架、17 在审、0 暂停**（累计撤回 87 条记录）。
