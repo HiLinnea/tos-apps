@@ -576,3 +576,17 @@ Gitea 的 aarch64 版已上架。
 当前状态：**19 已上架、11 在审、0 暂停**（撤回记录 91 条）。
 在审：AstrBot x86、changedetection.io x86、Audiobookshelf x86、Gitea x86、Homebox x86、
 Linkding x86、Vaultwarden x86、LobeChat x86、Memos ARM、n8n ARM、Syncthing ARM。
+
+
+## 2027-01-01 新应用尝试：Node-RED / Flatnotes / PicoShare / PairDrop（均已有，放弃）
+
+尝试新增 4 个应用（每个 x86_64 + aarch64，共 8 个包已构建并通过本地 lint），但注册 App 时
+`node-red`、`node-red-arm`、`flatnotes`、`flatnotes-arm`、`picoshare`、`picoshare-arm`、`pairdrop`、
+`pairdrop-arm` 这些 App ID（以及 `linnea-` 前缀备选）均被平台拒绝。负责人确认这些应用平台上都有了。
+
+处理：
+- 没有产生任何新版本（注册失败，未上传、未提交）；
+- 删除为测试创建的唯一 App 记录 `nodered-new-0101`（已 DELETE，返回 deleted）；
+- 删除这 8 个未提交的 spec、构建包与相关证据文件。
+
+审核队列未变：19 已上架、11 在审、0 暂停、91 条撤回记录。
